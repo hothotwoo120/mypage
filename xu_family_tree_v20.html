@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>許氏家族五代系譜</title>
+  <style>
+    /* Reset and set up main page vertical scrolling */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 170px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 8px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+
+    .page-subtitle {
+      margin: 0 0 15px 0;
+      font-size: 14px;
+      color: #555555;
+      text-align: center;
+    }
+
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    .nav-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      scroll-margin-top: 170px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+      border-right: 1px solid #eeeeee;
+    }
+
+    .full-page {
+      width: 100%;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    /* Alternate background colors slightly for visual clarity between topics */
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* Generation Badge Pills */
+    .gen-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+      color: #2B2623;
+    }
+    .gen-1 { background-color: #E6D2B5; border: 1px solid #B0946E; }
+    .gen-2 { background-color: #DCE6F5; border: 1px solid #8FA8CC; }
+    .gen-3 { background-color: #DFECE0; border: 1px solid #8FB392; }
+    .gen-4 { background-color: #F7E7CE; border: 1px solid #C9A87C; }
+    .gen-5 { background-color: #EAE3F2; border: 1px solid #A797BD; }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0 25px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    /* Title Row (Header) */
+    .styled-table th {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    .styled-table th.table-main-title {
+      background-color: #e6d2b5;
+      color: #2B2623;
+      font-size: 15px;
+    }
+
+    /* Content Rows */
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+      vertical-align: top;
+    }
+
+    /* Zebra striping */
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Hover effect on content rows */
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .term {
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: nowrap;
+    }
+
+    /* Visual Tree Flowchart Container - Responsive, No Horizontal Scroll */
+    .tree-wrapper {
+      width: 100%;
+      background-color: #FAF6EE;
+      border: 1px solid #E5DEC9;
+      border-radius: 8px;
+      padding: 16px;
+      box-sizing: border-box;
+      cursor: zoom-in;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tree-wrapper:hover {
+      border-color: #C9A87C;
+      box-shadow: 0 4px 14px rgba(43, 38, 35, 0.08);
+    }
+
+    .tree-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tree-header-row h2 {
+      margin: 0;
+    }
+
+    .expand-hint {
+      font-size: 13px;
+      color: #5C4B3B;
+      background-color: #F3EAD8;
+      border: 1px solid #D8C7A8;
+      padding: 4px 12px;
+      border-radius: 14px;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .tree-wrapper svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive SVG Member Links (for members with nicknames) */
+    a.svg-member-link {
+      cursor: pointer;
+      text-decoration: none;
+    }
+    a.svg-member-link rect {
+      transition: filter 0.15s ease, stroke-width 0.15s ease;
+    }
+    a.svg-member-link:hover rect {
+      filter: brightness(0.96);
+      stroke-width: 2;
+      stroke: #4A453F;
+    }
+    .nickname-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5C4B3B;
+      background-color: #F3EAD8;
+      border: 1px solid #D8C7A8;
+      border-radius: 10px;
+    }
+    tr[id], .right-page[id] {
+      scroll-margin-top: 170px;
+    }
+    tr:target {
+      background-color: #FFF8DC !important;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Footer return link */
+    .page-footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      background-color: #ffffff;
+      border-top: 1px solid #eaeaea;
+    }
+    .footer-content {
+      display: inline-block;
+      text-align: left;
+    }
+
+    /* Editable nickname and birthday tables */
+    .member-editor { margin: 24px 0 8px; padding: 18px; background: #fbfaf7; border: 1px solid #ded6c8; border-radius: 8px; }
+    .member-editor h3 { margin: 0 0 6px; color: #4b4035; font-size: 17px; }
+    .member-editor .editor-help { margin: 0 0 12px; color: #6b6258; font-size: 13px; }
+    .member-editor table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .member-editor th { text-align: left; padding: 9px 10px; background: #eee7da; color: #493f34; }
+    .member-editor td { padding: 7px 10px; border-bottom: 1px solid #e6e0d6; }
+    .member-editor input { box-sizing: border-box; width: 100%; min-width: 90px; padding: 7px 8px; border: 1px solid #cfc6b8; border-radius: 5px; background: #fff; color: #333; font: inherit; }
+    .member-editor input:focus { outline: 2px solid #b9cbb9; border-color: #8fb392; }
+    .member-editor .member-name { font-weight: 600; color: #3e4b53; }
+    .member-editor .saved-note { color: #58745b; font-size: 12px; margin-left: 8px; }
+    @media (max-width: 700px) { .member-editor { padding: 12px; overflow-x: auto; } .member-editor table { min-width: 460px; } }
+
+
+    .editor-toolbar { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; padding:12px; background:#f7f4ee; border-bottom:1px solid #e5dec9; }
+    .editor-toolbar button, .editor-toolbar label { display:inline-block; padding:8px 14px; border:1px solid #b9aa91; border-radius:6px; background:#fff; color:#4b4035; font:inherit; font-size:13px; cursor:pointer; }
+    .editor-toolbar button:hover, .editor-toolbar label:hover { background:#f3ead8; }
+    .editor-toolbar input[type=file] { display:none; }
+    .editor-toolbar span { color:#6b6258; font-size:12px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">許氏家族五代系譜</h1>
+    <p class="page-subtitle">結構說明：實線橫向連結配偶，縱向分支代表直系血緣傳承（共五代，第四、五代標註出生排序；含小名／暱稱之框格可點擊跳轉至明細表）</p>
+    <div class="nav-rows">
+      <div class="nav-links">
+        <a href="#overview" class="nav-link">系譜總覽與圖表</a>
+        <a href="#branch1" class="nav-link">一、許金亭 (大女兒)</a>
+        <a href="#branch2" class="nav-link">二、許信傑 (大兒子)</a>
+        <a href="#branch3" class="nav-link">三、許振傑 (二兒子)</a>
+        <a href="#branch4" class="nav-link">四、許義傑 (三兒子)</a>
+        <a href="#branch5" class="nav-link">五、許鳳亭 (二女兒)</a>
+        <a href="#branch6" class="nav-link">六、許仁傑 (四兒子)</a>
+        <a href="#branch7" class="nav-link">七、許婷婷 (小女兒)</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="editor-toolbar">
+    <button type="button" id="export-family-data">下載編輯資料備份</button>
+    <label for="import-family-data">匯入編輯資料備份<input type="file" id="import-family-data" accept="application/json,.json"></label>
+    <span>修改後即時更新系譜圖；建議定期下載備份。</span>
+  </div>
+
+  <!-- OVERVIEW SECTION: Visual Flowchart (Larger Fonts + English Names & Nicknames) -->
+  <div id="overview" class="topic-section">
+    <div class="full-page">
+      <div class="tree-header-row">
+        <h2>五代系譜結構圖</h2>
+        <span class="expand-hint" id="open-tree-btn" title="點擊背景或此按鈕於新頁面開啟 2 倍放大檢視">🔍 點擊圖表背景可於新視窗放大 2 倍檢視</span>
+      </div>
+      <div class="tree-wrapper" id="family-tree-container" title="點擊背景可於新分頁開啟 2 倍放大圖表">
+        <svg viewBox="0 0 2180 1240" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;">
+          <!-- Background -->
+          <rect width="2180" height="1240" fill="#FAF6EE" />
+          
+          <!-- Title -->
+          <text x="1090" y="42" font-size="28" font-weight="bold" fill="#2B2623" text-anchor="middle">許氏家族五代系譜</text>
+          <text x="1090" y="68" font-size="14.5" fill="#6E665F" text-anchor="middle">結構說明：實線橫向連結配偶，縱向分支代表直系血緣傳承（共五代，第四、五代標註出生排序；含小名／暱稱之框格可點擊跳轉至明細表）</text>
+
+          <!-- Gen 1 -->
+          <line x1="1070" y1="114" x2="1110" y2="114" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="910" y="90" width="160" height="48" rx="6" fill="#E6D2B5" stroke="#B0946E" stroke-width="1.4" />
+          <text x="990" y="120" font-size="17" font-weight="bold" fill="#2B2623" text-anchor="middle">許湘璞</text>
+          <rect x="1110" y="90" width="160" height="48" rx="6" fill="#E6D2B5" stroke="#B0946E" stroke-width="1.4" />
+          <text x="1190" y="120" font-size="17" font-weight="bold" fill="#2B2623" text-anchor="middle">許紀至誠 (妻)</text>
+
+          <!-- Link Gen 1 -> Gen 2 (to 許增敏) -->
+          <path d="M 1090 114 L 1090 152 L 990 152 L 990 170" fill="none" stroke="#7A746B" stroke-width="1.8" />
+
+          <!-- Gen 2 -->
+          <line x1="1070" y1="196" x2="1110" y2="196" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="910" y="170" width="160" height="52" rx="6" fill="#DCE6F5" stroke="#8FA8CC" stroke-width="1.4" />
+          <text x="990" y="193" font-size="16.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許增敏</text>
+          <text x="990" y="213" font-size="13" fill="#4A453F" text-anchor="middle">1908</text>
+          <rect x="1110" y="170" width="160" height="52" rx="6" fill="#DCE6F5" stroke="#8FA8CC" stroke-width="1.4" />
+          <text x="1190" y="202" font-size="16.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許紀馥英 (妻)</text>
+
+          <!-- Main Horizontal Bar Gen 2 -> Gen 3 (6 primary top columns) -->
+          <line x1="1090" y1="196" x2="1090" y2="242" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="112" y1="242" x2="1948" y2="242" stroke="#7A746B" stroke-width="1.8" />
+
+          <!-- ==================== COL 1: 許金亭 & 陳必誾 (夫) [Top] + 許信傑 & 劉連群 (妻) [Lower] ==================== -->
+          <!-- Top: 許金亭 -->
+          <line x1="112" y1="242" x2="112" y2="266" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="184" y1="292" x2="206" y2="292" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="40" y="266" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="112" y="289" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許金亭</text>
+          <text x="112" y="309" font-size="13" fill="#4A453F" text-anchor="middle">1934.12.11</text>
+
+          <rect x="206" y="266" width="148" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="280" y="289" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">陳必誾 (夫)</text>
+          <text x="280" y="309" font-size="13" fill="#4A453F" text-anchor="middle">1930.12.05</text>
+
+          <!-- Gen 3 -> Gen 4 -->
+          <path d="M 195 292 L 195 334 L 111 334 L 111 354" fill="none" stroke="#7A746B" stroke-width="1.5" />
+
+          <!-- 1 陳夢斯 (Mengssu / 大寶) & 王立心 (Alex) (夫) -->
+          <line x1="184" y1="388" x2="204" y2="388" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-chenmengsi" class="svg-member-link">
+            <title>Mengssu｜小名：大寶（點擊查看明細）</title>
+            <rect x="38" y="354" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="111" y="376" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">1 陳夢斯 [大寶]</text>
+            <text x="111" y="395" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Mengssu</text>
+            <text x="111" y="413" font-size="12.5" fill="#4A453F" text-anchor="middle">1962.01.30</text>
+          </a>
+
+          <rect x="204" y="354" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="280" y="376" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">王立心 (夫)</text>
+          <text x="280" y="395" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Alex</text>
+          <text x="280" y="413" font-size="12.5" fill="#4A453F" text-anchor="middle">1965.03.08</text>
+
+          <!-- Gen 5 under 1 陳夢斯 -->
+          <path d="M 194 388 L 194 432 L 111 432 L 111 516" fill="none" stroke="#7A746B" stroke-width="1.4" />
+          <line x1="184" y1="472" x2="204" y2="472" stroke="#7A746B" stroke-width="1.4" />
+          <a href="#member-chenmengsi" class="svg-member-link">
+            <title>Victor｜小名：果果（點擊查看明細）</title>
+            <rect x="38" y="440" width="146" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+            <text x="111" y="461" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">王維鐸 一 [果果]</text>
+            <text x="111" y="479" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Victor</text>
+            <text x="111" y="496" font-size="12" fill="#4A453F" text-anchor="middle">1992.03.31</text>
+          </a>
+
+          <rect x="204" y="440" width="152" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="280" y="461" font-size="14" font-weight="bold" fill="#2B2623" text-anchor="middle">米荔枝 (妻)</text>
+          <text x="280" y="479" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Elizabeth Rice</text>
+          <text x="280" y="496" font-size="12" fill="#4A453F" text-anchor="middle">1989.09.07</text>
+
+          <a href="#member-chenmengsi" class="svg-member-link">
+            <title>Dwight｜小名：奇奇（點擊查看明細）</title>
+            <rect x="38" y="514" width="146" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+            <text x="111" y="535" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">王維奇 二 [奇奇]</text>
+            <text x="111" y="553" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Dwight</text>
+            <text x="111" y="570" font-size="12" fill="#4A453F" text-anchor="middle">1996.10.06</text>
+          </a>
+
+          <!-- 2 陳麗斯 (Liz / 小麗) & 黃人義 (JI) (夫) -->
+          <line x1="184" y1="632" x2="204" y2="632" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-chenlisi" class="svg-member-link">
+            <title>Liz｜小名：小麗（點擊查看明細）</title>
+            <rect x="38" y="598" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="111" y="620" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">2 陳麗斯 [小麗]</text>
+            <text x="111" y="639" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Liz</text>
+            <text x="111" y="657" font-size="12.5" fill="#4A453F" text-anchor="middle">1965.02.12</text>
+          </a>
+
+          <rect x="204" y="598" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="280" y="620" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">黃人義 (夫)</text>
+          <text x="280" y="639" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">JI</text>
+          <text x="280" y="657" font-size="12.5" fill="#4A453F" text-anchor="middle">1963.07.28</text>
+
+          <!-- 3 陳嘉明 (James / 弟弟) & 曾玉明 (Yuming) (妻) -->
+          <line x1="184" y1="718" x2="204" y2="718" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-chenjiaming" class="svg-member-link">
+            <title>James｜小名：弟弟（點擊查看明細）</title>
+            <rect x="38" y="684" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="111" y="706" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">3 陳嘉明 [弟弟]</text>
+            <text x="111" y="725" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">James</text>
+            <text x="111" y="743" font-size="12.5" fill="#4A453F" text-anchor="middle">1968.10.03</text>
+          </a>
+
+          <rect x="204" y="684" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="280" y="706" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">曾玉明 (妻)</text>
+          <text x="280" y="725" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Yuming</text>
+          <text x="280" y="743" font-size="12.5" fill="#4A453F" text-anchor="middle">1970.02.27</text>
+
+          <line x1="194" y1="718" x2="194" y2="854" stroke="#7A746B" stroke-width="1.4" />
+          <a href="#member-chenjiaming" class="svg-member-link">
+            <title>Leopold｜小名：波波（點擊查看明細）</title>
+            <rect x="114" y="772" width="160" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+            <text x="194" y="793" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">陳尚華 五 [波波]</text>
+            <text x="194" y="811" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Leopold</text>
+            <text x="194" y="828" font-size="12" fill="#4A453F" text-anchor="middle">2002.07.30</text>
+          </a>
+
+          <a href="#member-chenjiaming" class="svg-member-link">
+            <title>Cleo｜小名：幼幼（點擊查看明細）</title>
+            <rect x="114" y="846" width="160" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+            <text x="194" y="867" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">陳詩怡 六 [幼幼]</text>
+            <text x="194" y="885" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Cleo</text>
+            <text x="194" y="902" font-size="12" fill="#4A453F" text-anchor="middle">2004.03.20</text>
+          </a>
+
+          <!-- Lower Branch in Col 1: 許信傑 & 劉連群 (妻) -->
+          <line x1="28" y1="934" x2="360" y2="934" stroke="#D8CEBE" stroke-width="1.2" stroke-dasharray="4 4" />
+          <path d="M 378 242 L 378 934 L 112 934 L 112 954" fill="none" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="184" y1="980" x2="206" y2="980" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="40" y="954" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="112" y="986" font-size="16" font-weight="bold" fill="#2B2623" text-anchor="middle">許信傑</text>
+
+          <rect x="206" y="954" width="148" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="280" y="986" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">劉連群 (妻)</text>
+
+          <path d="M 195 980 L 195 1022 L 111 1022 L 111 1040" fill="none" stroke="#7A746B" stroke-width="1.5" />
+          <line x1="184" y1="1066" x2="204" y2="1066" stroke="#7A746B" stroke-width="1.5" />
+          <rect x="38" y="1040" width="146" height="52" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="111" y="1072" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許凱生</text>
+
+          <rect x="204" y="1040" width="152" height="52" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="280" y="1072" font-size="14" font-weight="bold" fill="#2B2623" text-anchor="middle">（妻姓名不詳）</text>
+
+          <line x1="194" y1="1066" x2="194" y2="1126" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="112" y="1116" width="164" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="194" y="1145" font-size="14" fill="#2B2623" text-anchor="middle">（子女姓名不詳）</text>
+
+          <!-- ==================== COL 2: 許振傑 & 黃梅香 ==================== -->
+          <line x1="472" y1="242" x2="472" y2="266" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="544" y1="292" x2="566" y2="292" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="400" y="266" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="472" y="298" font-size="16" font-weight="bold" fill="#2B2623" text-anchor="middle">許振傑</text>
+
+          <rect x="566" y="266" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="638" y="298" font-size="16" font-weight="bold" fill="#2B2623" text-anchor="middle">黃梅香</text>
+
+          <path d="M 555 292 L 555 334 L 471 334 L 471 354" fill="none" stroke="#7A746B" stroke-width="1.5" />
+          <!-- 5 許心茹 [小茹] & 張孫國 (夫) -->
+          <line x1="544" y1="382" x2="564" y2="382" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-xuxinru" class="svg-member-link">
+            <title>小名：小茹（點擊查看明細）</title>
+            <rect x="398" y="354" width="146" height="56" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="471" y="378" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">5 許心茹 [小茹]</text>
+            <text x="471" y="399" font-size="12.5" fill="#4A453F" text-anchor="middle">1971</text>
+          </a>
+
+          <rect x="564" y="354" width="152" height="56" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="640" y="388" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">張孫國 (夫)</text>
+
+          <line x1="554" y1="382" x2="554" y2="574" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="474" y="432" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="554" y="462" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">張庸啟 七</text>
+
+          <rect x="474" y="492" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="554" y="522" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">張庸德 九</text>
+
+          <rect x="474" y="552" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="554" y="582" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">張庸謙 十二</text>
+
+          <!-- 7 許榮生 (Bryan) & 張靜 (妻) -->
+          <line x1="544" y1="660" x2="564" y2="660" stroke="#7A746B" stroke-width="1.5" />
+          <rect x="398" y="628" width="146" height="64" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="471" y="655" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">7 許榮生</text>
+          <text x="471" y="677" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Bryan</text>
+
+          <rect x="564" y="628" width="152" height="64" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="640" y="666" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">張靜 (妻)</text>
+
+          <line x1="554" y1="660" x2="554" y2="726" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="474" y="716" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="554" y="746" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">許宇琦 十</text>
+
+          <!-- 10 許心妮 -->
+          <rect x="474" y="790" width="160" height="52" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="554" y="822" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">10 許心妮</text>
+
+          <!-- ==================== COL 3: 許義傑 & 穆秀霞 ==================== -->
+          <line x1="832" y1="242" x2="832" y2="266" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="904" y1="292" x2="926" y2="292" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="760" y="266" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="832" y="289" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許義傑</text>
+          <text x="832" y="309" font-size="13" fill="#4A453F" text-anchor="middle">1941.07.07</text>
+
+          <rect x="926" y="266" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="998" y="289" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">穆秀霞</text>
+          <text x="998" y="309" font-size="13" fill="#4A453F" text-anchor="middle">1949.08.25</text>
+
+          <path d="M 915 292 L 915 334 L 831 334 L 831 354" fill="none" stroke="#7A746B" stroke-width="1.5" />
+          <!-- 4 許心怡 (Ivy / 咪咪) & 王國雄 (夫) -->
+          <line x1="904" y1="388" x2="924" y2="388" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-xuxinyi" class="svg-member-link">
+            <title>Ivy｜小名：咪咪（點擊查看明細）</title>
+            <rect x="758" y="354" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="831" y="376" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">4 許心怡 [咪咪]</text>
+            <text x="831" y="395" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Ivy</text>
+            <text x="831" y="413" font-size="12.5" fill="#4A453F" text-anchor="middle">1970.12.28</text>
+          </a>
+
+          <rect x="924" y="354" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1000" y="382" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">王國雄 (夫)</text>
+          <text x="1000" y="405" font-size="12.5" fill="#4A453F" text-anchor="middle">1971.05.16</text>
+
+          <line x1="914" y1="388" x2="914" y2="514" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="834" y="442" width="160" height="54" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="914" y="465" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">王嘉洛 三</text>
+          <text x="914" y="485" font-size="12.5" fill="#4A453F" text-anchor="middle">1998.02.04</text>
+
+          <rect x="834" y="506" width="160" height="54" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="914" y="529" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">王嘉尉 四</text>
+          <text x="914" y="549" font-size="12.5" fill="#4A453F" text-anchor="middle">1999.06.17</text>
+
+          <!-- 6 許心慧 (Cindy / 小慧) & 葉義輝 (夫) -->
+          <line x1="904" y1="622" x2="924" y2="622" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-xuxinhui" class="svg-member-link">
+            <title>Cindy｜小名：小慧（點擊查看明細）</title>
+            <rect x="758" y="588" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="831" y="610" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">6 許心慧 [小慧]</text>
+            <text x="831" y="629" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Cindy</text>
+            <text x="831" y="647" font-size="12.5" fill="#4A453F" text-anchor="middle">1972</text>
+          </a>
+
+          <rect x="924" y="588" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1000" y="628" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">葉義輝 (夫)</text>
+
+          <line x1="914" y1="622" x2="914" y2="748" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="834" y="678" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="914" y="708" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">米嚕酷</text>
+
+          <rect x="834" y="736" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="914" y="766" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">仙草</text>
+
+          <!-- 9 許恆源 (Jason / 源源) & 張斐淳 (妻) -->
+          <line x1="904" y1="846" x2="924" y2="846" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-xuhengyuan" class="svg-member-link">
+            <title>Jason｜小名：源源（點擊查看明細）</title>
+            <rect x="758" y="812" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="831" y="834" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">9 許恆源 [源源]</text>
+            <text x="831" y="853" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Jason</text>
+            <text x="831" y="871" font-size="12.5" fill="#4A453F" text-anchor="middle">1974</text>
+          </a>
+
+          <rect x="924" y="812" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1000" y="852" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">張斐淳 (妻)</text>
+
+          <line x1="914" y1="840" x2="914" y2="960" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="834" y="890" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="914" y="920" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">許妙香 八</text>
+
+          <rect x="834" y="948" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="914" y="978" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">許詩慈 十四</text>
+
+          <!-- ==================== COL 4: 許鳳亭 & 朱煜文 (夫) ==================== -->
+          <line x1="1192" y1="242" x2="1192" y2="266" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="1264" y1="292" x2="1286" y2="292" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="1120" y="266" width="144" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="1192" y="298" font-size="16" font-weight="bold" fill="#2B2623" text-anchor="middle">許鳳亭</text>
+
+          <rect x="1286" y="266" width="148" height="52" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="1360" y="298" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">朱煜文 (夫)</text>
+
+          <line x1="1275" y1="292" x2="1275" y2="354" stroke="#7A746B" stroke-width="1.5" />
+          <!-- 8 朱兆鵬 [福兒寶] -->
+          <a href="#member-zhuzhaopeng" class="svg-member-link">
+            <title>小名：福兒寶（點擊查看明細）</title>
+            <rect x="1195" y="354" width="160" height="56" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="1275" y="378" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">8 朱兆鵬 [福兒寶]</text>
+            <text x="1275" y="399" font-size="12.5" fill="#4A453F" text-anchor="middle">1972</text>
+          </a>
+
+          <!-- 12 朱珍萍 (Ariel / 小心心) & 林庸書 (夫) -->
+          <line x1="1265" y1="468" x2="1285" y2="468" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-zhuzhenping" class="svg-member-link">
+            <title>Ariel｜小名：小心心（點擊查看明細）</title>
+            <rect x="1119" y="438" width="146" height="60" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="1192" y="464" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">12 朱珍萍 [小心心]</text>
+            <text x="1192" y="485" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Ariel</text>
+          </a>
+
+          <rect x="1285" y="438" width="152" height="60" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1361" y="474" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">林庸書 (夫)</text>
+
+          <line x1="1275" y1="464" x2="1275" y2="524" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="1195" y="514" width="160" height="48" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1275" y="544" font-size="14.5" font-weight="600" fill="#2B2623" text-anchor="middle">林允 十八</text>
+
+          <!-- ==================== COL 5: 許仁傑 (Jacob) & 蕭運炎 (Amy) (妻) ==================== -->
+          <line x1="1552" y1="242" x2="1552" y2="266" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="1624" y1="298" x2="1646" y2="298" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="1480" y="266" width="144" height="64" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="1552" y="287" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許仁傑</text>
+          <text x="1552" y="305" font-size="13" font-weight="600" fill="#3D5A40" text-anchor="middle">Jacob</text>
+          <text x="1552" y="322" font-size="12.5" fill="#4A453F" text-anchor="middle">1946.11.27</text>
+
+          <rect x="1646" y="266" width="148" height="64" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="1720" y="287" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">蕭運炎 (妻)</text>
+          <text x="1720" y="305" font-size="13" font-weight="600" fill="#3D5A40" text-anchor="middle">Amy</text>
+          <text x="1720" y="322" font-size="12.5" fill="#4A453F" text-anchor="middle">1951.03.02</text>
+
+          <path d="M 1635 298 L 1635 344 L 1551 344 L 1551 364" fill="none" stroke="#7A746B" stroke-width="1.5" />
+          <!-- 11 許恆泰 (Timothy) & 楊雅茹 (Lou) (妻) -->
+          <line x1="1624" y1="398" x2="1644" y2="398" stroke="#7A746B" stroke-width="1.5" />
+          <rect x="1478" y="364" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1551" y="386" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">11 許恆泰</text>
+          <text x="1551" y="405" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Timothy</text>
+          <text x="1551" y="423" font-size="12.5" fill="#4A453F" text-anchor="middle">1978.07.08</text>
+
+          <rect x="1644" y="364" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1720" y="386" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">楊雅茹 (妻)</text>
+          <text x="1720" y="405" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Lou</text>
+          <text x="1720" y="423" font-size="12.5" fill="#4A453F" text-anchor="middle">1979.10.04</text>
+
+          <line x1="1634" y1="398" x2="1634" y2="612" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="1554" y="452" width="160" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1634" y="473" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許以勒 十一</text>
+          <text x="1634" y="491" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">David</text>
+          <text x="1634" y="508" font-size="12" fill="#4A453F" text-anchor="middle">2008.12.16</text>
+
+          <rect x="1554" y="526" width="160" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1634" y="547" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許以心 十三</text>
+          <text x="1634" y="565" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Lydia</text>
+          <text x="1634" y="582" font-size="12" fill="#4A453F" text-anchor="middle">2011.12.05</text>
+
+          <rect x="1554" y="600" width="160" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1634" y="621" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許以亮 十五</text>
+          <text x="1634" y="639" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Leo</text>
+          <text x="1634" y="656" font-size="12" fill="#4A453F" text-anchor="middle">2015.10.25</text>
+
+          <!-- 13 許恆裕 (Kevin) & 邱佩汾 (Francis) (妻) -->
+          <line x1="1624" y1="726" x2="1644" y2="726" stroke="#7A746B" stroke-width="1.5" />
+          <rect x="1478" y="692" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1551" y="714" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">13 許恆裕</text>
+          <text x="1551" y="733" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Kevin</text>
+          <text x="1551" y="751" font-size="12.5" fill="#4A453F" text-anchor="middle">1980.12.12</text>
+
+          <rect x="1644" y="692" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="1720" y="714" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">邱佩汾 (妻)</text>
+          <text x="1720" y="733" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Francis</text>
+          <text x="1720" y="751" font-size="12.5" fill="#4A453F" text-anchor="middle">1981.06.23</text>
+
+          <line x1="1634" y1="726" x2="1634" y2="792" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="1554" y="780" width="160" height="64" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1634" y="801" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許永全 十七</text>
+          <text x="1634" y="819" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Ivan</text>
+          <text x="1634" y="836" font-size="12" fill="#4A453F" text-anchor="middle">2019.03.22</text>
+
+          <!-- ==================== COL 6: 許婷婷 (Tammy) & 李卓 ==================== -->
+          <line x1="1948" y1="242" x2="1948" y2="266" stroke="#7A746B" stroke-width="1.8" />
+          <line x1="1984" y1="298" x2="2006" y2="298" stroke="#7A746B" stroke-width="1.8" />
+          <rect x="1840" y="266" width="144" height="64" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="1912" y="287" font-size="15.5" font-weight="bold" fill="#2B2623" text-anchor="middle">許婷婷</text>
+          <text x="1912" y="305" font-size="13" font-weight="600" fill="#3D5A40" text-anchor="middle">Tammy</text>
+          <text x="1912" y="322" font-size="12.5" fill="#4A453F" text-anchor="middle">1952</text>
+
+          <rect x="2006" y="266" width="144" height="64" rx="6" fill="#DFECE0" stroke="#8FB392" stroke-width="1.3" />
+          <text x="2078" y="304" font-size="16" font-weight="bold" fill="#2B2623" text-anchor="middle">李卓</text>
+
+          <path d="M 1995 298 L 1995 344 L 1911 344 L 1911 364" fill="none" stroke="#7A746B" stroke-width="1.5" />
+          <!-- 14 宛菁 (Ingrid / 菁菁) & Cedric 張 (夫) -->
+          <line x1="1984" y1="398" x2="2004" y2="398" stroke="#7A746B" stroke-width="1.5" />
+          <a href="#member-liwanjing" class="svg-member-link">
+            <title>Ingrid｜小名：菁菁（點擊查看明細）</title>
+            <rect x="1838" y="364" width="146" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+            <text x="1911" y="392" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">14 李宛菁 [菁菁]</text>
+            <text x="1911" y="413" font-size="13" font-weight="600" fill="#5C4B3B" text-anchor="middle">Ingrid</text>
+          </a>
+
+          <rect x="2004" y="364" width="152" height="68" rx="6" fill="#F7E7CE" stroke="#C9A87C" stroke-width="1.3" />
+          <text x="2080" y="404" font-size="15" font-weight="bold" fill="#2B2623" text-anchor="middle">Cedric 張 (夫)</text>
+
+          <line x1="1994" y1="398" x2="1994" y2="514" stroke="#7A746B" stroke-width="1.4" />
+          <rect x="1914" y="452" width="160" height="56" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1994" y="476" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">張軒赫 十六</text>
+          <text x="1994" y="497" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Presly</text>
+
+          <rect x="1914" y="518" width="160" height="56" rx="6" fill="#EAE3F2" stroke="#A797BD" stroke-width="1.3" />
+          <text x="1994" y="542" font-size="14.5" font-weight="bold" fill="#2B2623" text-anchor="middle">張以諾 十九</text>
+          <text x="1994" y="563" font-size="12.5" font-weight="600" fill="#5C4B3B" text-anchor="middle">Pascal</text>
+
+          <text x="1090" y="1215" font-size="13.5" fill="#6E665F" text-anchor="middle">許氏家族五代系譜（高解析度版）｜ 第一代至第五代直系與配偶全覽</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANCH 1 -->
+  <div id="branch1" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>大女兒：許金亭 &amp; 陳必誾 (夫)</h2>
+      <p>第四代包含家族排行第 1、2、3 位。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代（含出生排序）</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫（含中文排序）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="member-chenmengsi">
+            <td class="term">1 陳夢斯 Mengssu <span class="nickname-tag">小名：大寶</span></td>
+            <td>王立心 Alex (夫)</td>
+            <td>
+              <strong>王維鐸 Victor 一</strong> <span class="nickname-tag">小名：果果</span> ↔ 米荔枝 Elizabeth Rice (妻) / <a href="https://www.zola.com/wedding/pvt/victorandelizabeth2020">2021.09.11</a> <br>
+              <strong>王維奇 Dwight 二</strong> <span class="nickname-tag">小名：奇奇</span>
+            </td>
+          </tr>
+          <tr id="member-chenlisi">
+            <td class="term">2 陳麗斯 Liz <span class="nickname-tag">小名：小麗</span></td>
+            <td>黃人義 JI (夫)</td>
+            <td>—</td>
+          </tr>
+          <tr id="member-chenjiaming">
+            <td class="term">3 陳嘉明 James <span class="nickname-tag">小名：弟弟</span></td>
+            <td>曾玉明 Yuming (妻)</td>
+            <td>
+              <strong>陳尚華 Leopold 五</strong> <span class="nickname-tag">小名：波波</span><br>
+              <strong>陳詩怡 Cleo 六</strong> <span class="nickname-tag">小名：幼幼</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch1">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BRANCH 2 -->
+  <div id="branch2" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>大兒子：許信傑 &amp; 劉連群 (妻)</h2>
+      <p>第四代為許凱生。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">許凱生</td>
+            <td>（妻姓名不詳）</td>
+            <td>（子女姓名不詳）</td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch2">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BRANCH 3 -->
+  <div id="branch3" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>二兒子：許振傑</h2>
+      <p>第四代包含家族排行第 5、7、10 位。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代（含出生排序）</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫（含中文排序）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="member-xuxinru">
+            <td class="term">5 許心茹 <span class="nickname-tag">小名：小茹</span></td>
+            <td>張孫國 (夫)</td>
+            <td>
+              <strong>張庸啟 七</strong><br>
+              <strong>張庸德 九</strong><br>
+              <strong>張庸謙 十二</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="term">7 許榮生 Bryan</td>
+            <td>張靜 (妻)</td>
+            <td><strong>許宇琦 十</strong></td>
+          </tr>
+          <tr>
+            <td class="term">10 許心妮</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch3">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BRANCH 4 -->
+  <div id="branch4" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>三兒子：許義傑</h2>
+      <p>第四代包含家族排行第 4、6、9 位。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代（含出生排序）</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫（含中文排序）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="member-xuxinyi">
+            <td class="term">4 許心怡 Ivy <span class="nickname-tag">小名：咪咪</span></td>
+            <td>王國雄 (夫)</td>
+            <td>
+              <strong>王嘉洛 三</strong><br>
+              <strong>王嘉尉 四</strong>
+            </td>
+          </tr>
+          <tr id="member-xuxinhui">
+            <td class="term">6 許心慧 Cindy <span class="nickname-tag">小名：小慧</span></td>
+            <td>葉義輝 (夫)</td>
+            <td>
+              米嚕酷<br>
+              仙草
+            </td>
+          </tr>
+          <tr id="member-xuhengyuan">
+            <td class="term">9 許恆源 Jason <span class="nickname-tag">小名：源源</span></td>
+            <td>張斐淳 (妻)</td>
+            <td>
+              <strong>許妙香 八</strong><br>
+              <strong>許詩慈 十四</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch4">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BRANCH 5 -->
+  <div id="branch5" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>二女兒：許鳳亭 &amp; 朱煜文 (夫)</h2>
+      <p>第四代包含家族排行第 8、12 位。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代（含出生排序）</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫（含中文排序）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="member-zhuzhaopeng">
+            <td class="term">8 朱兆鵬 <span class="nickname-tag">小名：福兒寶</span></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr id="member-zhuzhenping">
+            <td class="term">12 朱珍萍 Ariel <span class="nickname-tag">小名：小心心</span></td>
+            <td>林庸書 (夫)</td>
+            <td><strong>林允 十八</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch5">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BRANCH 6 -->
+  <div id="branch6" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>四兒子：許仁傑 Jacob &amp; 蕭運炎 Amy (妻)</h2>
+      <p>第四代包含家族排行第 11、13 位。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代（含出生排序）</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫（含中文排序）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="term">11 許恆泰 Timothy</td>
+            <td>楊雅茹 Lou (妻)</td>
+            <td>
+              <strong>許以勒 David 十一</strong><br>
+              <strong>許以心 Lydia 十三</strong><br>
+              <strong>許以亮 Leo 十五</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="term">13 許恆裕 Kevin</td>
+            <td>邱佩汾 Francis (妻)</td>
+            <td><strong>許永全 Ivan 十七</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch6">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BRANCH 7 -->
+  <div id="branch7" class="topic-section">
+    <div class="left-page" style="border-right: none;">
+      <h2><span class="gen-badge gen-3">第三代</span>小女兒：許婷婷 Tammy</h2>
+      <p>第四代為家族排行第 14 位的李宛菁。</p>
+      <table class="styled-table">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 35%;">
+          <col style="width: 35%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>第四代（含出生排序）</th>
+            <th>第四代配偶</th>
+            <th>第五代子孫（含中文排序）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="member-liwanjing">
+            <td class="term">14 李宛菁 Ingrid <span class="nickname-tag">小名：菁菁</span></td>
+            <td>Cedric 張 (夫)</td>
+            <td>
+              <strong>張軒赫 Presly 十六</strong><br>
+              <strong>張以諾 Pascal 十九</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section class="member-editor" data-member-editor="branch7">
+        <h3>成員資料（可編輯）</h3>
+        <p class="editor-help">可直接編輯中文姓名、英文姓名、小名／暱稱及生日；上方系譜圖會即時同步。生日格式建議 YYYY.MM.DD。</p>
+        <div class="member-editor-content">載入成員資料中…</div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a href="lchen.html"><img src="ImageF/panic2.gif" alt="Home" style="vertical-align: middle; margin-right: 5px;"><i>Home</i></a>
+    <address style="margin-top: 10px; font-style: normal; color: #666;">
+      Created By: Liz Chen and formated by Gemini<br>
+      First Created: Nov 15, 2026
+    </address>
+  </div>
+
+  <script>
+    (function () {
+      const treeContainer = document.getElementById('family-tree-container');
+      const openBtn = document.getElementById('open-tree-btn');
+
+      function openExpandedTree() {
+        const svgEl = treeContainer.querySelector('svg');
+        if (!svgEl) return;
+
+        // Clone SVG and scale dimensions to 2x (4360 x 2480) so all vector fonts and elements render 2x larger
+        const clonedSvg = svgEl.cloneNode(true);
+        const viewBox = (clonedSvg.getAttribute('viewBox') || '0 0 2180 1240').split(/\s+/).map(Number);
+        const baseW = viewBox[2] || 2180;
+        const baseH = viewBox[3] || 1240;
+        const zoomFactor = 2;
+
+        clonedSvg.setAttribute('width', baseW * zoomFactor);
+        clonedSvg.setAttribute('height', baseH * zoomFactor);
+        clonedSvg.style.width = (baseW * zoomFactor) + 'px';
+        clonedSvg.style.height = (baseH * zoomFactor) + 'px';
+        clonedSvg.style.maxWidth = 'none';
+        clonedSvg.style.display = 'block';
+
+        // Remove interactive anchor jumps inside the standalone zoomed tab so clicking nodes doesn't fail
+        clonedSvg.querySelectorAll('a.svg-member-link').forEach(function (anchor) {
+          anchor.removeAttribute('href');
+          anchor.style.cursor = 'default';
+        });
+
+        const serializer = new XMLSerializer();
+        const svgMarkup = serializer.serializeToString(clonedSvg);
+
+        const newPageHtml = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>許氏家族五代系譜結構圖（2倍放大檢視）</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF6EE;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      overflow: auto;
+    }
+    .zoom-toolbar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      margin: 12px;
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid #D8C7A8;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      font-size: 14px;
+      color: #2B2623;
+    }
+    .zoom-toolbar button {
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2B2623;
+      background-color: #F3EAD8;
+      border: 1px solid #C9A87C;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .zoom-toolbar button:hover {
+      background-color: #E6D2B5;
+    }
+    .canvas-scroll-area {
+      padding: 0 24px 24px 24px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="zoom-toolbar">
+    <strong>許氏家族五代系譜結構圖（2倍放大檢視）</strong>
+    <span>請使用水平與垂直捲軸瀏覽完整系譜</span>
+    <button onclick="window.close()">關閉視窗</button>
+  </div>
+  <div class="canvas-scroll-area">
+    ${svgMarkup}
+  </div>
+</body>
+</html>`;
+
+        const newWin = window.open('', '_blank');
+        if (newWin) {
+          newWin.document.open();
+          newWin.document.write(newPageHtml);
+          newWin.document.close();
+        }
+      }
+
+      if (treeContainer) {
+        treeContainer.addEventListener('click', function (e) {
+          // Do not trigger new-page zoom if the user clicked on a linked member box
+          if (e.target.closest('a.svg-member-link')) {
+            return;
+          }
+          openExpandedTree();
+        });
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', openExpandedTree);
+      }
+    })();
+  </script>
+
+<script>
+(function () {
+  'use strict';
+  const svg = document.querySelector('#family-tree-container svg');
+  if (!svg) return;
+  const storageKey = 'xuFamilyTreeEditable_v1';
+  const branches = {};
+  for (let i = 1; i <= 7; i++) branches['branch' + i] = [];
+
+  function numeric(el, attr) { return Number(el.getAttribute(attr) || 0); }
+  function getCardTexts(rect) {
+    const x = numeric(rect, 'x'), y = numeric(rect, 'y');
+    const w = numeric(rect, 'width'), h = numeric(rect, 'height');
+    const cx = x + w / 2;
+    return Array.from(svg.querySelectorAll('text')).filter(t => {
+      const tx = numeric(t, 'x'), ty = numeric(t, 'y');
+      return Math.abs(tx - cx) < 1 && ty >= y && ty <= y + h;
+    }).sort((a,b) => numeric(a,'y') - numeric(b,'y'));
+  }
+  function branchFor(x, y) {
+    if (x < 380) return y >= 930 ? 'branch2' : 'branch1';
+    if (x < 730) return 'branch3';
+    if (x < 1100) return 'branch4';
+    if (x < 1460) return 'branch5';
+    if (x < 1810) return 'branch6';
+    return 'branch7';
+  }
+  function cleanName(label) {
+    return label.replace(/^\s*\d+\s*/, '').replace(/\s*\[[^\]]*\]/g, '').trim();
+  }
+  function extractNickname(label) {
+    const m = label.match(/\[([^\]]*)\]/);
+    return m ? m[1] : '';
+  }
+  function isDateText(value) { return /^\d{4}(?:[./-]\d{1,2}(?:[./-]\d{1,2})?)?$/.test(value.trim()); }
+
+  const cards = [];
+  Array.from(svg.querySelectorAll('rect')).forEach(rect => {
+    const w = numeric(rect, 'width'), h = numeric(rect, 'height');
+    if (w > 500 || h < 35) return;
+    const x = numeric(rect, 'x'), y = numeric(rect, 'y');
+    if (y < 250) return;
+    const texts = getCardTexts(rect);
+    if (!texts.length) return;
+    const first = texts[0];
+    const originalLabel = first.textContent.trim();
+    const displayName = cleanName(originalLabel);
+    if (!displayName) return;
+    const dateNode = texts.slice(1).find(t => isDateText(t.textContent));
+    const englishNode = texts.slice(1).find(t => t !== dateNode && !isDateText(t.textContent));
+    const nickname = extractNickname(originalLabel);
+    const date = dateNode ? dateNode.textContent.trim() : '';
+    const englishName = englishNode ? englishNode.textContent.trim() : '';
+    const key = 'p' + cards.length;
+    rect.dataset.memberKey = key;
+    first.dataset.memberName = displayName;
+    const card = { key, branch: branchFor(x,y), displayName, originalLabel, nickname, englishName, date, rect, first, englishNode, dateNode, texts };
+    cards.push(card);
+    branches[card.branch].push(card);
+  });
+
+  function createTextNode(card, y, fontSize, fill, weight) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const node = document.createElementNS(ns, 'text');
+    node.setAttribute('x', numeric(card.rect,'x') + numeric(card.rect,'width')/2);
+    node.setAttribute('y', y);
+    node.setAttribute('text-anchor', 'middle');
+    node.setAttribute('font-size', String(fontSize));
+    node.setAttribute('fill', fill);
+    if (weight) node.setAttribute('font-weight', weight);
+    node.dataset.memberKey = card.key;
+    card.rect.parentNode.insertBefore(node, card.rect.nextSibling);
+    return node;
+  }
+  function setEnglishName(card, value) {
+    if (!card.englishNode && value) {
+      const firstY = numeric(card.first, 'y');
+      card.englishNode = createTextNode(card, firstY + 17, 11.5, '#5C4B3B', '600');
+      if (card.dateNode) {
+        card.dateNode.setAttribute('y', Math.min(numeric(card.rect,'y') + numeric(card.rect,'height') - 5, firstY + 34));
+      }
+    }
+    if (card.englishNode) {
+      card.englishNode.textContent = value;
+      card.englishNode.style.display = value ? '' : 'none';
+    }
+  }
+  function setDate(card, value) {
+    if (!card.dateNode && value) {
+      const y = numeric(card.rect,'y') + numeric(card.rect,'height') - 7;
+      card.dateNode = createTextNode(card, y, 11, '#4A453F', null);
+      card.dateNode.dataset.memberBirthday = card.key;
+    }
+    if (card.dateNode) {
+      card.dateNode.textContent = value;
+      card.dateNode.style.display = value ? '' : 'none';
+    }
+  }
+  function applyCard(card, name, englishName, nickname, birthday) {
+    const prefix = (card.originalLabel.match(/^\s*\d+\s*/) || [''])[0];
+    let label = prefix + name.trim();
+    if (nickname.trim()) label += ' [' + nickname.trim() + ']';
+    card.first.textContent = label;
+    setEnglishName(card, englishName.trim());
+    setDate(card, birthday.trim());
+    const link = card.first.closest('a');
+    if (link) {
+      const title = link.querySelector('title');
+      if (title) title.textContent = name.trim() + (englishName.trim() ? '｜' + englishName.trim() : '') + (nickname.trim() ? '｜小名：' + nickname.trim() : '') + '（點擊查看明細）';
+    }
+  }
+
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (e) { saved = {}; }
+
+  function renderEditor(branch, list) {
+    const host = document.querySelector('[data-member-editor="' + branch + '"] .member-editor-content');
+    if (!host) return;
+    if (!list.length) { host.textContent = '此分支目前沒有可編輯的圖表成員。'; return; }
+    const table = document.createElement('table');
+    const thead = document.createElement('thead');
+    thead.innerHTML = '<tr><th style="width:22%">中文姓名</th><th style="width:22%">English Name</th><th style="width:28%">小名／暱稱</th><th style="width:28%">生日</th></tr>';
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    list.forEach(card => {
+      const current = saved[card.key] || {};
+      const name = current.name !== undefined ? current.name : card.displayName;
+      const englishName = current.englishName !== undefined ? current.englishName : card.englishName;
+      const nickname = current.nickname !== undefined ? current.nickname : card.nickname;
+      const birthday = current.birthday !== undefined ? current.birthday : card.date;
+      applyCard(card, name, englishName, nickname, birthday);
+      const tr = document.createElement('tr');
+      const inputs = [];
+      function addInput(value, placeholder, label) {
+        const td = document.createElement('td');
+        const input = document.createElement('input');
+        input.type = 'text'; input.placeholder = placeholder; input.value = value;
+        input.setAttribute('aria-label', card.displayName + ' ' + label);
+        td.appendChild(input); tr.appendChild(td); inputs.push(input);
+        return input;
+      }
+      const nameInput = addInput(name, '中文姓名', '中文姓名');
+      const englishInput = addInput(englishName, 'English name', 'English Name');
+      const nickInput = addInput(nickname, '小名／暱稱', '小名／暱稱');
+      const dateInput = addInput(birthday, 'YYYY.MM.DD', '生日');
+      function update() {
+        const data = { name: nameInput.value, englishName: englishInput.value, nickname: nickInput.value, birthday: dateInput.value };
+        saved[card.key] = data;
+        applyCard(card, data.name, data.englishName, data.nickname, data.birthday);
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+      }
+      inputs.forEach(input => input.addEventListener('input', update));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    host.replaceChildren(table);
+  }
+  Object.keys(branches).forEach(branch => renderEditor(branch, branches[branch]));
+
+  const exportButton = document.getElementById('export-family-data');
+  const importInput = document.getElementById('import-family-data');
+  if (exportButton) exportButton.addEventListener('click', () => {
+    const payload = { format: 'xu-family-tree-editable-v2', exportedAt: new Date().toISOString(), people: saved };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'xu-family-tree-data.json';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+  if (importInput) importInput.addEventListener('change', () => {
+    const file = importInput.files && importInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        if (!parsed.people || typeof parsed.people !== 'object') throw new Error('格式不符');
+        saved = parsed.people;
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+        Object.keys(branches).forEach(branch => renderEditor(branch, branches[branch]));
+        alert('編輯資料已匯入，系譜圖已更新。');
+      } catch (e) { alert('無法匯入：請選擇此系譜匯出的 JSON 備份檔。'); }
+      importInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+    <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth; /* Adds smooth scrolling when clicking links */
+    }
+
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 15px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+
+    /* Navigation links positioned below the title */
+    .nav-links {
+      display: flex;
+      gap: 70px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+#      height: 80vh;
+      width: 100vw;
+#      border-bottom: 4px solid #ddd;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      
+      /* FIX: Tells the browser to leave space above this element when scrolled to via anchor link */
+      scroll-margin-top: 100px; 
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto; /* Internal scrolling if content overflows */
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+#      border-right: 1px solid #eee;
+    }
+
+    /* Alternate background colors slightly for visual clarity between topics */
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    /* Title Row (Header) */
+    .styled-table th {
+      background-color: #d4edda; /* A soft, light green */
+      color: #155724;            /* Dark green text for high contrast */
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    /* Content Rows */
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+    }
+
+    /* Zebra striping: slightly different background for alternating content rows */
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Hover effect on content rows */
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+    .term {
+            font-weight: bold;
+            color: #2c3e50;
+            white-space: nowrap;
+    }
+
+    sutra-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fbf9f5; /* Warm, traditional paper-like tone */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  color: #2c2c2c;
+  line-height: 2.2;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.sutra-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #3b302a;
+  letter-spacing: 0.2em;
+}
+
+.sutra-section {
+  margin-bottom: 25px;
+  font-size: 1.15rem;
+}
+
+.sutra-mantra {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f3efe6;
+  border-left: 4px solid #8c6d53;
+  border-right: 4px solid #8c6d53;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #1f1f1f;
+}
+  /* Footer return link */
+   .page-footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  background-color: #ffffff;
+  border-top: 1px solid #eaeaea;
+  }
+    .footer-content {
+      display: inline-block;
+      text-align: left;
+    }
+    .backup-intro {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      background: #f8f9fa;
+      padding: 16px 20px;
+      border-left: 4px solid #1a73e8;
+      border-radius: 0 8px 8px 0;
+    }
+    </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">Documentation Hub</h1>
+    <div class="nav-links">
+      <a href="#topicDeAnza" class="nav-link">DeAnza College</a>
+      <a href="#topicMission" class="nav-link">Mission College</a>
+      <a href="#topicWestValley" class="nav-link">West Valley</a>
+    </div>
+  </nav>
+
+  <!-- TOPIC SECTION  Mission College -->
+  <div  class="topic-section">
+    <div id="topicMission" class="left-page">
+      <h2>Mission College</h2>
+      <p>3000 Mission College Blvd
+Santa Clara, CA 95054- 1897</p>
+      
+      <!-- Table Mission College -->
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Items</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cost</td>
+            <td><a href=https://mission.elumenapp.com/catalog/24-25/financial-aid#mainContent>Rigistration</a> , 
+            <a href=https://mission.elumenapp.com/catalog/24-25/other-fees#mainContent>Fees and Costs</a> , 
+            $46 per unit</td>
+          </tr>
+          <tr>
+            <td>Courses</td>
+            <td><a href="https://missioncollege.edu/academics/art/">Art Academy</a> and <a href="https://mission.elumenapp.com/catalog/24-25/department/art#mainContent">Courses</a></td>
+          </tr>
+          <tr>
+            <td>Calendars and Schedule</td>
+            <td> <a href="https://missioncollege.edu/calendar/">Calendar</a> , <a href=https://missioncollege.edu/class-schedule/>Schedule</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="topicWestValley" class="right-page">
+      <h2>West Valley College</h2>
+      <p>14000 Fruitvale Ave, Saratoga, California 95070</p>
+
+      <!-- Table West Valley -->
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Items</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cost</td>
+            <td><a href=https://www.westvalley.edu/admissions/>Admission</a> , 
+            <a href=https://www.westvalley.edu/admissions/fee-schedule.html>Fees and Costs</a> , 
+            $46 per unit</td>
+          </tr>
+
+          <tr>
+            <td>Courses</td>
+            <td> Catalog 2026-2027 : Art Courses <a href="https://www.westvalley.edu/catalog/courses/art/">Listings</a><br>
+      Winter session begins January 4. Spring semester begins January 30</td>
+          </tr>
+          <tr>
+            <td>Calendars and Schedule</td>
+            <td> Winter/Sprint 2027 <a href=https://www.westvalley.edu/classes/schedule/index.html>Schedule</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION DeAnza College -->
+  <div class="topic-section">
+    <div id="topicDeAnza" class="left-page">
+      <h2>DeAnza College</h2>
+      <p>21250 Stevens Creek Blvd., Cupertino, CA 95014</p>
+      <!-- Table West Valley -->
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Items</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cost</td>
+            <td><a href=https://www.deanza.edu/apply-and-register/admission-requirements.html>Admission</a> , 
+            <a href=https://www.deanza.edu/cashier/fees_glance.html>Fees and Costs</a> , 
+            $31 per unit<br>
+           Oct 23, 2026, I <a href=https://www.deanza.edu/apply-and-register/index.html>Applied</a> DeAnza through CCCApply, and an account is created with CCCApply.</td>
+          </tr>
+
+          <tr>
+            <td>Courses</td>
+            <td> <a href=https://deanza.elumenapp.com/catalog/2026-2027/course-listings#mainContent>Course Listing</a> , Art Courses <a href="https://www.deanza.edu/schedule/">Search</a> (Select Quarter, Department = Visual Arts and Desing)</td>
+          </tr>
+          <tr>
+            <td>Calendars and Schedule</td>
+            <td> <a href=https://www.deanza.edu/calendar/>Calendar</a> , <a href=https://www.deanza.edu/schedule/>Schedule</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>Women and Art ARTS 3TC- ONLINE</li>
+        <li>Beginning Drawing - Online and lab</li>
+        <li>Two Dimemsional Design ARTS 8 - ONLINE.This is a foundation course in the use of fundamental design elements and principles for two-dimensional art.</li>
+        <li>Watercolor Painting I <a href=https://www.deanza.edu/schedule/class-details.html?crn=48861&y=2027&q=S>ARTS 14A</a>  HYBRID</li>
+        <li>Design and Color <a href=https://www.deanza.edu/schedule/class-details.html?crn=43916&y=2027&q=S>ARS 12</a> - <b>Prerequiste</b>: ARTS 8</li>
+      </ol>
+    </div>
+    <div id="topicAdult"  class="right-page">
+      <h2>Foothill College</h2>
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Items</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cost</td>
+            <td><a href=https://foothill.edu/index.html>Admission</a> (Select ADDMINISION & FINANCIAL AID) , 
+            <a href=https://foothill.edu/apply-and-register/cashier/fees.html>Fees and Tuition</a> , 
+            $31 per unit<br>
+           <a href=https://foothill.edu/apply-and-register/admission/apply.html>Apply</a> through CCCApply, and an account is created with <a href=https://www.opencccapply.net/gateway/apply?cccMisCode=422>CCCApply</a>.</td>
+          </tr>
+
+          <tr>
+            <td>Courses</td>
+            <td> <a href=https://deanza.elumenapp.com/catalog/2026-2027/course-listings#mainContent>Course Listing</a> , Art Courses <a href="https://www.deanza.edu/schedule/">Search</a> (Select Quarter, Department = Visual Arts and Desing)</td>
+          </tr>
+          <tr>
+            <td>Calendars and Schedule</td>
+            <td> <a href=https://foothill.edu/calendar/index.html>Calendar</a> , <a href=https://www.deanza.edu/schedule/>Schedule</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>California Community Colleage</h2>
+      <table class="styled-table">
+        <!-- Controls column widths -->
+        <colgroup>
+           <col style="width: 30%;">
+           <col style="width: 70%;">
+        </colgroup>
+        <thead>
+        <!-- Title Row spanning across all 2 columns with no vertical dividers -->
+        <tr>
+           <th colspan="2" class="table-main-title">Accounts</th>
+        </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href=https://www.opencccapply.net/gateway/apply?cccMisCode=421>CCCApply</a></td>
+            <td>The OpenCCC single sign-in account allows you to access the online services of the California Community Colleges.<br>Username: pharoahnew@gmail.com</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION 3 -->
+  <div class="topic-section">
+    <div class="left-page">
+      <h2>Topic 3: Left Page</h2>
+      <p>Third topic pair left side content.</p>
+    </div>
+    <div class="right-page">
+      <h2>Topic 3: Right Page</h2>
+      <p>Third topic pair right side content.</p>
+    
+    </div>
+  </div>
+
+    <div class="page-footer">
+    <a href="lchen.html"><img src="ImageF/panic2.gif" alt="Home" style="vertical-align: middle; margin-right: 5px;"><i>Home</i></a>
+    <address style="margin-top: 10px; font-style: normal; color: #666;">
+    <div class="footer-content">
+      Created By: Liz Chen<br>
+      First Created: Oct 23, 2026 <br>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+

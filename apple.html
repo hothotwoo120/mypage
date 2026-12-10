@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+    <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth; /* Adds smooth scrolling when clicking links */
+    }
+
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 15px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+
+    /* Navigation links positioned below the title */
+    /* Container for navigation rows */
+    .nav-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 50px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+#      height: 80vh;
+      width: 100vw;
+#      border-bottom: 4px solid #ddd;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      
+      /* FIX: Tells the browser to leave space above this element when scrolled to via anchor link */
+      scroll-margin-top: 100px; 
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto; /* Internal scrolling if content overflows */
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+#      border-right: 1px solid #eee;
+    }
+
+    /* Alternate background colors slightly for visual clarity between topics */
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    /* Title Row (Header) */
+    .styled-table th {
+      background-color: #d4edda; /* A soft, light green */
+      color: #155724;            /* Dark green text for high contrast */
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    /* Content Rows */
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+    }
+
+    /* Zebra striping: slightly different background for alternating content rows */
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Hover effect on content rows */
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+    .term {
+            font-weight: bold;
+            color: #2c3e50;
+            white-space: nowrap;
+    }
+
+    sutra-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fbf9f5; /* Warm, traditional paper-like tone */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  color: #2c2c2c;
+  line-height: 2.2;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.sutra-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #3b302a;
+  letter-spacing: 0.2em;
+}
+
+.sutra-section {
+  margin-bottom: 25px;
+  font-size: 1.15rem;
+}
+
+.sutra-mantra {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f3efe6;
+  border-left: 4px solid #8c6d53;
+  border-right: 4px solid #8c6d53;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #1f1f1f;
+}
+/* Footer return link */
+  .page-footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+ }
+  .footer-content {
+      display: inline-block;
+      text-align: left;
+    }
+    </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">Documentation Hub</h1>
+    <div class="nav-links">
+      <a href="#topic1" class="nav-link">Topic 1</a>
+      <a href="#topic2" class="nav-link">Topic 2</a>
+      <a href="#topic3" class="nav-link">Topic 3</a>
+    </div>
+  </nav>
+
+  <!-- TOPIC SECTION 1 -->
+  <div id="topic1" class="topic-section">
+    <div class="left-page">
+      <h2>在 MacBook 上的意思</h2>
+        <h3>Voice Control</h3>
+        You tell Mac what to do, and Mac executes your commands.<br>
+        <br>
+        Use Voice Control commands to interact with your Mac <a href="https://support.apple.com/en-my/guide/mac-help/mh40719/26/mac/26">Link</a><br>
+        <br>
+        Use a custom vocabulary with Voice Control on Mac <a href="https://support.apple.com/en-my/guide/mac-help/mchl3eb7b79a/26/mac/26">Link</a>
+        <h3>Dictation（聽寫）</h3>
+    <p>You speak naturally, and Mac converts your speech into written text.<br>如果你在 MacBook 的設定中看到 <a href=https://support.apple.com/en-ca/guide/mac-help/mh40584/26/mac/26>Dictation</a>，它通常指的是「聽寫」功能。<br>
+       例如，你說：「Please send me the report.」Mac 就會輸入這句英文。</p>
+
+    <h3>Dictation 和 VoiceOver 有什麼不同？</h3>
+    <ul>
+        <li><strong>Dictation</strong>：你說話，Mac 幫你打字。</li>
+        <li><strong>VoiceOver</strong>：Mac 把螢幕上的文字和操作資訊唸出來，協助你操作電腦。</li>
+    </ul>
+    
+    <p><em>簡單記住：Dictation 是「語音變文字」；VoiceOver 是「螢幕資訊變語音」。</em></p>
+
+      
+    </div>
+    <div class="right-page">
+      <h2>Topic 1: Right Page</h2>
+      <p>This is the first topic's right page content.</p>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION 2 -->
+  <div id="topic2" class="topic-section">
+    <div class="left-page">
+      <h2>Topic 2: Left Page</h2>
+      <p>Scroll down the main page to reach this second topic pair!</p>
+    </div>
+    <div class="right-page">
+      <h2>Topic 2: Right Page</h2>
+      <p>Completely independent content for topic two's right side.</p>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION 3 -->
+  <div id="topic3" class="topic-section">
+    <div class="left-page">
+      <h2>Topic 3: Left Page</h2>
+      <p>Third topic pair left side content.</p>
+    </div>
+    <div class="right-page">
+      <h2>Topic 3: Right Page</h2>
+      <p>Third topic pair right side content.</p>
+
+      <!--- Sample Table in right-p panel-->
+      <!-- Table New -->
+      <table class="styled-table">
+        <!-- Controls column widths -->
+        <colgroup>
+           <col style="width: 20%;">
+           <col style="width: 20%;">
+           <col style="width: 60%;">
+        </colgroup>
+        <thead>
+        <!-- Title Row spanning across all 3 columns with no vertical dividers -->
+        <tr>
+           <th colspan="3" class="table-main-title">Combinding Header Row of all columns, in this case three columes</th>
+        </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td> column 1</td>
+            <td> column 2</td>
+            <td> column 3</td>
+          </tr>
+          <tr>
+            <td> </td>
+            <td> </td>
+            <td> </td>
+          </tr>
+          <tr>
+            <td> </td>
+            <td> </td>
+            <td> </td>
+          </tr>
+        </tbody>
+      </table>
+
+
+    </div>
+  </div>
+
+<div class="page-footer">
+    <a href="lchen.html"><img src="ImageF/panic2.gif" alt="Home" style="vertical-align: middle; margin-right: 5px;"><i>Home</i></a>
+    <address style="margin-top: 10px; font-style: normal; color: #666;">
+      Created By: Liz Chen<br>
+      First Created: Oct 29, 2026
+    </address>
+</div>
+</body>
+</html>
+
+
+

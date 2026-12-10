@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta name="robots" content="noindex, nofollow">
+<head>
+  <meta charset="UTF-8">
+  <title>詩詞歌賦</title>
+    <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth;
+    }
+
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    .page-title {
+      margin: 0 0 15px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 50px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section: 移除固定高度，讓內容自然延展 */
+    .topic-section {
+      display: flex;
+      width: 100vw;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border-bottom: 4px solid #ddd;
+      scroll-margin-top: 100px; 
+    }
+
+    /* Left and Right columns inside each topic row: 移除 overflow-y 以拿掉卷軸 */
+    .left-page, .right-page {
+      flex: 1;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+      border-right: 1px solid #eee;
+    }
+
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .styled-table th {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+    }
+
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Footer return link */
+    .page-footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      background-color: #ffffff;
+      border-top: 1px solid #eaeaea;
+    }
+    
+    blockquote {
+      background: #f9f9f9;
+      border-left: 4px solid #ccc;
+      margin: 1.5em 0;
+      padding: 10px 15px;
+      color: #444;
+    }
+    </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">詩詞歌賦</h1>
+    <div class="nav-links">
+      <a href="#poem" class="nav-link">王維：山居秋暝</a>
+      <a href="#topicLiBai" class="nav-link">李白 : 春夜宴從弟桃花園序</a>
+      <a href="#topicBasho" class="nav-link">松尾芭蕉 : 奧之細道-序文</a>
+    </div>
+  </nav>
+
+  <!-- TOPIC SECTION 3: 山居秋暝 -->
+  <div id="poem" class="topic-section">
+    
+    <!-- 左半頁：完整詩句、前言、前兩句解釋、表格 -->
+    <div class="left-page">
+      <h2>王維：山居秋暝</h2>
+      
+      <div style="background: #f9f6f0; border-left: 0px solid #2c3e50; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0; font-size: 1.3rem; font-weight: bold; color: #2c3e50; text-align: center; letter-spacing: 0.1em;">
+          空山新雨後，天氣晚來秋。<br>
+          明月松間照，清泉石上流。<br>
+          竹喧歸浣女，蓮動下漁舟。<br>
+          隨意春芳歇，王孫自可留。
+        </p>
+      </div>
+
+      <p>這首詩是唐代詩人王維的《山居秋暝》，是唐詩中描寫山林秋景的名作。<br>
+         描寫秋日雨後的山林夜景，透過明月、松林、清泉、竹林與蓮葉，表達清幽自然生活。<br>
+         「山居」是居住在山中；「秋暝」是秋天的傍晚。「暝」讀作 míng，意思是日暮、天色漸暗。
+      </p>
+
+      <h2>一、逐句解釋</h2>
+
+      <h3>1. 空山新雨後，天氣晚來秋。</h3>
+      <p><strong>字面意思：</strong><br>空曠幽靜的山林，剛剛下過一場雨；到了傍晚，秋天清涼的氣息更加明顯。</p>
+      <p><strong>詞語解釋：</strong></p>
+      <ul>
+        <li><strong>空山：</strong>山林幽靜、人跡稀少，給人空寂清幽的感覺。</li>
+        <li><strong>新雨後：</strong>剛下過雨，空氣清新，草木被雨水洗滌。</li>
+        <li><strong>晚來秋：</strong>傍晚時分，秋意漸濃。</li>
+      </ul>
+      <p><strong>意境：</strong>雨後的山林清新安靜，傍晚涼意使人感受到秋天到來，為全詩定下清幽基調。</p>
+
+      <h3>2. 明月松間照，清泉石上流。</h3>
+  
+      <p><strong>字面意思：</strong>明亮的月光穿過松樹枝葉照映山林；清澈的泉水從石頭上流過。兩句一靜一動，畫面鮮明。</p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>詩句</th>
+            <th>描寫</th>
+            <th>感受</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>明月松間照</td>
+            <td>月光穿過松林</td>
+            <td>安靜、明亮、柔和</td>
+          </tr>
+          <tr>
+            <td>清泉石上流</td>
+            <td>泉水流過石頭</td>
+            <td>清澈、靈動、自然</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>特點：</strong>月光靜止、泉水流動，一靜一動讓山林充滿生命力。詩人不直接說美，而是讓讀者從畫面與景物中感受。</p>
+    </div>
+
+    <!-- 右半頁：後兩句解釋、核心意涵、人生思考 -->
+    <div class="right-page">
+      <h3>3. 竹喧歸浣女，蓮動下漁舟。</h3>
+      <p>這兩句由自然景色轉向居民活動：</p>
+      <ul>
+        <li><strong>竹喧歸浣女：</strong>竹林傳來笑語，是洗衣女子歸來（先聞其聲，後見其人）。<br>
+         浣 (ㄏㄨㄢˋ)女 ：指洗衣服的女子、洗衣婦</li>
+        <li><strong>蓮動下漁舟：</strong>蓮葉搖動，是一艘漁船經過（先見動態，後察漁舟）。</li>
+      </ul>
+      <p><strong>巧妙之處：</strong>透過聲音與動態推知人事，展現出「有生活氣息的寧靜」。</p>
+
+      <h3>4. 隨意春芳歇，王孫自可留。</h3>
+      <p><strong>隨意春芳歇：</strong>任憑春天的花草凋謝，不必惋惜，秋景同樣有其獨特的美。</p>
+      <p><strong>王孫自可留：</strong>即使春天過去，這樣美好的山林仍值得留下居住。<br>
+      典故運用： 這裡化用了《楚辭·招隱士》中「王孫兮歸來，山中兮不可以久留」的句子（原意是勸隱士離開山林）。王維反其道而行之，表示縱使春天繁華已過，秋天依然有其獨特的美麗，人完全可以安心留下來。</p>
+<strong>不必留戀已經過去的春天；只要懂得欣賞當下，即使春天已經過去，秋天依然值得停留。</strong>
+      <h2>二、全詩的結構與美學</h2>
+      <ul>
+        <li><strong>層次推進：</strong>詩人的視角從遠處的「空山秋雨」拉近到「明月清泉」，再由無聲的自然景物過渡到有聲有色的人事活動（浣女、漁舟），最後收尾於心境的灑脫。</li>
+        <li><strong>動靜相生：</strong> 從月照松間的靜謐，到竹喧、蓮動的熱鬧，動靜交織，毫無違和感。</li>
+      </ul>
+
+      <h2>三、王維的核心心境與啟示</h2>
+      <strong>「詩佛」與山水田園詩宗</strong>： 王維與孟浩然齊名，並稱「王孟」，是盛唐山水田園詩派的代表人物。他的詩作清新空靈，常將繪畫美學融入詩中，蘇軾曾如此評價：「味摩詰之詩，詩中有畫；觀摩詰之畫，畫中有詩。」<br>
+      這首詩完美體現了他融合自然與禪理的哲思：
+      <ul>
+      <li><strong>接受無常</strong>：就像「春芳歇」一樣，萬物有生有滅、四季更迭是自然規律，無需感到遺憾或焦慮。</li>
+      <li><strong>不隨俗浮沉</strong>： 「王孫自可留」展現了一種獨立自主的生活態度——不需要迎合別人的標準去追逐熱鬧，清楚自己喜愛什麼、什麼能安頓心靈，便足以自得其樂。</li>
+      </ul>
+      這正是《山居秋暝》歷經千年依然動人的原因：它描繪的不僅是秋山的黃昏，更是人在面對時間流逝與環境變遷時，一份豁達、自在而溫潤的內心安頓。<br>
+   <br>
+      <strong>文人畫之祖</strong>： 在藝術史上，王維被唐代著名的張彥遠尊為「南宗畫之祖」。他將水墨畫的意境推向新高度，對後世中國文人畫的發展影響深遠。<br>
+
+
+    </div>
+
+  </div>
+
+    <!-- TOPIC SECTION  -->
+<!-- TOPIC SECTION 1: 唐·李白《春夜宴從弟桃花園序》 -->
+  <div id="topicLiBai" class="topic-section">
+    <div class="left-page">
+      <h2>李白 (701–762 年): 春夜宴從弟桃花園序</h2>
+            <p>這篇文章描寫李白與 家族中的弟弟(從弟=堂弟) 們，在春天夜晚於桃花園中飲酒、賞花、吟詩的雅集。文章表面寫宴飲之樂，實際上也表達了他對人生短暫、時光易逝的感慨。</p>
+            <p>李白抒發人生哲理與兄弟聚會歡樂的名作，文字流麗，氣象萬千。</p>
+      <div style="background: #f9f6f0; border-left: 0px solid #2c3e50; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0; font-size: 1.3rem; font-weight: bold; color: #2c3e50; text-align: left; letter-spacing: 0.1em;">
+          夫天地者，萬物之逆旅也；光陰者，百代之過客也。<br>
+          而浮生若夢，為歡幾何？<br>
+          古人秉燭夜遊，良有以也。<br>
+          況陽春召我以煙景，大塊假我以文章。<br>
+          會桃花之芳園，序天倫之樂事。<br>
+          群季俊秀，皆為惠連；吾人詠歌，獨慚康樂。<br>
+          幽賞未已，高談轉清。<br>
+          開瓊筵以坐花，飛羽觴而醉月。<br>
+          不有佳作，何伸雅懷？<br>
+          如詩不成，罰依金谷酒數。
+        </p>
+      </div>
+      
+
+       <table class="styled-table">
+        <colgroup>
+            <col style="width: 20%;">
+            <col style="width: 40%;">
+            <col style="width: 40%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>層次</th>
+                <th>原文</th>
+                <th>體會</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>人生的短暫</td>
+                <td>「浮生若夢，為歡幾何？」</td>
+                <td>提醒我們生命有限，不要等到失去才懂得珍惜。</td>
+            </tr>
+            <tr>
+                <td>自然的美好</td>
+                <td>「陽春召我以煙景，大塊假我以文章。」</td>
+                <td>大自然的美景就像一份禮物，值得我們用心欣賞。</td>
+            </tr>
+            <tr>
+                <td>親情與當下</td>
+                <td>「會桃花之芳園，序天倫之樂事。」</td>
+                <td>真正的快樂，不只是美酒、美景，更是與親人相聚、分享生活。</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    
+    <div class="right-page">
+      <h2>逐句白話翻譯</h2>
+      <ol>
+        <li><strong>夫天地者，萬物之逆旅也；光陰者，百代之過客也。</strong><br>
+          天地 是 萬物 暫時停留的旅館、客舍；時間 則是 不停向前的旅客，從古至今，沒有任何人能夠留住它。<br>
+          <br>
+          但在古代，「逆」還有另一個意思：迎接、迎候。所以「逆旅」的「逆」，不是逆境的逆，而是迎接旅人的意思。<br>
+          人和萬物都只是天地間的過客，沒有什麼能夠永遠停留。時間不停流逝，人生也十分短暫。</li>
+        <br>
+        <li><strong>而浮生若夢，為歡幾何？</strong><br>
+          人生短暫而變幻無常，就像一場夢，能夠真正 享受歡樂、尋求快樂 的時光，又有多少、能有多久？「浮生」指短暫、變幻不定的人生。<br>
+        <br>
+        既然人生如夢，時間又如此短暫，就更應該珍惜當下，不要辜負生命中的美好時光。
+        </li>
+        <br>
+        <li><strong>古人秉燭夜遊，良有以也。</strong><br>
+          古人 拿著 燭火 在夜晚遊玩，確實 是有原因，道理的。<br>
+        <br>
+          白天的時間不夠享受人生，晚上也要把握機會歡聚。李白認為，古人珍惜時間、把握歡樂的做法，是很有道理的。</li>
+        <br>
+        <li><strong>況陽春召我以煙景，大塊假我以文章。</strong><br>
+          何況，溫暖美好的春天 用如煙似霧的美景 召喚我們，大自然 又把美麗的景色與萬物的文采 賦予我們。「大塊」指大自然；「文章」在這裡指自然界美麗而有文采的景象。<br>
+          <br>
+          何況春天用迷人的景色召喚著我，大自然又賦予我如此美麗多彩的風光。
+        </li>
+        <br>
+        <li><strong>會桃花之芳園，序天倫之樂事。</strong><br>
+          相聚在桃花盛開的美麗園林，暢敘兄弟親人之間的天倫之樂。「序」在此有敘說、暢談之意；「天倫」指親人、兄弟之間的親情。<br>
+           <br>
+           這次聚會不只是欣賞春天的美景，更重要的是與家人、兄弟相聚，共享親情。
+        </li>
+        <br>
+        <li><strong>群季俊秀，皆為惠連；吾人詠歌，獨慚康樂。</strong><br>
+          各位弟弟都才華出眾，個個像南朝才子謝惠連；相比之下，我吟詩作歌的才能遠不及 謝康樂（謝靈運），實在感到慚愧。這是李白以典故稱讚弟弟們的文才，也帶有自謙的意味。</li>
+        <br>
+        <li><strong>幽賞未已，高談轉清。</strong><br>
+          靜靜地欣賞幽雅美麗 的 興致 還沒有結束，高雅、深刻的談論 又變得更加清新、投契。<br>
+          <br>
+          賞景的興致還沒有結束，又開始暢談詩文、人生和理想，氣氛越來越融洽。
+        </li>
+        <br>
+        <li><strong>開瓊筵以坐花，飛羽觴而醉月。</strong><br>
+          擺開 精美華麗的宴席，坐在花叢之間；酒杯在席間傳遞，在月光下飲酒，陶醉其中。「瓊筵」指華美的宴席；「羽觴」是古代像鳥形的酒杯。</li>
+        <br>
+        <li><strong>不有佳作，何伸雅懷？</strong><br>
+          如果沒有寫出美好的詩篇，又怎麼能抒發我們高雅的情懷呢？</li>
+        <br>
+        <li><strong>如詩不成，罰依金谷酒數。</strong><br>
+          如果有人作不出詩，就按照金谷園宴會的規矩罰酒。「金谷」指西晉石崇的金谷園；宴集時有作詩的規矩，不能成詩者便要依約罰酒。</li>
+      </ol>
+    </div>
+  </div>
+
+
+<!-- TOPIC SECTION Basho: 松尾芭蕉《奧之細道》序文 -->
+  <div id="topicBasho" class="topic-section">
+    <div class="left-page">
+      <h2>松尾芭蕉 (1644–1694 年)：《奧之細道》序文</h2>
+
+      <p>這段文字出自日本江戶時代俳人松尾芭蕉的紀行作品《奧之細道》（おくのほそ道/Oku no Hosomichi）開篇。芭蕉於 1689 年出發旅行，將旅途中的風景、歷史遺跡與人生感悟寫入作品。</p>
+
+      <h2>開篇 序文</h2>
+      <div style="background: #f9f6f0; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif JP', 'Noto Serif TC', serif; line-height: 2;">
+        <p style="margin: 0; font-size: 1.3rem; font-weight: bold; color: #2c3e50; text-align: left; letter-spacing: 0.1em;">
+          <font color="red">月日は百代の過客にして、行きかふ年もまた旅人なり</font>。<br>
+          舟の上に生涯を浮かべ、馬の口とらへて老いを迎ふる者は、日々旅にして、旅を栖とす。<br>
+          古人も多く旅に死せるあり。<br>
+          予もいづれの年よりか、片雲の風に誘はれて、漂泊の思ひやまず。<br>
+          海浜にさすらへ、去年の秋、江上の破屋に蜘蛛の古巣を払ひて、やや年も暮れ、春立てる霞の空に、白河の関越えんと、そぞろ神の物につきて心を狂はせ、道祖神の招きにあひて取るもの手につかず。<br>
+          もも引の破れをつづり、笠の緒付けかへて、三里に灸すゆるより、松島の月先づ心にかかりて、住める方は人に譲り、杉風が別墅に移るに、<br><br>
+          草の戸も住替る代ぞひなの家<br>
+          面八句を庵の柱に懸置く。
+        </p>
+      </div>
+      <table class="styled-table">
+  <thead>
+    <tr>
+      <th>日文</th>
+      <th>假名讀音</th>
+      <th>發音</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>月日</td>
+      <td>つきひ</td>
+      <td>Tsukihi</td>
+    </tr>
+    <tr>
+      <td>百代</td>
+      <td>はくたい</td>
+      <td>hakutai</td>
+    </tr>
+    <tr>
+      <td>過客</td>
+      <td>かかく</td>
+      <td>kakaku</td>
+    </tr>
+    <tr>
+            <td>行きかふ</td>
+            <td>ゆきかう</td>
+            <td>Yukikau</td>
+        </tr>
+        <tr>
+            <td>年</td>
+            <td>とし</td>
+            <td>Toshi</td>
+        </tr>
+        <tr>
+            <td>も</td>
+            <td>も</td>
+            <td>Mo</td>
+        </tr>
+        <tr>
+            <td>また</td>
+            <td>また</td>
+            <td>Mata</td>
+        </tr>
+        <tr>
+            <td>旅人</td>
+            <td>たびびと</td>
+            <td>Tabibito</td>
+        </tr>
+        <tr>
+            <td>なり</td>
+            <td>なり</td>
+            <td>Nari</td>
+        </tr>
+  </tbody>
+</table>
+      <h2>與李白的名句對照</h2>
+      <p><strong>李白《春夜宴從弟桃花園序》：</strong></p>
+      <blockquote>夫天地者，萬物之逆旅也；光陰者，百代之過客也。</blockquote>
+      <p><strong>松尾芭蕉《奧之細道》：</strong></p>
+      <blockquote>月日は百代の過客にして、行きかふ年もまた旅人なり。</blockquote>
+      <p>李白把時間比喻成旅人；芭蕉則把日月與歲月都看作旅人，並進一步把自己的人生也視為一場旅行。</p>
+    </div>
+
+    <div class="right-page">
+      <table class="styled-table">
+  <tbody>
+    <tr>
+      <td>日文漢字</td>
+      <td>奥の細道</td>
+    </tr>
+    <tr>
+      <td>平假名</td>
+      <td>おくのほそみち</td>
+    </tr>
+    <tr>
+      <td>羅馬拼音</td>
+      <td>Oku no Hosomichi</td>
+    </tr>
+  </tbody>
+</table>
+
+      <h2>中文白話翻譯</h2>
+      <p>日月就像穿越百代 （Tsukihi wa hakutai no kakaku ni shite）、匆匆而過的旅人，來來往往、交替更迭的歲月，也都是旅人。</p>
+      <p>那些一生漂泊在船上的人，或牽著馬匹四處奔走、直到年老的人，每一天都在旅行，並且把旅行當成自己的居所。</p>
+      <p>古往今來，也有許多人在旅途中結束生命。</p>
+      <p>我從不知哪一年開始，也受到天空中一片浮雲的引誘，始終無法停止漂泊的念頭。</p>
+      <p>我曾在海邊四處遊蕩。去年秋天，我回到江邊那間破舊的小屋，清除了蜘蛛結下的舊網。轉眼間，一年又將結束。</p>
+      <p>當春天來臨，天空籠罩著春霞，我開始想要越過白河關。彷彿有一種神祕的力量附在身上，使我心神不寧；又像受到道路守護神的召喚，整個人心不在焉，連手邊的事情都無法專心完成。</p>
+      <p>我縫補破舊的綁腿，重新繫好斗笠的帶子，又在足三里穴施灸，為長途旅行做準備。</p>
+      <p>然而，松島的明月早已先在我心中浮現，令我魂牽夢縈。</p>
+      <p>於是，我把原來居住的房子讓給別人，搬到朋友杉風的別墅居住。</p>
+      <p>並寫下這首俳句：</p>
+      <blockquote>草の戸も住替る代ぞひなの家</blockquote>
+      <p>即使是這間簡陋的草庵，如今也換了新的主人，成了迎接女兒節（雛祭）的家。</p>
+      <p>我把這首俳句及其相關的八句連歌，掛在草庵的柱子上，作為離別的紀念。</p>
+
+      <h2>整篇序文的核心思想</h2>
+      <p>人生本來就是一場旅行。時間不會為任何人停留，居所也只是暫時的停靠。與其執著於永遠擁有，不如珍惜每一段相遇、每一處風景，以及生命正在經歷的每一刻。</p>
+
+      <h2>這段文字最值得思考的三個地方</h2>
+
+      <h3>1. 月日は百代の過客</h3>
+      <p>時間不是靜止的，而是永遠向前流動。每一代人都只是時間旅途中的過客。</p>
+
+      <h3>2. 日々旅にして、旅を栖とす</h3>
+      <p>「栖」就是居所、棲身之處。</p>
+      <p>芭蕉不只是說自己喜歡旅行，而是把旅行視為生命的常態。家不一定是固定的房子，人生也不一定要停留在某個地方。</p>
+
+      <h3>3. 漂泊の思ひやまず</h3>
+      <p>這句很有意思。</p>
+      <p>芭蕉說自己受到浮雲的引誘，始終無法停止漂泊的念頭。</p>
+      <p>這不只是想出去旅行，而是一種內在的生命渴望：對未知世界的嚮往，以及對人生無常的體會。</p>
+
+
+    </div>
+  </div>
+
+
+  <div class="page-footer">
+      <a href="lchen.html"><img src="ImageF/panic2.gif" alt="Home" style="vertical-align: middle; margin-right: 5px;"><i>Home</i></a>
+      <address style="margin-top: 10px; font-style: normal; color: #666;">
+        Created By: Liz Chen with Gemini's 排版<br>
+        First Created: Oct 31, 2026
+      </address>
+  </div>
+</body>
+</html>

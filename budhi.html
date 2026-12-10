@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth; /* Adds smooth scrolling when clicking links */
+    }
+
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 15px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+#      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    /* Navigation links positioned below the title */
+    /* Container for navigation rows */
+    .nav-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 50px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+#      height: 80vh;
+      width: 100vw;
+#      border-bottom: 4px solid #ddd;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      
+      /* FIX: Tells the browser to leave space above this element when scrolled to via anchor link */
+      scroll-margin-top: 100px; 
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto; /* Internal scrolling if content overflows */
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+#      border-right: 1px solid #eee;
+    }
+
+    /* Alternate background colors slightly for visual clarity between topics */
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    /* Title Row (Header) */
+    .styled-table th {
+      background-color: #d4edda; /* A soft, light green */
+      color: #155724;            /* Dark green text for high contrast */
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    /* Content Rows */
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+    }
+
+    /* Zebra striping: slightly different background for alternating content rows */
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Hover effect on content rows */
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+    .term {
+            font-weight: bold;
+            color: #2c3e50;
+            white-space: nowrap;
+    }
+    /* Footer return link */
+.page-footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+}
+.footer-content {
+      display: inline-block;
+      text-align: left;
+}
+  .content-div {
+    padding-left: 20px;  /* Space on the left */
+    padding-right: 20px; /* Space on the right */
+    /* Alternatively, use shorthand: padding: 0 20px; */
+  }
+
+    </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">Buddhi</h1>
+    <div class="nav-rows">
+      <!-- Row 1 -->
+      <div class="nav-links">
+         <a href="#topicHeart" class="nav-link">心經</a>
+         <a href="#topicDimond" class="nav-link">金剛經</a>
+         <a href="#topicCundi" class="nav-link">準提佛母</a>
+      </div>
+      <!-- Row 2 -->
+      <div class="nav-links">
+         <a href="#topicGL" class="nav-link">Glossary</a>
+         <a href="#topicEnlighting" class="nav-link">開釋</a>
+         <a href=#topicDynasty>朝代</a>
+      </div>
+      <!-- Row 3 -->
+      <div class="nav-links">
+         <a href="#topicXZ" class="nav-link">玄奘法師</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOPIC SECTION Glossary -->
+  <div id="topicGL" class="topic-section">
+    <div class="left-page">
+      <h2>Glossary</h2>
+      <!-- Table Glossary -->
+      <table class="styled-table">
+        <thead>
+            <tr>
+                <th>名詞</th>
+                <th>解釋</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">色</td>
+                <td>物質：頭骨、皮膚、血肉等物質的部分. 物質 零件組合而成 </td>
+            </tr>
+            <tr>
+                <td class="term">咒</td>
+                <td>
+                    梵文 mantra 通常翻譯為「咒」或「真言
+                </td>
+            </tr>
+            <tr>
+                <td class="term">經</td>
+                <td>翻譯成 sutra。</td>
+            </tr>
+            <tr>
+                <td class="term">三昧</td>
+                <td>梵文 (Samādhi) 原意為等持、正心行處或定，通常被翻譯為「定」<br>
+                    「入三昧」並非一般人所理解的「昏睡」或「什麼都不想」，而是一種超越世俗煩惱、覺悟宇宙實相的深定。<br>
+                    在佛教中，「佛陀進入三昧」（或稱入定、正定）是指佛陀將散亂的心念攝持專一，進入一種極度深沉、寂靜且具備高度覺照力的精神狀態。</td>
+            </tr>
+            <tr>
+                <td class="term">自在</td>
+                <td>沒有束縛、沒有恐懼、不被煩惱牽動</td>
+            </tr>
+            <tr>
+                <td class="term">自性</td>
+                <td>「獨立存在、不依賴任何條件、永遠不變」的本質。佛法的核心觀點是一切法無自性</td>
+            </tr>
+            <tr>
+                <td class="term">究竟</td>
+                <td>
+                    - <strong>究：</strong>探究<br>
+                    - <strong>竟：</strong>到達終點<br>
+                    合起來就是徹底探究到最終的真理（亦可指：徹底、最後、無退轉）
+                </td>
+            </tr>
+            <tr>
+                <td class="term">波若<br>心經關鍵字</td>
+                <td>究竟圓滿的大智慧，這智慧能夠讓我們通向大自在解脫的彼岸<br>
+                    若沒有 圓滿究竟的大智慧 沒辦法 照見五蘊皆空 ， 更沒辦法 度一切苦厄</td>
+            </tr>
+            <tr>
+                <td class="term">涅槃</td>
+                <td>心完全不被煩惱和生死束縛的境界</td>
+            </tr>
+            <tr>
+                <td class="term">菩提</td>
+                <td>比「覺悟」更深一層。字面意思是覺悟、覺醒，指對宇宙真相的徹底看見</td>
+            </tr>
+            <tr>
+                <td class="term">十八界<br>心經關鍵字</td>
+                <td>界 是範疇 在自己世界<br>
+                    佛教裡說 十八界 = 六根 + 六塵 + 六識
+                    <ul>
+                        <li><strong>六根：</strong>眼、耳、鼻、舌、身、意</li>
+                        <li><strong>六塵：</strong>色、聲、香、味、觸、法</li>
+                        <li><strong>六識：</strong>眼識、耳識、鼻識、舌識、身識、意識</li>
+                        <li><strong>六界：</strong>根與塵的交互作用形成的知覺範圍，如眼界就是眼+色所生的知覺界</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="term">舍利子</td>
+                <td>佛陀的弟子，舍利弗（梵文 Śāriputra). 智慧第一</td>
+            </tr>
+            <tr>
+                <td class="term">南無本師釋迦牟尼佛</td>
+                <td>我皈依、恭敬並依靠我們的根本導師——釋迦牟尼佛
+                    <ul>
+                        <li><strong>南無：</strong>來自梵語 Namo，意思是「皈依、敬禮、歸命」，表示尊敬與依靠</li>
+                        <li><strong>本師：</strong>「根本的老師」，指導眾生解脫生死的最根本導師</li>
+                        <li><strong>釋迦牟尼佛：</strong>悉達多·喬達摩（Siddhartha Gautama），成道後被尊稱為佛陀</li>
+                    </ul>    
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>佛陀講經</h2>
+    <p>佛陀在四個地方 四處 十六會, 4個不同地方 說法 十六次的聚會.<br>
+       根據記載 佛陀講心經, 在王舍城 靈鷲山 鷲峰山 像鷲鳥山形</p>
+    <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Where (地點)</th>
+        <th>What he did (事蹟)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>王舍城靈鷲山 (Gṛdhrakūṭa)</td>
+        <td>七會</td>
+      </tr>
+      <tr>
+        <td>舍衛國孤獨園</td>
+        <td>金剛經講經處</td>
+      </tr>
+    <tr>
+        <td>天宮</td>
+        <td>只講一次 不在人間 在 他化自在天宮 不在人間</td>
+      </tr>
+      <tr>
+        <td>王舍城竹林精舍 (Veṇuvana)</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+    <div class="right-page">
+      <h2>Glossary (cont)</h2>
+      <h3>十二因緣</h3>
+      <table class="styled-table">
+        <thead>
+            <tr>
+                <td colspan="2">十二因緣將生命串聯成一個沒有起點、周而復始的圓圈：
+                    <ul>
+                        <li><strong>過去的因：</strong>1. 無明、2. 行</li>
+                        <li><strong>現在的果：</strong>3. 識、4. 名色、5. 六入、6. 觸、7. 受</li>
+                        <li><strong>現在的因：</strong>8. 愛、9. 取、10. 有</li>
+                        <li><strong>未來的果：</strong>11. 生、12. 老死</li>
+                    </ul>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">1. 無明</td>
+                <td>
+                    就是無知、沒有徹底了解（覺培法師）。無法如實了解事物的真實狀態，因此產生錯誤的認知、執著與煩惱<br>
+                    這裡的「明」不是一般的知識或聰明，而是能夠如實看清生命與事物的智慧。「無明」也不是完全沒有知識，而是缺乏這種洞察真相的智慧<br>
+                    <strong>一、無明是：</strong>
+                    <ul>
+                        <li><strong>不明白無常：</strong>萬事萬物都在變化，但我們常常希望人、關係、身體與生活永遠保持原來的樣子（例如：我們知道人會老，卻很難真正接受自己的身體正在改變）</li>
+                        <li><strong>不明白無我：</strong>我們通常認為有一個固定不變、完全獨立的「我」。但從佛教觀點來看，身心皆因條件而持續變化，找不到獨立不變的自我本質</li>
+                        <li><strong>不明白緣起：</strong>事物的形成都依賴不同的原因與條件，但我們容易把事情看成孤立、固定的存在。（例如：認為某個人天生就是壞人，卻忽略其經歷與環境）</li>
+                    </ul>
+                    <strong>二、在十二因緣中的位置：</strong>第一環是無明，接著是行。這表示無明是造成後續造作與輪迴的重要條件<br>
+                    <strong>三、無明不是愚笨：</strong>一個人可以很聰明、學識豐富、善於分析，卻仍然有無明（無法如實看見無常、無我、緣起與執著<br>
+                    <strong>四、無明盡：</strong>無明是依條件而生的，智慧生起時無明便能止息，不必把無明當成實體去消滅
+                </td>
+            </tr>
+            <tr>
+                <td class="term">2. 行</td>
+                <td>在無明影響下產生的意志活動、造作與業（不只是一般的行為</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>佛經 結構</h3>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <td colspan="2" >
+                    一部標準的佛經通常劃分為三個核心部分：
+                    <ol>
+                        <li><strong>序分（引起分）：</strong>交代法會發起的因緣（如「如是我聞：一時，佛在某處……」</li>
+                        <li><strong>正宗分（正說分）：</strong>核心本體，深入闡述經文的義理與實修方法</li>
+                        <li><strong>流通分（結勸分）：</strong>總結與弘揚，大眾信受奉行，將法水流傳至未來</li>
+                    </ol>
+                    這三部分如同文章的「開頭、正文、結尾」，各自承擔著不同的弘法功能。您提到的「正宗分」與「流通分」即為其中最重要的兩個部分
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td class="term">正宗分<br>The Main Discourse</td>
+                <td>經文的核心精髓<br>
+                    含義：這是整部經典的核心主體與靈魂。<br>
+                    主要內容：<br>
+                    在這一部分中，佛陀會正式宣說該部經典的究竟義理、核心教法以及具體的修行方法<br>
+                    例如在《金剛經》中，正宗分就是佛陀回答須菩提「雲何應住？雲何降伏其心？」的一系列深奧問答，闡述「無相、無住、無我」的般若空性<br>
+                    作用：它是整部經最主要傳遞的真理與修行指導，讓修行者明白宇宙人生的真相與解脫之道</td>
+            </tr>
+            <tr>
+                <td class="term">流通分<br>The Main Discourse</td>
+                <td>教法的傳承與弘揚<br>
+                    含義：這是經典的結尾部分，意指將佛陀所說的法「流布、通達於後世與十方<br>
+                    主要內容：<br>
+                     在正宗分講完後，通常會有聽法的弟子（如大眾、菩薩或羅漢）發願受持、感恩讚嘆，或者佛陀交代大眾應當如何守護、流通這部經
+                    <br>
+                    例如許多經文最後都會提到：大眾聽聞佛法後，「歡喜奉行，作禮而去」。這意味著法音不絕，一代一代流傳下去<br>
+                    作用：<br>
+                    確保法脈延續：鼓勵後人讀誦、受持、為人演說，使正法常駐世間<br>
+                    產生實際功效：強調聽聞此經的功德利益（如能消災、得福、開智慧），激發後人修行的信心</td>
+            </tr>
+
+        </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION  佛教術語 -->
+  <div id="topicTerm" class="topic-section">
+    <div class="left-page">
+      <h2>佛教術語</h2>
+      <!-- 關於「尊格」的說明與範例表格 -->
+<div style="margin: 20px 0;">
+    <h3>尊格</h3>
+    <p>「尊格」是佛教，尤其密教研究中使用的術語：</p>
+    <ul style="margin: 5px 0 15px 0; padding-left: 20px;">
+        <li><strong>尊：</strong>值得尊敬、禮拜的對象。</li>
+        <li><strong>格：</strong>身分、形象或宗教地位。</li>
+    </ul>
+    <p>簡單來說，尊格就是佛教信仰及修持中，具有特定身分、象徵意義和修持地位的尊貴對象。</p>
+
+    <!-- 尊格範例表格 -->
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>尊格</th>
+                <th>身分或象徵</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">釋迦牟尼佛</td>
+                <td>佛陀、佛教教主</td>
+            </tr>
+            <tr>
+                <td class="term">阿彌陀佛</td>
+                <td>西方極樂世界教主</td>
+            </tr>
+            <tr>
+                <td class="term">觀世音菩薩</td>
+                <td>大慈大悲的菩薩</td>
+            </tr>
+            <tr>
+                <td class="term">文殊菩薩</td>
+                <td>智慧的象徵</td>
+            </tr>
+            <tr>
+                <td class="term">準提佛母</td>
+                <td>密教中與七俱胝佛及清淨智慧、功德相關的本尊</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+    </div>
+    <div class="right-page">
+      <h2>佛教術語 (cont)</h2>
+      
+  <h3>「三藏」</h3>
+
+  <p>
+    「三藏」不是一個人的名字，而是佛教對三大類經典的總稱。
+    精通經、律、論三藏的高僧，可以尊稱為「三藏法師」。
+  </p>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>名稱</th>
+        <th>內容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>經藏</td>
+        <td>佛陀所說的教法，記載佛陀的教導。</td>
+      </tr>
+      <tr>
+        <td>律藏</td>
+        <td>佛教僧團的戒律與生活規範。</td>
+      </tr>
+      <tr>
+        <td>論藏</td>
+        <td>解釋、研究及闡述佛法的論著。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>簡單理解：</strong>
+    三藏就是佛教的經、律、論三大類經典。
+    「三藏法師」是對精通這三類佛教典籍的高僧的尊稱，
+    並不是某一個人的專屬名字。
+  </p>
+
+  <h3>著名的三藏法師</h3>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>人物</th>
+        <th>身分與貢獻</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>玄奘三藏</td>
+        <td>
+          唐代著名佛經翻譯家，前往印度求法，
+          翻譯大量佛教經典。
+        </td>
+      </tr>
+      <tr>
+        <td>金剛智三藏</td>
+        <td>
+          印度密教大師，將金剛界密法傳入唐朝。
+        </td>
+      </tr>
+      <tr>
+        <td>不空三藏</td>
+        <td>
+          金剛智的弟子，唐代重要密教大師及佛經翻譯家。
+        </td>
+      </tr>
+    </tbody>
+  </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION Heart Sutra -->
+  <div id="topicHeart" class="topic-section">
+    <div class="left-page">
+    <h2>般若波羅蜜多心經</h2>
+
+
+      <div style="background: #f9f6f0; border-left: 0px solid #2c3e50; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0; font-size: 1.1rem; font-weight: bold; color: #2c3e50; text-align: left; letter-spacing: 0.1em;">
+觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。<br>
+舍利子！色不異空，空不異色；色即是空，空即是色。<br>
+受想行識，亦復如是。<br>
+<br>
+舍利子！是諸法空相：不生不滅，不垢不淨，不增不減。<br>
+是故空中無色，無受想行識；無眼耳鼻舌身意，無色聲香味觸法；<br>
+無眼界，乃至無意識界；<br>
+無無明，亦無無明盡；<br>
+乃至無老死，亦無老死盡；<br>
+無苦集滅道，無智亦無得。<br>
+<br>
+以無所得故，菩提薩埵，依般若波羅蜜多故，心無罣礙；<br>
+無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。<br>
+三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。<br>
+<br>
+故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。<br>
+故說般若波羅蜜多咒，即說咒曰：<br>
+
+揭諦，揭諦，波羅揭諦，波羅僧揭諦，菩提娑婆訶。
+        </p>
+      </div>
+
+    
+    <h4>心經 關鍵字</h4>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>名詞</th>
+                <th>解釋</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">心</td>
+                <td>就是核心 精要, 精華 </td>
+            </tr>
+            <tr>
+                <td class="term">空</td>
+                <td>空 不是沒有， 仰仗條件因緣後而 暫時有 （不會掉入執著裡）<br>
+                  空是變化無窮的概念，沒有固定不變自性<br>
+                  萬物依緣起而幻化，所以緣起性空<br>
+                  現在的 佛學講座 是暫時有 講完後 各自回家， 這裡又變成 空蕩蕩 暫時有的 世界 隨時隨地 都在變化中<br>
+                  空能萬有，能變化成一切<br>
+                  例如金子可以做出耳環、項鍊、杯子等等，金子是空性，做成的東西變成有，從空性變化而有<br>
+                  例如水（空性）與波浪（有），水起作用成波浪，有是千變萬化</td>
+            </tr>
+            <tr>
+                <td class="term">法空</td>
+                <td>什麼是 最好的法 ? 對你受用的 就好<br>
+                    打破法執: 無一不是佛法 法法平等<br>
+                    千手觀世音菩薩 為什麼有 千隻手 意謂用 各種方法 各種角度 觀察眾生 用各種方式 度化眾生
+                </td>
+            </tr>
+            <tr>
+                <td class="term">頑空<br>執著空</td>
+                <td>世間變化 還求什麼 我什麼都不要了<br>
+                    不想起作用的人生，造成生命是 枯禪 沒有起作用的 生命力 落入頑空</td>
+            </tr>
+            <tr>
+                <td class="term">六不</td>
+                <td>了解空性 之後 不落入 相對世界<br>
+                </td>
+            </tr>
+            <tr>
+                <td class="term">五蘊</td>
+                <td>= 色 + 受想行識 = 生理活動(色) 和 心理,精神活動（受想行識）<br>受想行識 : 情緒 情感的變化 變化中的 心理狀態<br>
+                心理狀態跟 生理狀態 其實一直 在變化中</td>
+            </tr>
+            <tr>
+                <td class="term">阿耨多羅三藐三菩提</td>
+                <td>無上正等正覺<br>
+                  這是梵文 Anuttara-samyak-sambodhi 的音譯：阿（無）＋ 耨多羅（更高）＋ 三（正確）＋ 藐（位階）＋ 三菩提（覺知</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    </div>
+    <div class="right-page">
+      <h2>般若波羅蜜多心經 (cont)</h2>
+      心經, 全名為《般若波羅蜜多心經》，就是在精簡地講述這種透過觀照「五蘊皆空」來獲得極致解脫的智慧。
+      <h3>經名解說</h3>
+        運用無上的智慧，渡過煩惱的生死苦海，到達解脫圓滿的彼岸。<br>
+        從生死輪迴的此岸，到究竟解脫的彼岸。<br>
+        
+
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>經名字詞</th>
+                <th>意涵與解釋</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>般若<br><span style="font-size: 0.8em; color: #718096; font-weight: normal;">Prajñā</span></td>
+                <td>心經關鍵字<br>
+                    <strong>究竟圓滿的大智慧：</strong>「超越世俗的終極智慧」。<br>
+                    佛教不直接翻譯為「智慧」，是因為世俗智慧多指聰明或知識；而「般若」是指洞察萬物本質（緣起性空）、打破執著與煩惱的無上智慧。
+                </td>
+            </tr>
+            <tr>
+                <td>波羅蜜多<br><span style="font-size: 0.8em; color: #718096; font-weight: normal;">Pāramitā</span></td>
+                <td>心經關鍵字<br>
+                    <strong>到彼岸了：</strong>從生死輪迴的此岸，到究竟解脫的彼岸。
+                    <ul style="margin: 5px 0 0 0; padding-left: 18px;">
+                        <li><strong>波羅（Pāra）：</strong>意思是「彼岸」<br>
+                            「此岸」執著與生死輪迴的世間稱為；<br>
+                            「彼岸」即涅槃,而沒有煩惱、超越痛苦、獲得徹底解脫與寂靜的境界稱為。</li>
+                        <li><strong>蜜多（Itā / Mita）：</strong>意思是「到達了」，具圓滿完成之意。</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; color: #2c3e50; white-space: nowrap;">心<br><span style="font-size: 0.8em; color: #718096; font-weight: normal;">Core / Essence</span></td>
+                <td>
+                    <strong>精要、精髓、核心：</strong><br>
+                    《大般若經》長達 600 卷，而《心經》僅 260 字，將大乘般若思想的最精華提煉出來，意即「般若智慧的精髓與心要」。
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>心經 出處</h3>
+    <!-- 您可以將此段 table 貼入您網頁中的對應區域 -->
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>譯者與朝代</th>
+        <th>翻譯時間 (西元)</th>
+        <th>譯本名稱與說明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>鳩摩羅什<br>(後秦)</td>
+        <td>約 402年至412年</td>
+        <td><strong>《摩訶般若波羅蜜大明咒經》</strong><br>早期流傳的重要譯本之一。</td>
+      </tr>
+      <tr>
+        <td>玄奘大師<br>(唐朝)</td>
+        <td>公元 649年</td>
+        <td><strong>《般若波羅蜜多心經》</strong><br>現今最為流通、廣泛持誦的核心經典版本。</td>
+      </tr>
+      <tr>
+        <td>般若、利言 等<br>(唐朝)</td>
+        <td>玄奘大師翻譯之後（約公元 790年左右）</td>
+        <td><strong>合譯版本</strong><br>從大型的《大般若經》（學觀品中）抽繹、共同合譯而出，使整體的輪廓與結構更為完整。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>廣本與略本比較表</h4>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>版本</th>
+                <th>特色與結構說明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="version">廣本</td>
+                <td>
+                    <strong>完整呈現說法</strong>
+                    <ul>
+                        <li><strong>序分：</strong>交代時間、地點、因緣、對象。</li>
+                        <li><strong>流通分：</strong>結束時與會大眾皆大歡喜，信受奉行。</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="version">略本</td>
+                <td>
+                    <strong>精簡核心</strong>
+                    <ul>
+                        <li><strong>正宗分：</strong>省去序分與流通分，直接切入經典核心思想。</li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+  </div>
+
+<!-- TOPIC SECTION Cundī Dharani (準提佛母咒) -->
+  <div id="topicCundi" class="topic-section">
+    <div class="left-page">
+      <h2>準提佛母咒</h2>
+      <p>準提佛母咒，又稱<strong>「準提咒」</strong>或<strong>「準提神咒」</strong>，它是佛教經典中的陀羅尼咒語。</p>
+      <p>最常見的版本是：</p>
+      
+      <div style="background: #f9f6f0; border-left: 0px solid #2c3e50; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0; font-size: 1rem; font-weight: bold; color: #2c3e50; text-align: left; letter-spacing: 0.1em;">
+          南無颯哆喃 三藐三菩陀 俱胝喃<br>
+          怛姪他 唵 折隸主隸 準提 娑婆訶
+        </p>
+      </div>
+
+      <!-- HTML 逐字對齊區塊 -->
+<div style="margin: 20px 0; overflow-x: auto;">
+  <div style="display: inline-grid; grid-template-columns: repeat(26, minmax(36px, 1fr)); gap: 4px; text-align: center; font-family: sans-serif; background: #f9f6f0; padding: 15px; border-radius: 8px;">
+    
+    <!-- 拼音/注音列 -->
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 1;">ㄋㄢˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 2;">ㄇㄛˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 3;">ㄙㄚˋ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 4;">ㄉㄨㄛ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 5;">ㄋㄢˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 6;">三</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 7;">藐</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 8;">三</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 9;">菩</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 10;">陀</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 11;">俱</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 12;">ㄓ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 13;">ㄋㄢˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 14;">ㄉㄚˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 15;">ㄓˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 16;">他</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 17;">ㄢˇ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 18;">折</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 19;">隸</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 20;">主</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 21;">隸</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 22;">準</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 23;">提</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 24;">娑</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 25;">婆</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 26;">訶</div>
+
+    <!-- 漢字原版列 -->
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 1;">南</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 2;">無</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 3;">颯</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 4;">哆</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 5;">喃</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 6;">三</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 7;">藐</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 8;">三</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 9;">菩</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 10;">陀</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 11;">俱</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 12;">胝</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 13;">喃</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 14;">怛</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 15;">姪</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 16;">他</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 17;">唵</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 18;">折</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 19;">隸</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 20;">主</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 21;">隸</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 22;">準</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 23;">提</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 24;">娑</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 25;">婆</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 26;">訶</div>
+
+  </div>
+</div>
+
+      <p>如果按照漢字逐字計算，通常可算作 26 字，但不同經典譯本的用字、分段和梵音音譯略有差異，因此字數可能不同。</p>
+
+      <h3>出自誰的經典？</h3>
+      <p>它記載於佛教經典中。主要相關經典有以下三部：</p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>經典名稱</th>
+            <th>譯者</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>《佛說七俱胝佛母准提大明陀羅尼經》</td>
+            <td>唐代金剛智三藏</td>
+          </tr>
+          <tr>
+            <td>《七俱胝佛母所說准提陀羅尼經》</td>
+            <td>唐代不空三藏</td>
+          </tr>
+          <tr>
+            <td>《佛說七俱胝佛母心大准提陀羅尼經》</td>
+            <td>唐代地婆訶羅三藏</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>這三部經典均收錄於《大正新脩大藏經》第 20 冊。</p>
+      <p style="font-size: 0.9rem; color: #666;">
+        <img src="https://www.google.com/s2/favicons?domain=https://www.mahamaya.com.tw&sz=32" alt="icon" style="vertical-align: middle; margin-right: 5px;">
+        摩耶精舍+2
+      </p>
+    <!-- 關於「七俱胝佛」與「準提佛母」的說明表格 -->
+<div style="margin: 20px 0;">
+    <h3>七俱胝佛與準提佛母解析</h3>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>主題／名詞</th>
+                <th>核心概念與說明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">七俱胝佛</td>
+                <td>
+                    <strong>數量描述而非單一佛名：</strong><br>
+                    - <strong>七：</strong> 7<br>
+                    - <strong>俱胝（Koṭi）：</strong> 古印度的大數量單位（傳統常換算為一千萬）。<br>
+                    - <strong>總意：</strong> 七千萬尊佛。佛教認為過去與十方世界有著無量無數的諸佛（如過去七佛、三世諸佛、千佛等）。
+                </td>
+            </tr>
+            <tr>
+                <td class="term">七俱胝佛母</td>
+                <td>
+                    <strong>無量諸佛的智慧之母：</strong> 代表一種能引導眾生增長智慧、走向成佛的修行法門，因此被尊稱為「佛母」。<br>
+                    - <strong>準提佛母：</strong> 又稱「七俱胝佛母」。 具有此象徵意義的密教本尊，意指其法門為無量諸佛誕生與成就智慧的根源。
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+    
+    </div>
+
+    <div class="right-page">
+      <h2>準提佛母咒 (cont)</h2>
+      
+      <h3>誰說的咒</h3>
+      <p>依照《佛說七俱胝佛母心大准提陀羅尼經》的經文，故事中是<strong>釋迦牟尼佛</strong>（經文中的「世尊」）憐憫未來的眾生，因而宣說準提陀羅尼。</p>
+      <p>釋迦牟尼佛宣說準提咒，由後世譯經師將相關經典翻譯成漢文。</p>
+
+      <p style="font-size: 0.9rem; color: #666;">
+        <img src="https://www.google.com/s2/favicons?domain=https://zh.wikisource.org&sz=32" alt="icon" style="vertical-align: middle; margin-right: 5px;">
+        维基文库，自由的图书馆+1
+      </p>
+
+      <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+      <p><strong>準提佛母並不是釋迦牟尼佛的歷史弟子</strong>；準提佛母是受到佛教徒敬仰的菩薩，而釋迦牟尼佛則是在經典中宣說其陀羅尼法門的佛。</p>
+
+      <h3>陀羅尼</h3>
+      陀羅尼（梵語 Dhāraṇī，音譯：陀羅尼）是一種能夠總持佛法、攝持善法的修持法門。<br>
+它不只是咒語，也不完全等同於咒語<br>
+      陀羅尼通常被歸納為幾種不同的類型與功能：
+      <!-- 陀羅尼的四種分類表 -->
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>分類</th>
+            <th>陀羅尼種類與說明</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="term">1. 法陀羅尼</td>
+            <td>能夠記持佛陀所說的教法。<br>實修與證悟：</strong>能夠準確抓住佛法的根本真實義，不違背真理。</td>
+        </tr>
+        <tr>
+            <td class="term">2. 義陀羅尼</td>
+            <td>能夠理解、記持佛法的義理。</td>
+        </tr>
+        <tr>
+            <td class="term">3. 咒陀羅尼
+              <br>Mantra-dhāraṇī</td>
+            <td>透過特定咒語攝持功德、修持佛法。<br>準提咒屬於咒陀羅尼。</td>
+        </tr>
+        <tr>
+            <td class="term">4. 忍陀羅尼</td>
+            <td>對佛法深刻理解後，能夠安住於真理，不動搖。</td>
+        </tr>
+        <tr>
+            <td class="term">5. 聞持陀羅尼</td>
+            <td><strong>記憶與理解：</strong>聽到佛法後能立刻全盤理解、永志不忘。</td>
+        </tr>
+        <tr>
+            <td class="term">6. 字陀羅尼</td>
+            <td><strong>語言與辯才：</strong>從一個文字或音聲中，就能聯想、通達無量的佛法義理，具備無礙的辯才。</td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION Diamon Sutra -->
+  <div id="topicDiamon" class="topic-section">
+    <div class="left-page">
+      <h2>金剛經</h2>
+      <p>金剛經在 大般若經系統.</p>
+    </div>
+    <div class="right-page">
+      <h2>金剛經 (cont)</h2>
+      <p>Third topic pair right side content.</p>
+    </div>
+  </div>
+
+<!-- TOPIC SECTION 開釋 -->
+  <div id="topicEnlighting" class="topic-section">
+    <div class="left-page">
+      <h2>開釋</h2>
+    心經 (覺培法師) <a href="https://youtu.be/SBHgPAWC7Rg?si=xZ6UkxP6ivtSCZVZ">Youtube</a><br>
+    內耗世代 (覺培法師開示) <a href="https://www.youtube.com/watch?v=1nyR_-wRu2I&list=PLQ96A8Y0JsMU">Youtube</a>
+    <br>
+      終於解決困難，覺培法師提問，覺誠法師開示 <a href="https://www.youtube.com/watch?v=u-4RzKACmv8">Youtube</a><br>
+    </div>
+    <div class="right-page">
+      <h2>Video</h2>
+       高僧傳奇 玄奘大師 第一集 <a href="https://youtu.be/99dqgaJrVdQ?si=XLRYDJxQpTDmnFHu">Youtube</a> (十方法界基金會)<br>
+       <br>
+       大唐西域記 <a href="https://cbetaonline.dila.edu.tw/zh-tw/T2087">Link</a><br>
+       <br>
+       唐太宗，玄奘法師 (620，隋朝 - 664） <a href="https://www.youtube.com/watch?v=3mBQi_r9kdA"> Youtube</a><br>
+       要做皇帝也要做神仙 (丹藥) <a href="https://www.youtube.com/watch?v=yWO2O1fQDkQ"> Youtube</a><br>
+       玄奘 譯經 和 皇帝的支持 <a href="https://www.youtube.com/watch?v=qJEPKBbgSqM">Youtube</a>
+    
+    </div>
+  </div>
+
+    <!-- TOPIC SECTION 法師 -->
+  <div id="topic" class="topic-section">
+    <div id="topicJMLS" class="left-page">
+      <h2>鳩摩羅什</h2>
+        <a href=https://zh.wikipedia.org/zh-hant/鸠摩罗什>鳩摩羅什</a> 大師 （344年， 东晋皇帝晉康帝司馬岳，晉建元二年 - 413 後秦弘始十五年）<a href="https://youtu.be/myu1QoAI3sk?si=8q1dIMIvgVTqFM8I">Youtube</a> <br>
+       <br>
+    </div>
+    <div id="topicXZ" class="right-page">
+<h2>玄奘法師</h2>
+  <p>
+    <strong>玄奘</strong>（約 602－664 年），
+    是唐代著名的佛教高僧、佛經翻譯家及旅行家。
+    他前往印度求取佛教經典，回到唐朝後翻譯大量佛經。
+  </p>
+
+  <table class="styled-table">
+    <tbody>
+      <tr>
+        <th>俗 姓名</th>
+        <td>陳禕（yī，第一聲). 禕: 美好、珍貴、美善，常用來形容美好的品德或事物. </td>
+      </tr>
+      <tr>
+        <th>法名</th>
+        <td>玄奘</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>唐三藏、三藏法師有什麼不同？</h3>
+
+  <table class="styled-table">
+    <colgroup>
+    <col style="width: 15%;">
+    <col style="width: 85%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>稱呼</th>
+        <th>意思</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>玄奘法師</td>
+        <td>對玄奘的尊稱。</td>
+      </tr>
+      <tr>
+        <td>玄奘三藏</td>
+        <td>玄奘精通佛教三藏，並且從印度取回大量佛教經典， 回到唐朝後翻譯經典，因此被尊稱為</td>
+      </tr>
+      <tr>
+        <td>唐三藏</td>
+        <td>唐朝的三藏法師，玄奘的常見稱呼。</td>
+      </tr>
+      <tr>
+        <td>唐僧</td>
+        <td>《西遊記》中對唐三藏的簡稱。</td>
+      </tr>
+    </tbody>
+  </table>
+
+      <!-- 玄奘與政治環境區塊 -->
+
+  <h3>玄奘法師與唐代皇權的政治關係</h3>
+  <p>玄奘法師在貞觀十九年（645年）攜帶大量梵文佛經回到長安後，其龐大的譯經事業與政治權力的互動極深。綜觀唐太宗、唐高宗及武則天三位統治者，對玄奘的態度經歷了從「大力支持、拉攏利用」到「猜忌防範、軟性打壓」再到「因政治需要而尊崇」的轉變。</p>
+  <p>玄奘大師回到唐朝後，要求到少林寺譯經，唐太宗認為太遙遠而不應允，安排了大師在長安的弘福寺中譯經，而後至慈恩寺住持。慈恩寺可說是大師最重要的譯經場所，有非常完備的譯場的制度與人才協助玄奘譯經。</p>
+  <p>玄奘一生真正直接相關的皇帝主要是兩位：<strong>唐太宗李世民（626–649）</strong>與<strong>唐高宗李治（649–683）</strong>，而且兩人對玄奘的態度都有「支持，但同時也有政治上的限制」。</p>
+  <table class="styled-table">
+      <colgroup>
+    <col style="width: 20%;">
+    <col style="width: 30%;">
+    <col style="width: 50%;">
+      </colgroup>
+    <thead>
+      <tr>
+        <th>皇帝</th>
+        <th>對玄奘譯經的態度</th>
+        <th>具體表現</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>唐太宗 李世民</strong></td>
+        <td>🟢 禮遇、拉攏 與 實質大力支持</td>
+        <td>645 年玄奘回國後，提供人力物力設譯場；支持在弘福寺、大慈恩寺譯經；親自為佛經作《大唐三藏聖教序》</td>
+      </tr>
+      <tr>
+        <td><strong>唐高宗 李治</strong></td>
+        <td>🟢 前期支持；<br>🟡 後期對玄奘有所限制、監視</td>
+        <td>繼續支持譯經，允許建立大雁塔；後來允許玄奘離開長安到玉華寺專心譯經</td>
+      </tr>
+      <tr>
+        <td><strong>唐高宗晚期</strong></td>
+        <td>🟡 政治環境使玄奘受到牽連</td>
+        <td>玄奘與太宗時期舊臣關係較密切，在高宗政治鬥爭中受到猜疑，晚年處境轉差</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>① 唐太宗：支持玄奘，但其實也想「用」玄奘</h3>
+  <p>希望玄奘為朝廷服務, 政治拉攏（變相的「爭取」）</p>
+  <p>645 年玄奘從印度回到長安後，太宗非常重視他。太宗曾希望玄奘還俗、替朝廷做事，但玄奘拒絕，表示自己希望保持僧人身分、專心弘法。最後太宗尊重他的選擇，讓他建立譯場。</p>
+  
+  <blockquote>
+    <p><strong>國家級的譯經團隊：</strong>太宗命房玄齡協助提供人力、物力，並從全國挑選精通梵文、佛法和戒律的僧人加入譯場。這證明了玄奘雖然是核心主譯者，但背後擁有國家支持的龐大僧團運作。</p>
+  </blockquote>
+
+  <p>隨著玄奘將《瑜伽師地論》等新譯經論呈給太宗閱讀，太宗對佛教的看法有所改變，甚至為其撰寫著名的<strong>《大唐三藏聖教序》</strong>。太宗非常重視玄奘，但希望玄奘也能為皇權服務；玄奘拒絕還俗後，太宗最後接受並全力支持譯經。</p>
+
+  <h3>② 唐高宗：前期支持，後期政治複雜化</h3>
+  <p>唐高宗李治即位後，玄奘仍然得到皇帝支持，例如著名的<strong>大雁塔</strong>就是在玄奘主持下建造，用來收藏佛經、佛像與舍利。</p>
+  
+  <p>但是到了高宗統治中後期，情況發生變化。前朝重臣，在武則天和高宗連手操作下離開了中央權力核心。玄奘與唐太宗時期的重要大臣關係密切，而高宗當時正逐漸重新掌握政治權力。因此 對於政治、社會的影響都非常大的玄奘大師，被高宗有意識的限制了去處。 研究指出玄奘因此受到牽連，甚至處在受到監視的政治環境中（參考 <a href="http://buddhism.lib.ntu.edu.tw" target="_blank">法鼓山中華佛學研究所</a>）。</p>
+  
+  <p>因此在 659 年，玄奘請求離開長安，到比較安靜的玉華宮／玉華寺譯經。這並不是高宗禁止玄奘翻譯，而是玄奘主動希望離開政治中心，專心完成經典翻譯。高宗最後同意了，而玄奘也正是在玉華寺完成了極其重要的 <strong>《大般若波羅蜜多經》600 卷</strong>。玄奘在此度過晚年。</p>
+
+  <h3>關於「打壓」佛教</h3>
+  <p>如果嚴格說起來：<strong>沒有一位皇帝像唐武宗那樣，直接下令禁止佛教、摧毀寺院。</strong></p>
+  <ul>
+    <li>玄奘本人於 <strong>664 年</strong>去世。</li>
+    <li>著名的唐武宗「會昌滅佛」發生在 <strong>845 年</strong>（玄奘去世 181 年後）。</li>
+  </ul>
+
+  <h3>總結：皇權與譯經的矛盾與合作</h3>
+  <p>你可以把玄奘的政治環境與心境總結如下：</p>
+  <ul>
+    <li><strong>唐太宗：</strong>重視 ➔ 欲使其還俗做官（❌ 拒絕） ➔ 尊重選擇 ➔ 🟢 支持譯經</li>
+    <li><strong>唐高宗前期：</strong>繼續支持 ➔ 🟢 支援譯場與大雁塔</li>
+    <li><strong>唐高宗後期：</strong>宮廷政治鬥爭波及 ➔ 受到牽連與監視 ➔ 🟡 移居玉華寺專心譯經</li>
+    <li><strong>唐武宗（845年）：</strong>會昌滅佛（🔴 大規模滅佛，但此時玄奘已逝世 181 年）</li>
+  </ul>
+
+  <p>因此，若研究「玄奘為什麼能翻譯出這麼大量的佛經，以及皇權在其中扮演什麼角色」，核心在於：<strong>皇帝的支持 ➔ 國家提供譯場、人力、經費 ➔ 玄奘主持僧團 ➔ 大規模翻譯。</strong>同時也反映出一個微妙的平衡：<strong>玄奘需要皇權的資源來完成大業，但又必須巧妙地保持距離，避免被皇權完全吸收進政治體系中。</strong></p>
+    </div>
+
+  </div>
+
+  <!-- TOPIC SECTION 朝代時間表 -->
+<a name=topicDynasty>
+<div class="content-div">
+<center>
+  <h2>朝代 表</h2>
+  <!-- 第一張主圖：點擊後在新分頁開啟原圖 -->
+  <a href="ImageF/Dynasty/Dynasty-Simle.jpeg" target="_blank">
+    <IMG SRC="ImageF/Dynasty/Dynasty-Simle.jpeg" style="width: 50%; height: auto; cursor: pointer;">
+  </a>
+  <br>
+</center>
+
+<!-- 下方三張並排的圖片：分別加上超連結 -->
+<div style="display: flex; justify-content: space-between; width: 100%;">
+   <a href="ImageF/Dynasty/Dynasty-1.jpeg" target="_blank" style="width: 32%;">
+     <img src="ImageF/Dynasty/Dynasty-1.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/Dynasty-2.jpeg" target="_blank" style="width: 32%;">
+     <img src="ImageF/Dynasty/Dynasty-2.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/Dynasty-3.jpeg" target="_blank" style="width: 32%;">
+     <img src="ImageF/Dynasty/Dynasty-3.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+</div>
+<p>
+    <strong>五胡十六國</strong>（304年～439年）<a href=https://news.qq.com/rain/a/20211201A02XKX00>參考</a><br>
+    五胡十六国的特点是南北分裂對峙, i.e. 北方勢力較強的十六個政權(長江以北，有胡人 漢人) 分別 和 <a href=ImageF/Dynasty/Eastern_Jin.png>東晋</a> 南北對峙<br>
+    引發五胡十六國的原因是 <a href="ImageF/Dynasty/Western_Jin.png">西晋</a>统治阶层的内斗，繼而引發外族入侵，其主要方式是外族入侵 <br>
+     <br>
+    胡人內遷與半包圍： 在東漢、曹魏到 西晉時期（司馬氏皇朝），因官方政策或生存壓力，匈奴、羯、鮮卑、羌、氐等少數民族（五胡）大量內遷，居住在西晉北、西方的邊陲與近塞地區，對中原形成半包圍之勢<br>
+    八王之亂消耗國力： 西晉統一後統治腐敗，爆發了長達十六年的「八王之亂」<br>
+    五胡乘勢而起（五胡亂華）： 西晉因內亂無暇北顧與掌控邊疆，內遷的五胡部族紛紛舉兵。304年匈奴族劉淵建立「漢趙」、氐族李雄建立「成漢」，正式揭開了五胡十六國的序幕<br>
+    西晉滅亡與東晉南渡： 隨著前趙攻陷洛陽與長安（永嘉之禍），俘殺西晉懷帝、愍帝，西晉正式覆滅。西晉皇室與北方士族南逃建康，建立了東晉，形成了南北對峙的局面<br>
+1. 五胡：匈奴、鲜卑、羯、氐、羌 / 五个胡人民族<br>
+   (从字面意思上理解就是五个胡人民族建立了十六个政權，實際上 每个政權内部都是大雜燴，有漢人也有胡人，统治者只有一个主體民族，以统治者的民族属性来看)<br>
+   <br>
+2. 十六国：成汉、前凉、前赵、后赵、北凉、西凉、后凉、南凉、前燕、后燕、南燕、北燕、夏、前秦、西秦、后秦 / 十六个实力稍强大的政权。
+
+<br>
+<!-- 下方2張並排的圖片：分別加上超連結 -->
+<div style="display: flex; justify-content: space-between; width: 100%;">
+   <a href="ImageF/Dynasty/Western_Jin.png" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/Western_Jin.png" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/Eastern_Jin.png" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/Eastern_Jin.png" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+</div>
+</p>
+<!-- 五代十國 時間表：分別加上超連結 -->
+<p>
+<strong>五代十國</strong> （907~979年）<br>
+五代十國的特点是五代佔據中原，十國 相當於 軍閥割據，唐朝藩鎮的遺留產物。在偏遠地區割據, 在時間軸上 有的是 同時存在。<br>
+由於唐朝晚期藩镇林立，中央政府無力控制，朱温原是黄巢的部將，后投靠唐朝，成爲唐末勢力最强的軍閥，後来直接取代唐朝，建立後梁，開啟五代十國<br>
+
+    1. 五代 : 後梁、後唐、後晉、後漢、<a href=ImageF/Dynasty/HouZhou.jpeg>後周</a><br>
+    2. 十國 : 吳、南唐、吳越、閩、楚、南漢、荊南、前蜀、後蜀、北漢 (十國 都位于遠離中原的偏遠地區)
+
+   <!-- 下方2張並排的圖片：分別加上超連結 -->
+<div style="display: flex; justify-content: space-between; width: 100%;">
+   <a href="ImageF/Dynasty/FiveTen.png" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/FiveTen.png" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/HouZhou.jpeg" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/HouZhou.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+</div>
+
+  <!-- SECTION 回家 -->
+  <div class="page-footer">
+    <a href="lchen.html"><img src="ImageF/panic2.gif" alt="Home" style="vertical-align: middle; margin-right: 5px;"><i>Home</i></a>
+    <address style="margin-top: 10px; font-style: normal; color: #666;">
+    <div class="footer-content">
+      Created By: Liz Chen + Gemini (converted content to tables)<br>
+      First Created: Oct 22, 2026 <br>
+    </div>
+  </div>
+</p>
+</div>
+</body>
+</html>
+
+
+
+
