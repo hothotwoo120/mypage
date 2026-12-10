@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth; /* Adds smooth scrolling when clicking links */
+
+      /* BULLETPROOF FIX: Tells the browser to leave space at the top of the viewport 
+         whenever an anchor/index link is clicked, matching your navbar's height */
+      scroll-padding-top: 140px;
+    }
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 15px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    /* Navigation links positioned below the title */
+    /* Container for navigation rows */
+    .nav-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 50px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+#      height: 80vh;
+      width: 100vw;
+#      border-bottom: 4px solid #ddd;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      
+      /* FIX: Tells the browser to leave space above this element when scrolled to via anchor link */
+      scroll-margin-top: 100px; 
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto; /* Internal scrolling if content overflows */
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+#      border-right: 1px solid #eee;
+    }
+
+    /* Alternate background colors slightly for visual clarity between topics */
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    /* Title Row (Header) */
+    .styled-table th {
+      background-color: #d4edda; /* A soft, light green */
+      color: #155724;            /* Dark green text for high contrast */
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    /* Content Rows */
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+    }
+
+    /* Zebra striping: slightly different background for alternating content rows */
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Hover effect on content rows */
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+/* Footer return link */
+  .page-footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+    }
+ .footer-content {
+      display: inline-block;
+      text-align: left;
+    }
+    .backup-intro {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      background: #f8f9fa;
+      padding: 16px 20px;
+      border-left: 4px solid #1a73e8;
+      border-radius: 0 8px 8px 0;
+    }
+  </style>
+</head>
+<TITLE>Liz's Secret Garden</TITLE>
+<link rel="shortcut icon" href="ImageF/1snake.ico">
+<body>
+
+<!-- Top Navigation with Two Rows of Links -->
+  <nav class="top-nav">
+    <h1 class="page-title">Secret Garden</h1>
+    <div class="nav-rows">
+      <!-- Row 1 -->
+      <div class="nav-links">
+        <a href="apple.html" class="nav-link">Apple</a>
+        <a href="budhi.html" class="nav-link">Budhi</a>
+        <a href="education.html" class="nav-link">Education</a>
+        <a href="#topicF" class="nav-link">Finance</a>
+        <a href="#topicHome" class="nav-link">My Home</a>
+        <a href="MyProducts/products.html" class="nav-link">My Products</a>
+        <a href="#topicLogin" class="nav-link">Logins</a>
+        <a href="#topicP" class="nav-link">Property</a>
+      </div>
+      <!-- Row 2 -->
+      <div class="nav-links">
+        <a href="skin.html" class="nav-link">Skin</a>
+        <a href="#topicTAX" class="nav-link">TAX</a>
+        <a href="#topicTech" class="nav-link">Tech</a>
+        <a href="#topicTravel" class="nav-link">Travel</a>
+        <a href="#topicVideo" class="nav-link">Video</a>
+        <a href="poem.html" class="nav-link">詩詞歌賦</a>
+        <a href="xu_family_tree_v20.html" class="nav-link">家族樹</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOPIC SECTION 1 -->
+  <div id="topicF" class="topic-section">
+    <div class="left-page">
+      <h2>Finance - Banks </h2>
+      <!-- Table Banks -->
+      <table class="styled-table">
+    <colgroup>
+    <col style="width: 30%;">
+    <col style="width: 70%;">
+    </colgroup>
+        <IMG SRC="ImageF/usflag.gif" style="width: 5%; height: auto;" alt="USA"> USA
+        <tbody>
+          <tr>
+            <td><a href="http://www.bankofamerica.com">BOA</a></td>
+            <td><a href="http://www.bankofamerica.com"><IMG SRC="ImageF/boa.gif" style="width: 30%; height: auto;" alt="BOA"></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://www.wellsfargo.com">Wells Fargo</a></td>
+            <td><a href="https://www.wellsfargo.com"><IMG SRC="ImageF/wellsfargo.gif" style="width: auto; height: 80%;" alt="Wells Fargo"></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://www.paypal.com/">Paypal</a></td>
+            <td><a href="https://www.paypal.com/"><IMG SRC="ImageF/paypal_logo.gif">,/</td>
+          </tr>
+        </tbody>
+      </table>
+      <br>
+      <!-- Table Taiwan -->
+      <table class="styled-table">
+    <colgroup>
+    <col style="width: 30%;">
+    <col style="width: 70%;">
+    </colgroup>
+        <IMG SRC="ImageF/tw-flag.gif" style="width: 5%; height: auto;" alt="Taiwan"> Taiwan
+        <tbody>
+          <tr>
+            <td><a href="http://www.taishinbank.com.tw">台新銀行</a></td>
+            <td><a href="http://www.taishinbank.com.tw"><IMG SRC="ImageF/taishin.gif"></a></td>
+          </tr>
+          <tr>
+            <td><a href="https://ipost.post.gov.tw/web/CSController">網路郵局</a></td>
+            <td><a href="https://ipost.post.gov.tw/web/CSController"><IMG SRC="ImageF/ipost.gif" style="width: 40%; height: auto;" alt="BOA"></a></td>
+          </tr>
+        </tbody>
+      </table>
+      <br>
+      <!-- Table Malaysia -->
+      <table class="styled-table">
+    <colgroup>
+    <col style="width: 30%;">
+    <col style="width: 70%;">
+    </colgroup>
+        <a href=#topicMalaysia><IMG SRC="ImageF/ma-flag.gif" style="width: 5%; height: auto;" alt="Malaysia"> Malaysia</a>
+        <tbody>
+          <tr>
+            <td><a href="https://www.maybank2u.com.my/home/m2u/common/login.do">MayBank</a></td>
+            <td><IMG SRC="ImageF/maybank.gif" style="width: 30%; height: auto;" alt="Maybank"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="right-page">
+      <h2>Finance - Stock</h2>
+      Yahoo <a href="https://finance.yahoo.com/quote/%5EDJI/">Dow Jones</a><br>
+      Yahoo <a href="https://finance.yahoo.com/quote/%5EIXIC/">NASDAQ </a>
+      <!-- Table Stock -->
+      <table class="styled-table">
+        <tbody>
+          <tr>
+            <td><a href="https://us.etrade.com/home/welcome-back">E*Trade</a></td>
+            <td><IMG SRC="ImageF/etrade.png" style="width: 30%; height: auto;" alt="ETRADE"></td>
+          </tr>
+          <tr>
+            <td><a href="https://login.fidelity.com/ftgw/Fas/Fidelity/RtlCust/Login/Init?AuthRedUrl=https://oltx.fidelity.com/ftgw/fbc/ofsummary/defaultPage">Fidelity</a></td>
+            <td><IMG SRC="ImageF/fidlogo.gif"></td>
+          </tr>
+          <tr>
+            <td><a href="https://investing.schwab.com/trading/start">Charles Schwab</a></td>
+            <td><IMG SRC="ImageF/schwab.gif"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Table Insurance-->
+      <table class="styled-table">
+        <!-- Controls column widths -->
+  <colgroup>
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+    <col style="width: 60%;">
+  </colgroup>
+        <thead>
+        <!-- Title Row spanning across all 3 columns with no vertical dividers -->
+        <tr>
+           <th colspan="3" class="table-main-title">Insurance</th>
+        </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="www.vitalogin.com">Vita</a> (COBRA)</td>
+            <td><a href="www.vitalogin.com"><IMG SRC="ImageF/vitacobra.png" style="width: 30%; height: auto;" alt="VitaCOBRA"></a></td>
+            <td>Recurring Payments enabled on Oct 11, 2026 till 3/31/2028</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION 2 -->
+  <div class="topic-section">
+    <div class="left-page">
+      <h2>Property Tax</h2>
+      <!-- Table Property Tax-->
+      <table class="styled-table">
+        <!-- Controls column widths -->
+        <colgroup>
+           <col style="width: 30%;">
+           <col style="width: 70%;">
+        </colgroup>
+        <tbody>
+          <tr>
+            <td><a href="https://www.acgov.org/ptax_pub_app/RealSearchInit.do?showSearchParmsFromLookup=true">Alameda County</a></td>
+            <td>2026 - 2027: paid on Oct 12, 2026 (Wells Fargo)</td>
+          </tr>
+
+            <tr>
+            <td><a href="https://payments.sccgov.org/propertytax/Secured">Santa Clara County</a></td>
+            <td>2026 - 2027: paid on Oct 02, 2026 (Wells Fargo)</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Income TAX</h2>
+      <a href=https://www.irs.gov/payments/your-online-account><IMG SRC="ImageF/IRS.png"></a> IRS <br>
+      <br>
+      <a href="http://www.ftb.ca.gov"><IMG SRC="ImageF/ftb-logo.svg"></a>California Franchise Tax Board<br>
+    </div>
+    <div id="topicTAX" class="right-page">
+      
+      <h2>Malaysia</h2>
+      LHDN : Wilayah Persekutuan Kuala Lumpur <a href="https://www.hasil.gov.my/en/hubungi-kami/lokasi/wp-kuala-lumpur/?isStampsSite=false&lang=en&refererUrl=https%3A%2F%2Fwww.hasil.gov.my%2Fen%2Fhubungi-kami%2Flokasi%2Fwp-kuala-lumpur%2F">Location</a><br>
+      <address> 
+        <b>Block 10, Level 9</b> (Foreign Tax Payer)<br>
+        Lembaga Hasil Dalam Negeri Jalan Duta, <br>
+        Jln Tuanku Abdul Halim, <br>
+        Kompleks Bangunan Kerajaan, <br>
+        50600 Kuala Lumpur, Federal Territory of Kuala Lumpur</address><br>
+        
+    </div>
+  </div>
+
+  <!-- SECTION Login -->
+  <div id="topicLogin" class="topic-section">
+    <div class="left-page">
+      <h2>Login</h2>
+      <!-- Table Payment Accounts -->
+      <table class="styled-table">
+        <!-- Controls column widths -->
+        <colgroup>
+           <col style="width: 30%;">
+           <col style="width: 70%;">
+        </colgroup>
+        <thead>
+        <!-- Title Row spanning across all 2 columns with no vertical dividers -->
+        <tr>
+           <th colspan="2" class="table-main-title">Payment Accounts</th>
+        </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href=https://www.groovitudedance.com/class-schedule-and-payment>Groovitude</a></td>
+            <td>Username: yahoo.com</td>
+          </tr>
+          <tr>
+            <td><a href="https://my.mintmobile.com/">Mint</a></td>
+            <td>Username: yahoo.com</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.macys.com/signin/index.ognc">Macy's</a></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      
+    </div>
+    <div class="right-page">
+      <h2>Online Login</h2>
+      <!-- Table Accounts -->
+      <table class="styled-table">
+        <!-- Controls column widths -->
+        <colgroup>
+           <col style="width: 20%;">
+           <col style="width: 20%;">
+           <col style="width: 60%;">
+        </colgroup>
+        <thead>
+        <!-- Title Row spanning across all 3 columns with no vertical dividers -->
+        <tr>
+           <th colspan="3" class="table-main-title">More Accounts</th>
+        </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <a id="topicP">
+            <td><a href="https://valleypremierpm.managebuilding.com/Manager/PublicPages/Login.aspx">Valley Premier</a></td>
+            <td>帕斯沃而:</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="https://app.zoom.us/wc/?ref_from=launch">Zoom</a></td>
+            <td>帕斯沃而:</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION  Travel -->
+  <div id="topicTravel" class="topic-section">
+    <div class="left-page">
+      <h2>Travel</h2>
+      <a href="taiwan-malaysia-travel.html#malaysia-arrival">Malaysia</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="taiwan-malaysia-travel.html">Taiwan</a><br>
+      <br>
+        My Travel to <a href="traveltheworld.html">The World</a><br>
+        <br>
+        My Adventure Resources <a href="adventure.html">List</a> (very Old)<br>
+      
+    </div>
+    <div id="topicMalaysia" class="right-page">
+      <h2>Travel (cont)</h2>
+      <h3>Airline Membership</h3>
+      <!-- Table Airline Membership -->
+      <table class="styled-table">
+        <!-- Controls column widths -->
+        <colgroup>
+           <col style="width: 20%;">
+           <col style="width: 80%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Airline</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.evaair.com/en-us/index.html">Eva</a></td>
+            <td>yahoo.com<br>
+            Membership # <br>
+            Award Expiring Date :2028/10</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.united.com/en/us/">UA</a></td>
+            <td>yahoo.com<br>
+              </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+    <!-- TOPIC SECTION Misc -->
+  <div id="topicTech" class="topic-section">
+    <div class="left-page">
+      <h2>Tech for My Equipment</h2>
+      <h3 id="topicVideo">Video</h3>
+      YouTube Video Downloader <a href=https://vd6s.net/en5/>vd6s</a>
+
+      <h3 id="topicLine">LINE</h3>
+      Help center:<br>
+      I'm not receiving notifications/I don't hear notification sounds or ringtones <a href="https://help.line.me/line/smartphone/sp?contentId=20000276">Notification</a>
+    </div>
+    <div class="right-page">
+      <h2>Tech for My Equipment (cont)</h2>
+      <section class="backup-guide">
+
+      <h3>Backing Up Google Files to an External Hard Drive</h3>
+      <div class="backup-intro">
+       To back up Google Files to an external hard drive connected to your MacBook, you must export your data using Google Takeout, download the archive files to your Mac, and move them to the external drive.
+       <a href="https://www.reddit.com/r/googlephotos/comments/w7roey/how_do_i_transfer_photos_from_google_photos/" class="citation" target="_blank">[1]</a>
+       <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[2]</a>
+       </div>
+    <h3>Step 1: Connect the External Hard Drive</h3>
+      Make sure the drive appears on your Mac desktop or in the Finder sidebar under Locations.
+
+    <h3>Step 2: Export via Google Takeout</h3>
+    <ol>
+      <li>Open a web browser on your MacBook and go to Google Takeout.<a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[1]</a></li>
+      <li>Log in to your Google Account.</li>
+      <li>Click <strong>Deselect all</strong> at the top of the product list.<a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a></li>
+      <li>If you want to backup <b>Google Photos</b>, Scroll down to find Google Photos and check the box next to it.<a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a></li>
+      <li>Scroll to the very bottom and click <strong>Next step</strong>.<a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a></li>
+      <li>
+        Choose your export options:
+        <ul>
+          <li><strong>Delivery method:</strong> Send download link via email.</li>
+          <li><strong>Frequency:</strong> Export once.</li>
+          <li><strong>File type & size:</strong> Choose .zip and select a larger archive size (such as 10 GB, 50 GB, or the maximum available) to reduce the number of separate zip files you have to download.<a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[2]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[3]</a></li>
+        </ul>
+      </li>
+      <li>Click <strong>Create export</strong>. Google will process your request, which can take anywhere from a few hours to several days depending on your library size.<a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a> <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[3]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[4]</a></li>
+    </ol>
+
+    <h3>Step 3: Download and Extract the Files</h3>
+    <ol>
+      <li>When your archive is ready, you will receive an email from Google with a download link.</li>
+      <li>Open the email and click <strong>Manage your export</strong> or the download links to save the .zip files to your MacBook (typically in your Downloads folder).</li>
+      <li>Double-click each .zip file on your Mac to extract the folders containing your photos and videos (which will be organized by year and month).<a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[1]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[2]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[3]</a></li>
+    </ol>
+
+    <h3>Step 4: Transfer to the External Hard Drive</h3>
+    <ol>
+      <li>Open a Finder window and select your external hard drive from the sidebar.</li>
+      <li>Create a new folder on the external drive (for example, named "Google Photos Backup").</li>
+      <li>Drag and drop the extracted photo folders from your MacBook directly into the folder on your external hard drive.</li>
+      <li>Wait for the file transfer to finish, then safely eject the external hard drive from your Mac.<a href="https://www.dpreview.com/forums/threads/backing-up-photos-from-macbook-to-external-hard-drive.4509926/" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=QtS5HTUGqug" class="citation" target="_blank">[2]</a> <a href="https://support.google.com/drive/answer/12178485?hl=en-US" class="citation" target="_blank">[3]</a> <a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[4]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[5]</a></li>
+    </ol>
+    </section>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION Home Inventory -->
+  <div id="topicHome" class="topic-section">
+    <div class="left-page">
+      <h2>Sunnyvale</h2>
+      <p>Scroll down the main page to reach this second topic pair!</p>
+      <h2>Taiwan</h2>
+      <a href="taiwan-malaysia-travel.html"> Taiwan 生活手冊</a><br>
+    </div>
+    <div class="right-page">
+      <h2>Malaysia</h2>
+      <a href="taiwan-malaysia-travel.html#malaysia-arrival">馬來西亞 生活手冊</a><br>
+      <br>
+      <p><a href="">Home Inventory</a></p>
+      <br>
+    </div>
+  </div>
+
+</body>
+</html>
