@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPN Comparison Guide 2026 — Proton VPN vs. Surfshark vs. Mullvad VPN</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; max-width: 820px; }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-desc { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .toggle-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Chart */
+    .chart-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .bar-row { display: grid; grid-template-columns: 220px 1fr 110px; gap: 12px; align-items: center; }
+    .bar-label { font-size: 14px; font-weight: 600; color: var(--text); }
+    .bar-sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+    .bar-track { background: #f1f5f9; height: 28px; border-radius: 8px; overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.35s ease;
+    }
+    .bar-fill.mullvad { background: linear-gradient(90deg, #059669, #10b981); }
+    .bar-fill.surfshark { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .bar-fill.proton { background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+    .bar-value { font-size: 14px; font-weight: 700; text-align: right; color: var(--text); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.blue { background: var(--accent-soft); color: var(--accent); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+    /* Cards Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: #fcfdff;
+    }
+    .card.highlight { border-color: #6ee7b7; background: #f0fdf4; }
+    .card.warn { border-color: #fecaca; background: #fef2f2; }
+    .card.info { border-color: #bfdbfe; background: #eff6ff; }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p, .card li { font-size: 13.5px; color: #334155; }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+    .card li { margin-bottom: 6px; }
+
+    /* Slot Tracker */
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+    .slot-box {
+      border: 1px dashed #10b981;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+      font-size: 12.5px;
+    }
+    .slot-title { font-weight: 700; color: var(--green); margin-bottom: 4px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 24px;
+    }
+
+    /* Sticky Navigation Wrapper (from EnglandTravel.html) */
+    .sticky-nav-group {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d6cbb9;
+      box-shadow: 0 2px 10px rgba(44, 40, 37, 0.04);
+      margin-bottom: 24px;
+    }
+    .day-nav {
+      padding: 0.55rem 0.75rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .day-nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: #332d28;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      margin: 0 0.15rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .day-nav a:hover {
+      background: #8c2f20;
+      color: #fff;
+    }
+    section[id] { scroll-margin-top: 6.5rem; }
+
+    @media (max-width: 680px) {
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+      .bar-value { text-align: left; }
+      header, .section { padding: 20px 18px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .section, header { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">Updated December 2026</span>
+        <span class="badge green">Zero Chinese Ownership / Investors</span>
+        <span class="badge amber">iPhone (iOS) + MacBook (macOS)</span>
+      </div>
+      <h1>VPN Comparison Guide: Proton VPN vs. Surfshark vs. Mullvad VPN</h1>
+      <p class="subtitle">
+        A focused comparison of non-Chinese VPN providers supporting family sharing across iPhone and MacBook,
+        yearly pricing breakdowns, physical vs. virtual server infrastructure, travel-only cost strategies, and practical security realities.
+      </p>
+    </header>
+
+    <div class="sticky-nav-group">
+      <nav class="day-nav" aria-label="Quick section navigation">
+        <a href="#provider-comparison">Provider Comparison Table</a>
+        <a href="#country-coverage">Country Coverage Matters</a>
+        <a href="#vpn-cannot-protect">What a VPN Cannot Protect Against</a>
+      </nav>
+    </div>
+
+    <!-- Selected Setup -->
+    <section class="section">
+      <h2>Selected Setup: 1 Shared Mullvad VPN Account (Up to 5 Devices Worldwide)</h2>
+      <p class="section-desc">
+        Since Mullvad allows 5 active device slots on a single account number—even when devices are located in different countries—1 shared account keeps costs minimal and pay-as-you-go.
+      </p>
+      <div class="card highlight">
+        <div class="grid-2">
+          <div>
+            <h3>Pricing & Terms</h3>
+            <ul>
+              <li><strong>Flat Rate:</strong> €5/month (~$5.70 USD/mo) — no contracts, no renewal price hikes.</li>
+              <li><strong>Annualized (if used 12 mo):</strong> €60/year (~$68.40 USD/yr).</li>
+              <li><strong>Pay-As-You-Go:</strong> Stop topping up when not traveling (€0/mo idle cost).</li>
+              <li><strong>Crypto Discount:</strong> 10% off (€4.50/mo) when paying with cryptocurrency.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>4 Practical Sharing Tips</h3>
+            <ul>
+              <li><strong>Full Privacy Between Users:</strong> No one can see anyone else's browsing history, location, or connected server.</li>
+              <li><strong>Shared Admin Access:</strong> Anyone with the 16-digit account number can add time or remove a device slot—share only with trusted people.</li>
+              <li><strong>Hard Cap of 5 Slots:</strong> All 5 devices can run simultaneously from different countries without kicking each other off.</li>
+              <li><strong>Write Down Random Names:</strong> Mullvad assigns random names (e.g., <em>brave moose</em>)—note which belongs to each phone/laptop.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slot-grid">
+          <div class="slot-box"><div class="slot-title">Slot 1</div>Your iPhone (iOS)<br><em>Note name: _________</em></div>
+          <div class="slot-box"><div class="slot-title">Slot 2</div>Your MacBook (macOS)<br><em>Note name: _________</em></div>
+          <div class="slot-box"><div class="slot-title">Slot 3</div>Family / Friend Device<br><em>Note name: _________</em></div>
+          <div class="slot-box"><div class="slot-title">Slot 4</div>Family / Friend Device<br><em>Note name: _________</em></div>
+          <div class="slot-box"><div class="slot-title">Slot 5</div>Family / Friend Device<br><em>Note name: _________</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pricing Chart -->
+    <section class="section">
+      <h2>Yearly Cost Comparison Chart</h2>
+      <p class="section-desc">
+        Toggle between <strong>1 Shared Account</strong> vs. <strong>2 Separate Accounts</strong>, and <strong>First-Year Intro Cost</strong> vs. <strong>Annual Renewal Cost</strong>.
+      </p>
+      <div class="controls">
+        <div class="toggle-group" id="accountToggle">
+          <button class="toggle-btn active" data-value="one">1 Account (Shared)</button>
+          <button class="toggle-btn" data-value="two">2 Separate Accounts</button>
+        </div>
+        <div class="toggle-group" id="termToggle">
+          <button class="toggle-btn active" data-value="intro">First-Year / Intro Cost</button>
+          <button class="toggle-btn" data-value="renewal">Annual Renewal Cost</button>
+        </div>
+      </div>
+      <div class="chart-wrap" id="chartContainer"></div>
+    </section>
+
+    <!-- Full Comparison Table -->
+    <section class="section" id="provider-comparison">
+      <h2>Provider Comparison Table</h2>
+      <p class="section-desc">All three vendors operate outside Chinese jurisdiction with no Chinese ownership or investors.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider & Plan</th>
+              <th>Jurisdiction</th>
+              <th>Device Limit</th>
+              <th>Country Coverage & Servers</th>
+              <th>1-Year Pricing (USD est.)</th>
+              <th>Renewal / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mullvad VPN</strong><br><span class="pill green">Selected</span></td>
+              <td>Sweden</td>
+              <td>5 devices / account<br>(10 devices w/ 2 accts)</td>
+              <td><strong>50 countries</strong> (93 cities)<br>~535–576 servers — <strong>100% physical</strong></td>
+              <td>€5/mo flat (~$5.70/mo)<br>12 mo: ~<strong>$68.40/yr</strong><br>2 accts: ~$136.80/yr</td>
+              <td>No price hike. 10% off w/ crypto (€4.50/mo). Pay only for months used.</td>
+            </tr>
+            <tr>
+              <td><strong>Surfshark Starter</strong><br>(1-yr + 3 mo promo)</td>
+              <td>Netherlands<br>(Nord Security)</td>
+              <td><strong>Unlimited</strong> devices</td>
+              <td><strong>100 countries</strong> (130+ locations)<br>4,500+ servers (~49 virtual)</td>
+              <td>$2.99/mo (15 mo total: <strong>$44.85</strong>)<br>2 accts: $89.70</td>
+              <td>Renews at ~$79/yr per account. Clearly tags virtual servers in app.</td>
+            </tr>
+            <tr>
+              <td><strong>Proton VPN Plus</strong><br>(2-yr billed upfront)</td>
+              <td>Switzerland</td>
+              <td>10 devices / account<br>(20 devices w/ 2 accts)</td>
+              <td><strong>149 countries</strong> (197 locations)<br>22,340+ servers (~55 physical, ~90+ Smart Routing)</td>
+              <td>$3.49/mo ($83.76 / 2 yrs)<br>Annualized: <strong>~$41.88/yr</strong><br>Monthly: $9.99/mo</td>
+              <td>Renews at $83.88/yr. Free 1-device tier available as backup.</td>
+            </tr>
+            <tr>
+              <td><strong>Proton Duo</strong><br>(2 Separate Logins)</td>
+              <td>Switzerland</td>
+              <td>20 devices total<br>(10 per account)</td>
+              <td>Full Plus network (<strong>149 countries</strong>) + 69 Secure Core countries</td>
+              <td>$14.99/mo<br>Annual total: <strong>$179.88/yr</strong></td>
+              <td>Includes Mail, Drive (2 TB), Pass & Calendar for 2 separate accounts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Break-Even Strategy -->
+    <section class="section">
+      <h2>How to Keep Mullvad VPN Costs Below Surfshark Starter (Break-Even Strategy)</h2>
+      <p class="section-desc">
+        Understanding the break-even math helps ensure your pay-as-you-go Mullvad spending beats multi-year prepaid deals.
+      </p>
+      <div class="grid-2">
+        <div class="card info">
+          <h3>Break-Even Math (vs. 1-Yr + 3m / 15-Month Term)</h3>
+          <ul>
+            <li><strong>Surfshark Starter (1-yr + 3 mo):</strong> <strong>$44.85</strong> for 15 months.</li>
+            <li><strong>Mullvad VPN (~$5.70/mo):</strong>
+              <ul>
+                <li><strong>7 paid months</strong> = €35 (~<strong>$39.90</strong>) → <em>Cheaper than Surfshark</em></li>
+                <li><strong>8 paid months</strong> = €40 (~<strong>$45.60</strong>) → <em>Slightly above Surfshark</em></li>
+              </ul>
+            </li>
+            <li>If you only travel 1–3 months per year, Mullvad easily stays well below prepaid annual plans.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4 Ways to Lower Mullvad Usage & Cost</h3>
+          <ul>
+            <li><strong>Top up only for active travel months:</strong> Add €5 right before a trip and let it expire afterward (€0 idle cost).</li>
+            <li><strong>Leave it OFF on safe home Wi-Fi:</strong> Your secured home router doesn't require a VPN tunnel for everyday browsing.</li>
+            <li><strong>Share 1 account across 5 devices:</strong> Splitting the €5/mo flat rate across family/friends slashes the per-person cost.</li>
+            <li><strong>Use the 10% cryptocurrency discount:</strong> Drops the flat rate from €5.00 to <strong>€4.50/mo</strong> (~$5.13/mo).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Physical vs Virtual & Country Coverage -->
+    <section class="section" id="country-coverage">
+      <h2>Country Coverage & Physical vs. Virtual Servers</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>When Does Country Coverage Matter?</h3>
+          <ul>
+            <li><strong>Banking & local sites:</strong> Getting an IP from your home country (e.g., US, UK, Taiwan) while abroad.</li>
+            <li><strong>Streaming catalogs:</strong> Unlocking smaller regional libraries (Mullvad does <em>not</em> prioritize streaming unblockers).</li>
+            <li><strong>Shortening travel detours:</strong> Connecting to a nearby hub (Singapore, Japan, UK, Greece) keeps latency low.</li>
+            <li>For most travelers, <strong>50 core countries</strong> (Mullvad) already cover nearly every major destination.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Do Physical Servers Improve Performance?</h3>
+          <ul>
+            <li><strong>Hardware consistency:</strong> Dedicated bare-metal servers don't share CPU/RAM with virtual cloud tenants, reducing fluctuations.</li>
+            <li><strong>Distance matters most:</strong> A virtual server in a <em>closer</em> hub (e.g., Singapore) can actually be faster than a physical server farther away.</li>
+            <li><strong>Transparency:</strong> Mullvad is <strong>100% physical</strong> (0 virtual). Proton marks virtual "Smart Routing" servers with a globe icon; Surfshark tags them "Virtual."</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What a VPN Cannot Protect & Home/Bank FAQ -->
+    <section class="section" id="vpn-cannot-protect">
+      <h2>Security Realities: What a VPN Cannot Protect Against</h2>
+      <div class="grid-3">
+        <div class="card warn">
+          <h3>What a VPN CANNOT Stop</h3>
+          <ul>
+            <li><strong>Phishing & fake sites:</strong> Encrypts your password straight to the scammer.</li>
+            <li><strong>Malware & keyloggers:</strong> Does not scan downloads or stop infected apps.</li>
+            <li><strong>Account takeovers:</strong> Doesn't replace strong passwords or 2FA.</li>
+            <li><strong>Browser tracking:</strong> Cookies, logins, and fingerprinting still track you.</li>
+            <li><strong>OS exploits / theft:</strong> Updates and device lockscreens matter far more.</li>
+          </ul>
+        </div>
+        <div class="card info">
+          <h3>Will a VPN Protect Your Bank Login?</h3>
+          <p><strong>Partially.</strong> On public Wi-Fi, it encrypts the connection path between your device and the VPN server. However, banks already use <strong>HTTPS/TLS</strong> encryption for your credentials. Sometimes a VPN IP triggers extra bank security checks—simply switch to a home-country server or pause the VPN briefly.</p>
+        </div>
+        <div class="card">
+          <h3>Do You Need a VPN on Safe Home Wi-Fi?</h3>
+          <p><strong>No—it is optional.</strong> If your home router uses WPA2/WPA3, strong passwords, and updated firmware, you don't face hotel/café eavesdroppers. Leaving it off at home avoids slight latency overhead and annoying CAPTCHAs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Airline Pricing Section -->
+    <section class="section">
+      <h2>Using a VPN for Airline Tickets & Dynamic Pricing</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Myth vs. Reality</h3>
+          <p>Airlines generally do <strong>not</strong> raise prices specifically because of your repeat searches or cookies. Increases happen because <strong>cheap fare buckets sell out</strong>, search engines refresh <strong>cached vs. live prices</strong>, and algorithms react to overall route demand.</p>
+        </div>
+        <div class="card info">
+          <h3>Where a VPN Can Actually Help</h3>
+          <p>Occasionally reveals <strong>Point-of-Sale (PoS) regional pricing</strong> when you set your VPN to the airline's home country or a lower-cost market. Always check final checkout—some regional fares require local credit cards or billing addresses.</p>
+        </div>
+        <div class="card highlight">
+          <h3>Tips That Beat a VPN</h3>
+          <ul>
+            <li>Use an <strong>Incognito/Private window</strong> for clean sessions.</li>
+            <li>Search for <strong>1 ticket first</strong> so a single cheap seat isn't hidden by a 2-passenger quote.</li>
+            <li>Set up <strong>price alerts</strong> (e.g., Google Flights) instead of manually refreshing daily.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      VPN Comparison Guide (December 2026) — Prices are approximate USD/EUR estimates and subject to promotional changes.
+    </footer>
+  </div>
+
+  <script>
+    const pricingData = {
+      one: {
+        intro: [
+          { name: "Proton VPN Plus", sub: "2-yr promo ($3.49/mo annualized)", value: 41.88, label: "$41.88 / yr", cls: "proton" },
+          { name: "Surfshark Starter", sub: "1-yr + 3 mo promo (15 mo total)", value: 44.85, label: "$44.85 / 15 mo", cls: "surfshark" },
+          { name: "Mullvad VPN (12 mo)", sub: "€5/mo flat rate (if used all year)", value: 68.40, label: "$68.40 / yr", cls: "mullvad" },
+          { name: "Mullvad VPN (6 mo travel)", sub: "Pay-as-you-go for 6 active months", value: 34.20, label: "$34.20 / 6 mo", cls: "mullvad" }
+        ],
+        renewal: [
+          { name: "Mullvad VPN (12 mo)", sub: "€5/mo flat — zero renewal hike", value: 68.40, label: "$68.40 / yr", cls: "mullvad" },
+          { name: "Surfshark Starter", sub: "Standard annual renewal", value: 79.00, label: "~$79.00 / yr", cls: "surfshark" },
+          { name: "Proton VPN Plus", sub: "Standard annual renewal", value: 83.88, label: "$83.88 / yr", cls: "proton" }
+        ]
+      },
+      two: {
+        intro: [
+          { name: "2× Proton VPN Plus", sub: "2 separate logins (2-yr annualized)", value: 83.76, label: "$83.76 / yr", cls: "proton" },
+          { name: "2× Surfshark Starter", sub: "2 separate 1-yr + 3 mo plans", value: 89.70, label: "$89.70 / 15 mo", cls: "surfshark" },
+          { name: "2× Mullvad VPN (12 mo)", sub: "2 separate account numbers (10 devices)", value: 136.80, label: "$136.80 / yr", cls: "mullvad" },
+          { name: "Proton Duo", sub: "2 separate accounts + Mail/Drive/Pass", value: 179.88, label: "$179.88 / yr", cls: "proton" }
+        ],
+        renewal: [
+          { name: "2× Mullvad VPN (12 mo)", sub: "No renewal price hikes", value: 136.80, label: "$136.80 / yr", cls: "mullvad" },
+          { name: "2× Surfshark Starter", sub: "Standard annual renewal", value: 158.00, label: "~$158.00 / yr", cls: "surfshark" },
+          { name: "2× Proton VPN Plus", sub: "Standard annual renewal", value: 167.76, label: "$167.76 / yr", cls: "proton" },
+          { name: "Proton Duo", sub: "Flat annual renewal", value: 179.88, label: "$179.88 / yr", cls: "proton" }
+        ]
+      }
+    };
+
+    let state = { account: "one", term: "intro" };
+
+    function renderChart() {
+      const container = document.getElementById("chartContainer");
+      const items = [...pricingData[state.account][state.term]].sort((a, b) => a.value - b.value);
+      const maxVal = Math.max(...items.map(i => i.value));
+
+      container.innerHTML = items.map(item => {
+        const pct = Math.max(8, (item.value / maxVal) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label">${item.name}<span class="bar-sub">${item.sub}</span></div>
+            <div class="bar-track">
+              <div class="bar-fill ${item.cls}" style="width: ${pct}%;"></div>
+            </div>
+            <div class="bar-value">${item.label}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#accountToggle .toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#accountToggle .toggle-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.account = btn.dataset.value;
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll("#termToggle .toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#termToggle .toggle-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.term = btn.dataset.value;
+        renderChart();
+      });
+    });
+
+    renderChart();
+
+    document.querySelectorAll('.day-nav a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetId = this.getAttribute('href').slice(1);
+        var targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { history.replaceState(null, '', '#' + targetId); } catch (err) {}
+        }
+      });
+    });
+  </script>
+</body>
+</html>
