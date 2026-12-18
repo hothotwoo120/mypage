@@ -1,348 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex, nofollow">
-  <style>
-    /* Reset and set up main page vertical scrolling */
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: sans-serif;
-      background-color: #f4f4f4;
-      scroll-behavior: smooth; /* Adds smooth scrolling when clicking links */
-
-      /* BULLETPROOF FIX: Tells the browser to leave space at the top of the viewport 
-         whenever an anchor/index link is clicked, matching your navbar's height */
-      scroll-padding-top: 140px;
-    }
-    /* Much bigger title centered at the top */
-    .page-title {
-      margin: 0 0 15px 0;
-      font-size: 32px;
-      font-weight: 800;
-      color: #111111;
-      text-align: center;
-    }
-    /* Sticky Top Navigation Bar (Stacked Layout) */
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      background-color: #ffffff;
-      border-bottom: 2px solid #eaeaea;
-    }
-
-    /* Navigation links positioned below the title */
-    /* Container for navigation rows */
-    .nav-rows {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 50px;
-    }
-
-    .nav-link {
-      color: #333333;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 16px;
-      transition: color 0.2s ease;
-    }
-
-    .nav-link:hover {
-      color: #007bff;
-      text-decoration: underline;
-    }
-
-    /* Each Topic Section */
-    .topic-section {
-      display: flex;
-#      height: 80vh;
-      width: 100vw;
-#      border-bottom: 4px solid #ddd;
-      box-sizing: border-box;
-      background-color: #ffffff;
-      
-      /* FIX: Tells the browser to leave space above this element when scrolled to via anchor link */
-      scroll-margin-top: 100px; 
-    }
-
-    /* Left and Right columns inside each topic row */
-    .left-page, .right-page {
-      flex: 1;
-      height: 100%;
-      overflow-y: auto; /* Internal scrolling if content overflows */
-      padding: 30px;
-      box-sizing: border-box;
-    }
-
-    .left-page {
-#      border-right: 1px solid #eee;
-    }
-
-    /* Alternate background colors slightly for visual clarity between topics */
-    .topic-section:nth-child(even) {
-      background-color: #fafafa;
-    }
-
-    /* --- TABLE STYLING --- */
-    .styled-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 14px;
-      text-align: left;
-    }
-
-    /* Title Row (Header) */
-    .styled-table th {
-      background-color: #d4edda; /* A soft, light green */
-      color: #155724;            /* Dark green text for high contrast */
-      padding: 12px 15px;
-      font-weight: 600;
-    }
-
-    /* Content Rows */
-    .styled-table td {
-      padding: 10px 15px;
-      border-bottom: 1px solid #dddddd;
-      color: #333333;
-    }
-
-    /* Zebra striping: slightly different background for alternating content rows */
-    .styled-table tbody tr:nth-of-type(even) {
-      background-color: #f9f9f9;
-    }
-
-    /* Hover effect on content rows */
-    .styled-table tbody tr:hover {
-      background-color: #f1f1f1;
-    }
-/* Footer return link */
-  .page-footer {
-    text-align: center;
-    padding: 30px;
-    font-size: 14px;
-    background-color: #ffffff;
-    border-top: 1px solid #eaeaea;
-    }
- .footer-content {
-      display: inline-block;
-      text-align: left;
-    }
-    .backup-intro {
-      font-size: 1.1rem;
-      margin-bottom: 30px;
-      background: #f8f9fa;
-      padding: 16px 20px;
-      border-left: 4px solid #1a73e8;
-      border-radius: 0 8px 8px 0;
-    }
-  </style>
-</head>
-<TITLE>Public Garden</TITLE>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Public Garden</title>
 <link rel="shortcut icon" href="ImageF/1snake.ico">
-<body>
+<style>
+:root{
+  --ink:#26352d; --muted:#65746a; --paper:#fbfaf6; --white:#fff;
+  --green:#42634f; --pale:#eaf0e8; --line:#dce3da; --gold:#a77b3c;
+  --blue:#1a73e8; --soft:#f5f0e5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+}
+a{color:#315d46;text-underline-offset:3px}
+a:hover{color:#1d422e}
+header{
+  padding:48px 16px 36px;
+  background:linear-gradient(135deg,#e7eee5,#f5f0e4);
+  border-bottom:1px solid var(--line)
+}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.kicker{color:var(--green);font-size:.82rem;letter-spacing:.12em;font-weight:700}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.25;margin:.45rem 0}
+h2{font-size:1.5rem;line-height:1.35;margin:0 0 16px}
+h3{font-size:1.08rem;line-height:1.4;margin:22px 0 9px}
+p{margin:.45rem 0 1rem}
+.lead{font-size:1.08rem}
+.muted,small{color:var(--muted)}
+.nav{
+  position:sticky;top:0;z-index:1000;background:rgba(251,250,246,.97);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)
+}
+.nav-inner{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:9px 16px;max-width:1280px;margin:auto
+}
+.nav-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px
+}
+.nav a{
+  text-decoration:none;color:var(--green);font-weight:650;font-size:.92rem;
+  padding:6px 10px;border-radius:7px
+}
+.nav a:hover{background:var(--pale)}
+main{min-height:60vh}
+section{padding:30px 0;border-bottom:1px solid var(--line);scroll-margin-top:82px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:14px;padding:18px;min-width:0
+}
+.card h3{margin-top:0}
+.tag{
+  display:inline-block;border-radius:99px;background:var(--pale);
+  color:var(--green);padding:3px 10px;font-size:.8rem;font-weight:700
+}
+.callout{
+  border-left:4px solid var(--gold);padding:12px 16px;background:var(--soft);
+  border-radius:0 10px 10px 0;margin:14px 0
+}
+.note{
+  background:#f8f9fa;border-left:4px solid var(--blue);
+  padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0
+}
+table{
+  width:100%;border-collapse:collapse;background:white;
+  border-radius:12px;overflow:hidden;margin:14px 0
+}
+th,td{
+  text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);
+  vertical-align:top
+}
+th{background:#edf2eb;color:#344b3c;font-weight:700}
+tbody tr:nth-child(even){background:#fafbf9}
+.resource-list li{margin:.55rem 0}
+.steps li{margin:.55rem 0}
+.subnav{
+  display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;padding:10px 12px;
+  background:white;border:1px solid var(--line);border-radius:12px
+}
+.subnav a{
+  text-decoration:none;color:var(--green);background:var(--pale);
+  font-weight:600;font-size:.9rem;padding:5px 12px;border-radius:99px
+}
+footer{padding:26px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
+.back-top{display:inline-block;margin-top:12px}
+img{max-width:100%;height:auto;vertical-align:middle}
+@media(max-width:650px){
+  header{padding:34px 12px 28px}
+  .wrap{padding:0 12px}
+  .grid{grid-template-columns:1fr}
+  th,td{padding:9px 8px;font-size:.92rem}
+  .nav-inner{gap:4px 6px;padding:7px 10px}
+  .nav a{font-size:.84rem;padding:4px 7px}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap">
+    <div class="kicker">PERSONAL REFERENCE LIBRARY</div>
+    <h1>Public Garden</h1>
+    <p class="lead">A personal collection of links and reference notes for stocks, taxes, travel, technology, and home information.</p>
+  </div>
+</header>
 
-<!-- Top Navigation with Two Rows of Links -->
-  <nav class="top-nav">
-    <h1 class="page-title">Public Garden</h1>
-    <div class="nav-rows">
-      <!-- Row 1 -->
-      <div class="nav-links">
-        <a href="./apple.html" class="nav-link">Apple</a>
-        <a href="./budhi.html" class="nav-link">Budhi</a>
-        <a href="./education.html" class="nav-link">Education</a>
-        <a href="#topicF" class="nav-link">Stocks</a>
-        <a href="#topicHome" class="nav-link">My Home</a>
-        <a href="./MyProducts/products.html" class="nav-link">My Products</a>
-      </div>
-      <!-- Row 2 -->
-      <div class="nav-links">
-        <a href="./skin.html" class="nav-link">Skin</a>
-        <a href="#topicTAX" class="nav-link">TAX</a>
-        <a href="#topicTech" class="nav-link">Tech</a>
-        <a href="#topicTravel" class="nav-link">Travel</a>
-        <a href="#topicVideo" class="nav-link">Video</a>
-        <a href="./poem.html" class="nav-link">詩詞歌賦</a>
-      </div>
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="nav-row">
+      <a href="./apple.html">Apple</a>
+      <a href="./budhi.html">Budhi</a>
+      <a href="./education.html">Education</a>
+      <a href="#myfree">Freedom</a>
+      <a href="./MyProducts/products.html">My Products</a>
+      <a href="./skin.html">Skin</a>
+      <a href="#stocks">Stocks</a>
+      <a href="#tax">TAX</a>
+      <a href="#tech">Tech</a>
+      <a href="#travel">Travel</a>
+      <a href="#video">Video</a>
     </div>
-  </nav>
-
-  <!-- TOPIC SECTION 1 -->
-  <div id="topicF" class="topic-section">
-    <div class="left-page">
-      <h2>TBD</h2>
-      
-      
-    </div>
-    <div class="right-page">
-      <h2>Stocks</h2>
-      <!-- Table Stock -->
-      <table class="styled-table">
-        <tbody>
-          <tr>
-            <td><a href="https://finance.yahoo.com/quote/%5EDJI/">Dow Jones</a></td>
-            <td>Yahoo</td>
-          </tr>
-          <tr>
-            <td><a href="https://finance.yahoo.com/quote/%5EIXIC/">NASDAQ</a></td>
-            <td>Yahoo</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="nav-row">
+      <a href="./poem.html">詩詞歌賦</a>
     </div>
   </div>
+</nav>
 
-  <!-- TOPIC SECTION 2 -->
-  <div class="topic-section">
-    <div class="left-page">
-      <h2>Property Tax</h2>
-      <a href="https://www.acgov.org/ptax_pub_app/RealSearchInit.do?showSearchParmsFromLookup=true">Alameda County</a><br>
-      <a href="https://payments.sccgov.org/propertytax/Secured">Santa Clara County</a>
-      
-      <h2>Income TAX</h2>
-      <a href=https://www.irs.gov/payments/your-online-account><IMG SRC="ImageF/IRS.png"></a> IRS <br>
-      <br>
-      <a href="http://www.ftb.ca.gov"><IMG SRC="ImageF/ftb-logo.svg"></a>California Franchise Tax Board<br>
+<main class="wrap">
+  <section id="stocks">
+    <div class="kicker">MARKET REFERENCES</div>
+    <h2>Stocks</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Market indexes</h3>
+        <table>
+          <thead><tr><th>Index</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://finance.yahoo.com/quote/%5EDJI/">Dow Jones</a></td><td>Yahoo Finance</td></tr>
+            <tr><td><a href="https://finance.yahoo.com/quote/%5EIXIC/">NASDAQ</a></td><td>Yahoo Finance</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="card">
+        <h3>Notes</h3>
+        <p class="muted">The original page contained a “TBD” heading in the left column. It is omitted here as an unfinished placeholder.</p>
+      </article>
     </div>
-    <div id="topicTAX" class="right-page">
-      
-      <h2>Malaysia</h2>
-      Inland Revenue Board of Malaysia (LHDN) <a href="../myfree/taiwan-malaysia-travel.html#malaysia-tax">My Malaysia Page</a><br>
-        
-    </div>
-  </div>
+  </section>
 
-  <!-- TOPIC SECTION  Travel -->
-  <div id="topicTravel" class="topic-section">
-    <div class="left-page">
-      <h2>Travel</h2>
-      <a href="../myfree/taiwan-malaysia-travel.html#malaysia-arrival">Malaysia</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="../myfree/taiwan-malaysia-travel.html">Taiwan</a><br>
-      <br>
-        My Travel to <a href="../travelguides/traveltheworld.html">The World</a><br>
-        <br>
-        My Adventure Resources <a href="../travelguides/adventure.html">List</a> (very Old)<br>
-      <br>
-      <strong>VPN</strong> 2026 <a href="./vpn_comparison_2026.html">Options</a>
-    </div>
-    <div id="topicMalaysia" class="right-page">
-      <h2>Travel (cont)</h2>
-      <h3>Airline Membership</h3>
-      <!-- Table Airline Membership -->
-      <table class="styled-table">
-        <!-- Controls column widths -->
-        <colgroup>
-           <col style="width: 20%;">
-           <col style="width: 80%;">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Airline</th>
-            <th>Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="https://www.evaair.com/en-us/index.html">Eva</a></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td><a href="https://www.united.com/en/us/">UA</a></td>
-            <td>
-              </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  
-    <!-- TOPIC SECTION Misc -->
-  <div id="topicTech" class="topic-section">
-    <div class="left-page">
-      <h2>Tech for My Equipment</h2>
-      <h3 id="topicVideo">Video</h3>
-      YouTube Video Downloader <a href=https://vd6s.net/en5/>vd6s</a>
-
-      <h3 id="topicLine">LINE</h3>
-      Help center:<br>
-      I'm not receiving notifications/I don't hear notification sounds or ringtones <a href="https://help.line.me/line/smartphone/sp?contentId=20000276">Notification</a>
-    </div>
-    <div class="right-page">
-      <h2>Tech for My Equipment (cont)</h2>
-      <section class="backup-guide">
-
-      <h3>Backing Up Google Files to an External Hard Drive</h3>
-      <div class="backup-intro">
-       To back up Google Files to an external hard drive connected to your MacBook, you must export your data using Google Takeout, download the archive files to your Mac, and move them to the external drive.
-       <a href="https://www.reddit.com/r/googlephotos/comments/w7roey/how_do_i_transfer_photos_from_google_photos/" class="citation" target="_blank">[1]</a>
-       <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[2]</a>
-       </div>
-    <h3>Step 1: Connect the External Hard Drive</h3>
-      Make sure the drive appears on your Mac desktop or in the Finder sidebar under Locations.
-
-    <h3>Step 2: Export via Google Takeout</h3>
-    <ol>
-      <li>Open a web browser on your MacBook and go to Google Takeout.<a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[1]</a></li>
-      <li>Log in to your Google Account.</li>
-      <li>Click <strong>Deselect all</strong> at the top of the product list.<a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a></li>
-      <li>If you want to backup <b>Google Photos</b>, Scroll down to find Google Photos and check the box next to it.<a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a></li>
-      <li>Scroll to the very bottom and click <strong>Next step</strong>.<a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a></li>
-      <li>
-        Choose your export options:
-        <ul>
-          <li><strong>Delivery method:</strong> Send download link via email.</li>
-          <li><strong>Frequency:</strong> Export once.</li>
-          <li><strong>File type & size:</strong> Choose .zip and select a larger archive size (such as 10 GB, 50 GB, or the maximum available) to reduce the number of separate zip files you have to download.<a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[2]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[3]</a></li>
+  <section id="tax">
+    <div class="kicker">TAX REFERENCES</div>
+    <h2>Tax</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Property Tax</h3>
+        <ul class="resource-list">
+          <li><a href="https://www.acgov.org/ptax_pub_app/RealSearchInit.do?showSearchParmsFromLookup=true">Alameda County</a></li>
+          <li><a href="https://payments.sccgov.org/propertytax/Secured">Santa Clara County</a></li>
         </ul>
-      </li>
-      <li>Click <strong>Create export</strong>. Google will process your request, which can take anywhere from a few hours to several days depending on your library size.<a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[2]</a> <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" class="citation" target="_blank">[3]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[4]</a></li>
-    </ol>
-
-    <h3>Step 3: Download and Extract the Files</h3>
-    <ol>
-      <li>When your archive is ready, you will receive an email from Google with a download link.</li>
-      <li>Open the email and click <strong>Manage your export</strong> or the download links to save the .zip files to your MacBook (typically in your Downloads folder).</li>
-      <li>Double-click each .zip file on your Mac to extract the folders containing your photos and videos (which will be organized by year and month).<a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[1]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[2]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" class="citation" target="_blank">[3]</a></li>
-    </ol>
-
-    <h3>Step 4: Transfer to the External Hard Drive</h3>
-    <ol>
-      <li>Open a Finder window and select your external hard drive from the sidebar.</li>
-      <li>Create a new folder on the external drive (for example, named "Google Photos Backup").</li>
-      <li>Drag and drop the extracted photo folders from your MacBook directly into the folder on your external hard drive.</li>
-      <li>Wait for the file transfer to finish, then safely eject the external hard drive from your Mac.<a href="https://www.dpreview.com/forums/threads/backing-up-photos-from-macbook-to-external-hard-drive.4509926/" class="citation" target="_blank">[1]</a> <a href="https://www.youtube.com/watch?v=QtS5HTUGqug" class="citation" target="_blank">[2]</a> <a href="https://support.google.com/drive/answer/12178485?hl=en-US" class="citation" target="_blank">[3]</a> <a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" class="citation" target="_blank">[4]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" class="citation" target="_blank">[5]</a></li>
-    </ol>
-    </section>
+      </article>
+      <article class="card">
+        <h3>Income Tax</h3>
+        <ul class="resource-list">
+          <li><a href="https://www.irs.gov/payments/your-online-account"><img src="ImageF/IRS.png" alt="IRS logo"> IRS</a></li>
+          <li><a href="http://www.ftb.ca.gov"><img src="ImageF/ftb-logo.svg" alt="California Franchise Tax Board logo"> California Franchise Tax Board</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Malaysia</h3>
+        <p>Inland Revenue Board of Malaysia (LHDN)</p>
+        <a href="../myfree/taiwan-malaysia-travel.html#malaysia-tax">My Malaysia Page – Malaysia tax</a>
+      </article>
     </div>
+  </section>
+
+  <section id="travel">
+    <div class="kicker">TRAVEL REFERENCES</div>
+    <h2>Travel</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Travel pages</h3>
+        <ul class="resource-list">
+          <li><a href="../myfree/taiwan-malaysia-travel.html#malaysia-arrival">Malaysia</a></li>
+          <li><a href="../myfree/taiwan-malaysia-travel.html">Taiwan</a></li>
+          <li>My Travel to <a href="../travelguides/traveltheworld.html">The World</a></li>
+          <li>My Adventure Resources <a href="../travelguides/adventure.html">List</a> <span class="muted">(very old)</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>VPN</h3>
+        <p>2026 VPN comparison and options:</p>
+        <a href="./vpn_comparison_2026.html">VPN Options</a>
+      </article>
+      <article class="card">
+        <h3>Airline Membership</h3>
+        <table>
+          <thead><tr><th style="width:25%">Airline</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.evaair.com/en-us/index.html">Eva</a></td><td></td></tr>
+            <tr><td><a href="https://www.united.com/en/us/">UA</a></td><td></td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="kicker">DEVICES & DIGITAL HELP</div>
+    <h2>Tech for My Equipment</h2>
+    <nav class="subnav" aria-label="Technology quick links">
+      <a href="#video">Video</a>
+      <a href="#line">LINE</a>
+      <a href="#google-backup">Google Files Backup</a>
+    </nav>
+    <div class="grid">
+      <article class="card" id="video">
+        <h3>Video</h3>
+        <p>YouTube Video Downloader: <a href="https://vd6s.net/en5/">vd6s</a></p>
+      </article>
+      <article class="card" id="line">
+        <h3>LINE</h3>
+        <p>Help center: “I'm not receiving notifications/I don't hear notification sounds or ringtones”</p>
+        <a href="https://help.line.me/line/smartphone/sp?contentId=20000276">LINE notification help</a>
+      </article>
+    </div>
+
+    <article class="card" id="google-backup" style="margin-top:16px">
+      <h3>Backing Up Google Files to an External Hard Drive</h3>
+      <div class="note">
+        To back up Google Files to an external hard drive connected to your MacBook, export your data using Google Takeout, download the archive files to your Mac, and move them to the external drive.
+        <a href="https://www.reddit.com/r/googlephotos/comments/w7roey/how_do_i_transfer_photos_from_google_photos/" target="_blank" rel="noopener">[1]</a>
+        <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" target="_blank" rel="noopener">[2]</a>
+      </div>
+
+      <h3>Step 1: Connect the External Hard Drive</h3>
+      <p>Make sure the drive appears on your Mac desktop or in the Finder sidebar under Locations.</p>
+
+      <h3>Step 2: Export via Google Takeout</h3>
+      <ol class="steps">
+        <li>Open a web browser on your MacBook and go to <a href="https://takeout.google.com/">Google Takeout</a>. <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" target="_blank" rel="noopener">[1]</a></li>
+        <li>Log in to your Google Account.</li>
+        <li>Click <strong>Deselect all</strong> at the top of the product list. <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" target="_blank" rel="noopener">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" target="_blank" rel="noopener">[2]</a></li>
+        <li>If you want to back up <strong>Google Photos</strong>, scroll down to find Google Photos and check the box next to it. <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" target="_blank" rel="noopener">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" target="_blank" rel="noopener">[2]</a></li>
+        <li>Scroll to the very bottom and click <strong>Next step</strong>. <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" target="_blank" rel="noopener">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" target="_blank" rel="noopener">[2]</a></li>
+        <li>Choose your export options:
+          <ul>
+            <li><strong>Delivery method:</strong> Send download link via email.</li>
+            <li><strong>Frequency:</strong> Export once.</li>
+            <li><strong>File type & size:</strong> Choose .zip and select a larger archive size (such as 10 GB, 50 GB, or the maximum available) to reduce the number of separate zip files you have to download. <a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" target="_blank" rel="noopener">[1]</a> <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" target="_blank" rel="noopener">[2]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" target="_blank" rel="noopener">[3]</a></li>
+          </ul>
+        </li>
+        <li>Click <strong>Create export</strong>. Google will process your request, which can take anywhere from a few hours to several days depending on your library size. <a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" target="_blank" rel="noopener">[1]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" target="_blank" rel="noopener">[2]</a> <a href="https://www.youtube.com/watch?v=M0WvqrAgO8U" target="_blank" rel="noopener">[3]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" target="_blank" rel="noopener">[4]</a></li>
+      </ol>
+
+      <h3>Step 3: Download and Extract the Files</h3>
+      <ol class="steps">
+        <li>When your archive is ready, you will receive an email from Google with a download link.</li>
+        <li>Open the email and click <strong>Manage your export</strong> or the download links to save the .zip files to your MacBook (typically in your Downloads folder).</li>
+        <li>Double-click each .zip file on your Mac to extract the folders containing your photos and videos (which will be organized by year and month). <a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" target="_blank" rel="noopener">[1]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" target="_blank" rel="noopener">[2]</a> <a href="https://www.youtube.com/watch?v=pmAjHlY_S0I" target="_blank" rel="noopener">[3]</a></li>
+      </ol>
+
+      <h3>Step 4: Transfer to the External Hard Drive</h3>
+      <ol class="steps">
+        <li>Open a Finder window and select your external hard drive from the sidebar.</li>
+        <li>Create a new folder on the external drive (for example, named "Google Photos Backup").</li>
+        <li>Drag and drop the extracted photo folders from your MacBook directly into the folder on your external hard drive.</li>
+        <li>Wait for the file transfer to finish, then safely eject the external hard drive from your Mac. <a href="https://www.dpreview.com/forums/threads/backing-up-photos-from-macbook-to-external-hard-drive.4509926/" target="_blank" rel="noopener">[1]</a> <a href="https://www.youtube.com/watch?v=QtS5HTUGqug" target="_blank" rel="noopener">[2]</a> <a href="https://support.google.com/drive/answer/12178485?hl=en-US" target="_blank" rel="noopener">[3]</a> <a href="https://www.youtube.com/watch?v=I2NhU5tJ-WY&t=2" target="_blank" rel="noopener">[4]</a> <a href="https://www.howtogeek.com/how-to-back-up-your-google-photos-library-to-a-hard-drive/" target="_blank" rel="noopener">[5]</a></li>
+      </ol>
+    </article>
+  </section>
+
+  <section id="myfree">
+    <div class="kicker">HOME & PERSONAL REFERENCES</div>
+    <h2>Freedom</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Sunnyvale</h3>
+        <p>Home reference section.</p>
+        <p class="muted">The original page included the note: “Scroll down the main page to reach this second topic pair!” This navigation is now handled by the page menu.</p>
+      </article>
+      <article class="card">
+        <h3>Taiwan</h3>
+        <a href="../myfree/taiwan-malaysia-travel.html">Taiwan 生活手冊</a>
+      </article>
+      <article class="card">
+        <h3>Malaysia</h3>
+        <p><a href="../myfree/taiwan-malaysia-travel.html#malaysia-arrival">馬來西亞 生活手冊</a></p>
+      </article>
+      <article class="card">
+        <h3>Home Inventory</h3>
+        <p><a href="">Malaysia</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Public Garden · Personal reference library</p>
+    <a class="back-top" href="#top">Back to top ↑</a>
   </div>
-
-  <!-- TOPIC SECTION Home Inventory -->
-  <div id="topicHome" class="topic-section">
-    <div class="left-page">
-      <h2>Sunnyvale</h2>
-      <p>Scroll down the main page to reach this second topic pair!</p>
-      <h2>Taiwan</h2>
-      <a href="../myfree/taiwan-malaysia-travel.html"> Taiwan 生活手冊</a><br>
-    </div>
-    <div class="right-page">
-      <h2>Malaysia</h2>
-      <a href="../myfree/taiwan-malaysia-travel.html#malaysia-arrival">馬來西亞 生活手冊</a><br>
-      <br>
-      <p><a href="">Home Inventory</a></p>
-      <br>
-    </div>
-  </div>
-
+</footer>
 </body>
 </html>
