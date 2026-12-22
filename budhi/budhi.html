@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    /* Reset and set up main page vertical scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth; /* Adds smooth scrolling when clicking links */
+    }
+
+    /* Much bigger title centered at the top */
+    .page-title {
+      margin: 0 0 15px 0;
+      font-size: 32px;
+      font-weight: 800;
+      color: #111111;
+      text-align: center;
+    }
+    /* Sticky Top Navigation Bar (Stacked Layout) */
+    .top-nav {
+#      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #eaeaea;
+    }
+
+    /* Navigation links positioned below the title */
+    /* Container for navigation rows */
+    .nav-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 50px;
+    }
+
+    .nav-link {
+      color: #333333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    /* Each Topic Section */
+    .topic-section {
+      display: flex;
+#      height: 80vh;
+      width: 100vw;
+#      border-bottom: 4px solid #ddd;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      
+      /* FIX: Tells the browser to leave space above this element when scrolled to via anchor link */
+      scroll-margin-top: 100px; 
+    }
+
+    /* Left and Right columns inside each topic row */
+    .left-page, .right-page {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto; /* Internal scrolling if content overflows */
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .left-page {
+#      border-right: 1px solid #eee;
+    }
+
+    /* Alternate background colors slightly for visual clarity between topics */
+    .topic-section:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    /* --- TABLE STYLING --- */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    /* Title Row (Header) */
+    .styled-table th {
+      background-color: #d4edda; /* A soft, light green */
+      color: #155724;            /* Dark green text for high contrast */
+      padding: 12px 15px;
+      font-weight: 600;
+    }
+
+    /* Content Rows */
+    .styled-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #dddddd;
+      color: #333333;
+    }
+
+    /* Zebra striping: slightly different background for alternating content rows */
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Hover effect on content rows */
+    .styled-table tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+    .term {
+            font-weight: bold;
+            color: #2c3e50;
+            white-space: nowrap;
+    }
+
+    /* Quick jump bar for long sections */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 20px 0;
+      padding: 10px;
+      background-color: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .quick-nav a {
+      color: #2c3e50;
+      text-decoration: none;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+    }
+
+    .quick-nav a:hover {
+      color: #007bff;
+      border-color: #007bff;
+    }
+
+    /* Footer return link */
+.page-footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+}
+.footer-content {
+      display: inline-block;
+      text-align: left;
+}
+  .content-div {
+    padding-left: 20px;  /* Space on the left */
+    padding-right: 20px; /* Space on the right */
+    /* Alternatively, use shorthand: padding: 0 20px; */
+  }
+
+    </style>
+</head>
+<body>
+
+  <!-- Top Navigation with Big Title on Top and Links Below -->
+  <nav class="top-nav">
+    <h1 class="page-title">Buddhi</h1>
+    <div class="nav-rows">
+      <!-- Row 1 -->
+      <div class="nav-links">
+         <a href="#topicHeart" class="nav-link">心經</a>
+         <a href="#topicDimond" class="nav-link">金剛經</a>
+         <a href="#topicCundi" class="nav-link">準提佛母</a>
+      </div>
+      <!-- Row 2 -->
+      <div class="nav-links">
+         <a href="#topicGL" class="nav-link">Glossary</a>
+         <a href="#topicEnlighting" class="nav-link">開釋</a>
+         <a href=#topicDynasty>朝代</a>
+      </div>
+      <!-- Row 3 -->
+      <div class="nav-links">
+         <a href="#topicXZ" class="nav-link">玄奘法師</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOPIC SECTION Glossary -->
+  <div id="topicGL" class="topic-section">
+    <div class="left-page">
+      <h2>Glossary</h2>
+      <!-- Table Glossary -->
+      <table class="styled-table">
+        <thead>
+            <tr>
+                <th>名詞</th>
+                <th>解釋</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">色</td>
+                <td>物質：頭骨、皮膚、血肉等物質的部分. 物質 零件組合而成 </td>
+            </tr>
+            <tr>
+                <td class="term">咒</td>
+                <td>
+                    梵文 mantra 通常翻譯為「咒」或「真言
+                </td>
+            </tr>
+            <tr>
+                <td class="term">經</td>
+                <td>翻譯成 sutra。</td>
+            </tr>
+            <tr>
+                <td class="term">三昧</td>
+                <td>梵文 (Samādhi) 原意為等持、正心行處或定，通常被翻譯為「定」<br>
+                    「入三昧」並非一般人所理解的「昏睡」或「什麼都不想」，而是一種超越世俗煩惱、覺悟宇宙實相的深定。<br>
+                    在佛教中，「佛陀進入三昧」（或稱入定、正定）是指佛陀將散亂的心念攝持專一，進入一種極度深沉、寂靜且具備高度覺照力的精神狀態。</td>
+            </tr>
+            <tr>
+                <td class="term">自在</td>
+                <td>沒有束縛、沒有恐懼、不被煩惱牽動</td>
+            </tr>
+            <tr>
+                <td class="term">自性</td>
+                <td>「獨立存在、不依賴任何條件、永遠不變」的本質。佛法的核心觀點是一切法無自性</td>
+            </tr>
+            <tr>
+                <td class="term">究竟</td>
+                <td>
+                    - <strong>究：</strong>探究<br>
+                    - <strong>竟：</strong>到達終點<br>
+                    合起來就是徹底探究到最終的真理（亦可指：徹底、最後、無退轉）
+                </td>
+            </tr>
+            <tr>
+                <td class="term">波若<br>心經關鍵字</td>
+                <td>究竟圓滿的大智慧，這智慧能夠讓我們通向大自在解脫的彼岸<br>
+                    若沒有 圓滿究竟的大智慧 沒辦法 照見五蘊皆空 ， 更沒辦法 度一切苦厄</td>
+            </tr>
+            <tr>
+                <td class="term">涅槃</td>
+                <td>心完全不被煩惱和生死束縛的境界</td>
+            </tr>
+            <tr>
+                <td class="term">菩提</td>
+                <td>比「覺悟」更深一層。字面意思是覺悟、覺醒，指對宇宙真相的徹底看見</td>
+            </tr>
+            <tr>
+                <td class="term">十八界<br>心經關鍵字</td>
+                <td>界 是範疇 在自己世界<br>
+                    佛教裡說 十八界 = 六根 + 六塵 + 六識
+                    <ul>
+                        <li><strong>六根：</strong>眼、耳、鼻、舌、身、意</li>
+                        <li><strong>六塵：</strong>色、聲、香、味、觸、法</li>
+                        <li><strong>六識：</strong>眼識、耳識、鼻識、舌識、身識、意識</li>
+                        <li><strong>六界：</strong>根與塵的交互作用形成的知覺範圍，如眼界就是眼+色所生的知覺界</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="term">舍利子</td>
+                <td>佛陀的弟子，舍利弗（梵文 Śāriputra). 智慧第一</td>
+            </tr>
+            <tr>
+                <td class="term">南無本師釋迦牟尼佛</td>
+                <td>我皈依、恭敬並依靠我們的根本導師——釋迦牟尼佛
+                    <ul>
+                        <li><strong>南無：</strong>來自梵語 Namo，意思是「皈依、敬禮、歸命」，表示尊敬與依靠</li>
+                        <li><strong>本師：</strong>「根本的老師」，指導眾生解脫生死的最根本導師</li>
+                        <li><strong>釋迦牟尼佛：</strong>悉達多·喬達摩（Siddhartha Gautama），成道後被尊稱為佛陀</li>
+                    </ul>    
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>佛陀講經</h2>
+    <p>佛陀在四個地方 四處 十六會, 4個不同地方 說法 十六次的聚會.<br>
+       根據記載 佛陀講心經, 在王舍城 靈鷲山 鷲峰山 像鷲鳥山形</p>
+    <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Where (地點)</th>
+        <th>What he did (事蹟)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>王舍城靈鷲山 (Gṛdhrakūṭa)</td>
+        <td>七會</td>
+      </tr>
+      <tr>
+        <td>舍衛國孤獨園</td>
+        <td>金剛經講經處</td>
+      </tr>
+    <tr>
+        <td>天宮</td>
+        <td>只講一次 不在人間 在 他化自在天宮 不在人間</td>
+      </tr>
+      <tr>
+        <td>王舍城竹林精舍 (Veṇuvana)</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+    <div class="right-page">
+      <h2>Glossary (cont)</h2>
+      <h3>十二因緣</h3>
+      <div style="display: flex; justify-content: center; margin: 20px 0;">
+  <svg viewBox="0 0 460 420" width="100%" style="max-width: 420px; height: auto; font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Arrowhead marker for the clockwise cycle -->
+      <marker id="cycle-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 L 2.8 5 Z" fill="#0077b6" />
+      </marker>
+    </defs>
+
+    <!-- Background Watermark Text ("緣" top, "滅" bottom) -->
+    <text x="230" y="156" text-anchor="middle" dominant-baseline="central" font-size="68" font-weight="900" fill="#e2e8f0" letter-spacing="2" style="user-select: none;">緣</text>
+    <text x="230" y="266" text-anchor="middle" dominant-baseline="central" font-size="68" font-weight="900" fill="#e2e8f0" letter-spacing="2" style="user-select: none;">滅</text>
+
+    <!-- Center Core Concept Text -->
+    <text x="230" y="191" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#0077b6" letter-spacing="2">流轉生死</text>
+    <line x1="158" y1="210" x2="302" y2="210" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="230" y="230" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#0077b6" letter-spacing="2">斷生死流</text>
+
+    <!-- 12 Clockwise Curved Arrow Segments (Radius = 132, Center = 230, 210) -->
+    <g fill="none" stroke="#0077b6" stroke-width="6.5" stroke-linecap="round">
+      <!-- 1. 無明 (-105°) -> 2. 行 (-75°) -->
+      <path d="M 203.5 80.7 A 132 132 0 0 1 256.5 80.7" marker-end="url(#cycle-arrow)" />
+      <!-- 2. 行 (-75°) -> 3. 識 (-45°) -->
+      <path d="M 271.5 84.7 A 132 132 0 0 1 317.5 111.2" marker-end="url(#cycle-arrow)" />
+      <!-- 3. 識 (-45°) -> 4. 名色 (-15°) -->
+      <path d="M 328.8 122.5 A 132 132 0 0 1 355.3 168.5" marker-end="url(#cycle-arrow)" />
+      <!-- 4. 名色 (-15°) -> 5. 六入 (15°) -->
+      <path d="M 359.3 183.5 A 132 132 0 0 1 359.3 236.5" marker-end="url(#cycle-arrow)" />
+      <!-- 5. 六入 (15°) -> 6. 觸 (45°) -->
+      <path d="M 355.3 251.5 A 132 132 0 0 1 328.8 297.5" marker-end="url(#cycle-arrow)" />
+      <!-- 6. 觸 (45°) -> 7. 受 (75°) -->
+      <path d="M 317.5 308.8 A 132 132 0 0 1 271.5 335.3" marker-end="url(#cycle-arrow)" />
+      <!-- 7. 受 (75°) -> 8. 愛 (105°) -->
+      <path d="M 256.5 339.3 A 132 132 0 0 1 203.5 339.3" marker-end="url(#cycle-arrow)" />
+      <!-- 8. 愛 (105°) -> 9. 取 (135°) -->
+      <path d="M 188.5 335.3 A 132 132 0 0 1 142.5 308.8" marker-end="url(#cycle-arrow)" />
+      <!-- 9. 取 (135°) -> 10. 有 (165°) -->
+      <path d="M 131.2 297.5 A 132 132 0 0 1 104.7 251.5" marker-end="url(#cycle-arrow)" />
+      <!-- 10. 有 (165°) -> 11. 生 (195°) -->
+      <path d="M 100.7 236.5 A 132 132 0 0 1 100.7 183.5" marker-end="url(#cycle-arrow)" />
+      <!-- 11. 生 (195°) -> 12. 老死 (225°) -->
+      <path d="M 104.7 168.5 A 132 132 0 0 1 131.2 122.5" marker-end="url(#cycle-arrow)" />
+      <!-- 12. 老死 (225°) -> 1. 無明 (255°) -->
+      <path d="M 142.5 111.2 A 132 132 0 0 1 188.5 84.7" marker-end="url(#cycle-arrow)" />
+    </g>
+
+    <!-- 12 Numbered Nidanas Labels Positioned Outside the Ring -->
+    <g font-size="18" font-weight="700" fill="#1e293b" dominant-baseline="central">
+      <!-- Top pair -->
+      <text x="184" y="54" text-anchor="middle">1. 無明</text>
+      <text x="276" y="54" text-anchor="middle">2. 行</text>
+
+      <!-- Right side -->
+      <text x="348" y="96" text-anchor="start">3. 識</text>
+      <text x="386" y="166" text-anchor="start">4. 名色</text>
+      <text x="386" y="254" text-anchor="start">5. 六入</text>
+      <text x="348" y="324" text-anchor="start">6. 觸</text>
+
+      <!-- Bottom pair -->
+      <text x="276" y="368" text-anchor="middle">7. 受</text>
+      <text x="184" y="368" text-anchor="middle">8. 愛</text>
+
+      <!-- Left side -->
+      <text x="112" y="324" text-anchor="end">9. 取</text>
+      <text x="74" y="254" text-anchor="end">10. 有</text>
+      <text x="74" y="166" text-anchor="end">11. 生</text>
+      <text x="112" y="96" text-anchor="end">12. 老死</text>
+    </g>
+  </svg>
+</div>
+      <table class="styled-table">
+        <thead>
+            <tr>
+                <td colspan="2">十二因緣將生命串聯成一個沒有起點、周而復始的圓圈：
+                    <ul>
+                        <li><strong>過去的因：</strong>1. 無明、2. 行</li>
+                        <li><strong>現在的果：</strong>3. 識、4. 名色、5. 六入、6. 觸、7. 受</li>
+                        <li><strong>現在的因：</strong>8. 愛、9. 取、10. 有</li>
+                        <li><strong>未來的果：</strong>11. 生、12. 老死</li>
+                    </ul>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">1. 無明</td>
+                <td>
+                    就是無知、沒有徹底了解（覺培法師）。無法如實了解事物的真實狀態，因此產生錯誤的認知、執著與煩惱<br>
+                    這裡的「明」不是一般的知識或聰明，而是能夠如實看清生命與事物的智慧。「無明」也不是完全沒有知識，而是缺乏這種洞察真相的智慧<br>
+                    <strong>一、無明是：</strong>
+                    <ul>
+                        <li><strong>不明白無常：</strong>萬事萬物都在變化，但我們常常希望人、關係、身體與生活永遠保持原來的樣子（例如：我們知道人會老，卻很難真正接受自己的身體正在改變）</li>
+                        <li><strong>不明白無我：</strong>我們通常認為有一個固定不變、完全獨立的「我」。但從佛教觀點來看，身心皆因條件而持續變化，找不到獨立不變的自我本質</li>
+                        <li><strong>不明白緣起：</strong>事物的形成都依賴不同的原因與條件，但我們容易把事情看成孤立、固定的存在。（例如：認為某個人天生就是壞人，卻忽略其經歷與環境）</li>
+                    </ul>
+                    <strong>二、在十二因緣中的位置：</strong>第一環是無明，接著是行。這表示無明是造成後續造作與輪迴的重要條件<br>
+                    <strong>三、無明不是愚笨：</strong>一個人可以很聰明、學識豐富、善於分析，卻仍然有無明（無法如實看見無常、無我、緣起與執著<br>
+                    <strong>四、無明盡：</strong>無明是依條件而生的，智慧生起時無明便能止息，不必把無明當成實體去消滅
+                </td>
+            </tr>
+            <tr>
+                <td class="term">2. 行</td>
+                <td>在無明影響下產生的意志活動、造作與業（不只是一般的行為)</td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>佛經 結構</h3>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <td colspan="2" >
+                    一部標準的佛經通常劃分為三個核心部分：
+                    <ol>
+                        <li><strong>序分（引起分）：</strong>交代法會發起的因緣（如「如是我聞：一時，佛在某處……」</li>
+                        <li><strong>正宗分（正說分）：</strong>核心本體，深入闡述經文的義理與實修方法</li>
+                        <li><strong>流通分（結勸分）：</strong>總結與弘揚，大眾信受奉行，將法水流傳至未來</li>
+                    </ol>
+                    這三部分如同文章的「開頭、正文、結尾」，各自承擔著不同的弘法功能。您提到的「正宗分」與「流通分」即為其中最重要的兩個部分
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td class="term">正宗分<br>The Main Discourse</td>
+                <td>經文的核心精髓<br>
+                    含義：這是整部經典的核心主體與靈魂。<br>
+                    主要內容：<br>
+                    在這一部分中，佛陀會正式宣說該部經典的究竟義理、核心教法以及具體的修行方法<br>
+                    例如在《金剛經》中，正宗分就是佛陀回答須菩提「雲何應住？雲何降伏其心？」的一系列深奧問答，闡述「無相、無住、無我」的般若空性<br>
+                    作用：它是整部經最主要傳遞的真理與修行指導，讓修行者明白宇宙人生的真相與解脫之道</td>
+            </tr>
+            <tr>
+                <td class="term">流通分<br>The Main Discourse</td>
+                <td>教法的傳承與弘揚<br>
+                    含義：這是經典的結尾部分，意指將佛陀所說的法「流布、通達於後世與十方<br>
+                    主要內容：<br>
+                     在正宗分講完後，通常會有聽法的弟子（如大眾、菩薩或羅漢）發願受持、感恩讚嘆，或者佛陀交代大眾應當如何守護、流通這部經
+                    <br>
+                    例如許多經文最後都會提到：大眾聽聞佛法後，「歡喜奉行，作禮而去」。這意味著法音不絕，一代一代流傳下去<br>
+                    作用：<br>
+                    確保法脈延續：鼓勵後人讀誦、受持、為人演說，使正法常駐世間<br>
+                    產生實際功效：強調聽聞此經的功德利益（如能消災、得福、開智慧），激發後人修行的信心</td>
+            </tr>
+
+        </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION  佛教術語 -->
+  <div id="topicTerm" class="topic-section">
+    <div class="left-page">
+      <h2>佛教術語</h2>
+      <!-- 關於「尊格」的說明與範例表格 -->
+<div style="margin: 20px 0;">
+    <h3>尊格</h3>
+    <p>「尊格」是佛教，尤其密教研究中使用的術語：</p>
+    <ul style="margin: 5px 0 15px 0; padding-left: 20px;">
+        <li><strong>尊：</strong>值得尊敬、禮拜的對象。</li>
+        <li><strong>格：</strong>身分、形象或宗教地位。</li>
+    </ul>
+    <p>簡單來說，尊格就是佛教信仰及修持中，具有特定身分、象徵意義和修持地位的尊貴對象。</p>
+
+    <!-- 尊格範例表格 -->
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>尊格</th>
+                <th>身分或象徵</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">釋迦牟尼佛</td>
+                <td>佛陀、佛教教主</td>
+            </tr>
+            <tr>
+                <td class="term">阿彌陀佛</td>
+                <td>西方極樂世界教主</td>
+            </tr>
+            <tr>
+                <td class="term">觀世音菩薩</td>
+                <td>大慈大悲的菩薩</td>
+            </tr>
+            <tr>
+                <td class="term">文殊菩薩</td>
+                <td>智慧的象徵</td>
+            </tr>
+            <tr>
+                <td class="term">菩提薩埵</td>
+                <td>「菩提薩埵」就是「菩薩」。薩埵是佛教用語，指有情眾生、修行者， 埵：ㄉㄨㄛˇ（duǒ），第三聲</td>
+            </tr>
+            <tr>
+                <td class="term">準提佛母</td>
+                <td>密教中與七俱胝佛及清淨智慧、功德相關的本尊</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+    </div>
+    <div class="right-page">
+      <h2>佛教術語 (cont)</h2>
+      
+  <h3>「三藏」</h3>
+
+  <p>
+    「三藏」不是一個人的名字，而是佛教對三大類經典的總稱。
+    精通經、律、論三藏的高僧，可以尊稱為「三藏法師」。
+  </p>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>名稱</th>
+        <th>內容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>經藏</td>
+        <td>佛陀所說的教法，記載佛陀的教導。</td>
+      </tr>
+      <tr>
+        <td>律藏</td>
+        <td>佛教僧團的戒律與生活規範。</td>
+      </tr>
+      <tr>
+        <td>論藏</td>
+        <td>解釋、研究及闡述佛法的論著。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>簡單理解：</strong>
+    三藏就是佛教的經、律、論三大類經典。
+    「三藏法師」是對精通這三類佛教典籍的高僧的尊稱，
+    並不是某一個人的專屬名字。
+  </p>
+
+  <h3>著名的三藏法師</h3>
+
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>人物</th>
+        <th>身分與貢獻</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>玄奘三藏</td>
+        <td>
+          唐代著名佛經翻譯家，前往印度求法，
+          翻譯大量佛教經典。
+        </td>
+      </tr>
+      <tr>
+        <td>金剛智三藏</td>
+        <td>
+          印度密教大師，將金剛界密法傳入唐朝。
+        </td>
+      </tr>
+      <tr>
+        <td>不空三藏</td>
+        <td>
+          金剛智的弟子，唐代重要密教大師及佛經翻譯家。
+        </td>
+      </tr>
+    </tbody>
+  </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION Heart Sutra -->
+  <div id="topicHeart" class="topic-section">
+    <div class="left-page">
+    <h2>般若波羅蜜多心經</h2>
+
+
+      <div style="background: #f9f6f0; border-left: 0px solid #2c3e50; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0; font-size: 1.1rem; font-weight: bold; color: #2c3e50; text-align: left; letter-spacing: 0.1em;">
+觀自在菩薩，行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。<br>
+舍利子！色不異空，空不異色；色即是空，空即是色。<br>
+受想行識，亦復如是。<br>
+<br>
+舍利子！是諸法空相：不生不滅，不垢不淨，不增不減。<br>
+是故空中無色，無受想行識；無眼耳鼻舌身意，無色聲香味觸法；<br>
+無眼界，乃至無意識界；<br>
+無無明，亦無無明盡；<br>
+乃至無老死，亦無老死盡；<br>
+無苦集滅道，無智亦無得。<br>
+<br>
+以無所得故，菩提薩埵，依般若波羅蜜多故，心無罣礙；<br>
+無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。<br>
+三世諸佛，依般若波羅蜜多故，得阿耨多羅三藐三菩提。<br>
+<br>
+故知般若波羅蜜多，是大神咒，是大明咒，是無上咒，是無等等咒，能除一切苦，真實不虛。<br>
+故說般若波羅蜜多咒，即說咒曰：<br>
+
+揭諦，揭諦，波羅揭諦，波羅僧揭諦，菩提娑婆訶。
+        </p>
+      </div>
+
+    
+    <h4>心經 關鍵字</h4>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>名詞</th>
+                <th>解釋</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">心</td>
+                <td>就是核心 精要, 精華 </td>
+            </tr>
+            <tr>
+                <td class="term">空</td>
+                <td>空 不是沒有， 仰仗條件因緣後而 暫時有 （不會掉入執著裡）<br>
+                  空是變化無窮的概念，沒有固定不變自性<br>
+                  萬物依緣起而幻化，所以緣起性空<br>
+                  現在的 佛學講座 是暫時有 講完後 各自回家， 這裡又變成 空蕩蕩 暫時有的 世界 隨時隨地 都在變化中<br>
+                  空能萬有，能變化成一切<br>
+                  例如金子可以做出耳環、項鍊、杯子等等，金子是空性，做成的東西變成有，從空性變化而有<br>
+                  例如水（空性）與波浪（有），水起作用成波浪，有是千變萬化</td>
+            </tr>
+            <tr>
+                <td class="term">法空</td>
+                <td>什麼是 最好的法 ? 對你受用的 就好<br>
+                    打破法執: 無一不是佛法 法法平等<br>
+                    千手觀世音菩薩 為什麼有 千隻手 意謂用 各種方法 各種角度 觀察眾生 用各種方式 度化眾生
+                </td>
+            </tr>
+            <tr>
+                <td class="term">頑空<br>執著空</td>
+                <td>世間變化 還求什麼 我什麼都不要了<br>
+                    不想起作用的人生，造成生命是 枯禪 沒有起作用的 生命力 落入頑空</td>
+            </tr>
+            <tr>
+                <td class="term">六不</td>
+                <td>了解空性 之後 不落入 相對世界<br>
+                </td>
+            </tr>
+            <tr>
+                <td class="term">五蘊</td>
+                <td>= 色 + 受想行識 = 生理活動(色) 和 心理,精神活動（受想行識）<br>受想行識 : 情緒 情感的變化 變化中的 心理狀態<br>
+                心理狀態跟 生理狀態 其實一直 在變化中</td>
+            </tr>
+            <tr>
+                <td class="term">阿耨多羅三藐三菩提</td>
+                <td>無上正等正覺<br>
+                  這是梵文 Anuttara-samyak-sambodhi 的音譯：阿（無）＋ 耨多羅（更高）＋ 三（正確）＋ 藐（位階）＋ 三菩提（覺知</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    </div>
+    <div class="right-page">
+      <h2>般若波羅蜜多心經 (cont)</h2>
+      心經, 全名為《般若波羅蜜多心經》，就是在精簡地講述這種透過觀照「五蘊皆空」來獲得極致解脫的智慧。
+      <h3>經名解說</h3>
+        運用無上的智慧，渡過煩惱的生死苦海，到達解脫圓滿的彼岸。<br>
+        從生死輪迴的此岸，到究竟解脫的彼岸。<br>
+        
+
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>經名字詞</th>
+                <th>意涵與解釋</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>般若<br><span style="font-size: 0.8em; color: #718096; font-weight: normal;">Prajñā</span></td>
+                <td>心經關鍵字<br>
+                    <strong>究竟圓滿的大智慧：</strong>「超越世俗的終極智慧」。<br>
+                    佛教不直接翻譯為「智慧」，是因為世俗智慧多指聰明或知識；而「般若」是指洞察萬物本質（緣起性空）、打破執著與煩惱的無上智慧。
+                </td>
+            </tr>
+            <tr>
+                <td>波羅蜜多<br><span style="font-size: 0.8em; color: #718096; font-weight: normal;">Pāramitā</span></td>
+                <td>心經關鍵字<br>
+                    <strong>到彼岸了：</strong>從生死輪迴的此岸，到究竟解脫的彼岸。
+                    <ul style="margin: 5px 0 0 0; padding-left: 18px;">
+                        <li><strong>波羅（Pāra）：</strong>意思是「彼岸」<br>
+                            「此岸」執著與生死輪迴的世間稱為；<br>
+                            「彼岸」即涅槃,而沒有煩惱、超越痛苦、獲得徹底解脫與寂靜的境界稱為。</li>
+                        <li><strong>蜜多（Itā / Mita）：</strong>意思是「到達了」，具圓滿完成之意。</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; color: #2c3e50; white-space: nowrap;">心<br><span style="font-size: 0.8em; color: #718096; font-weight: normal;">Core / Essence</span></td>
+                <td>
+                    <strong>精要、精髓、核心：</strong><br>
+                    《大般若經》長達 600 卷，而《心經》僅 260 字，將大乘般若思想的最精華提煉出來，意即「般若智慧的精髓與心要」。
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>心經 出處</h3>
+    <!-- 您可以將此段 table 貼入您網頁中的對應區域 -->
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>譯者與朝代</th>
+        <th>翻譯時間 (西元)</th>
+        <th>譯本名稱與說明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>鳩摩羅什<br>(後秦)</td>
+        <td>約 402年至412年</td>
+        <td><strong>《摩訶般若波羅蜜大明咒經》</strong><br>早期流傳的重要譯本之一。</td>
+      </tr>
+      <tr>
+        <td>玄奘大師<br>(唐朝)</td>
+        <td>公元 649年</td>
+        <td><strong>《般若波羅蜜多心經》</strong><br>現今最為流通、廣泛持誦的核心經典版本。</td>
+      </tr>
+      <tr>
+        <td>般若、利言 等<br>(唐朝)</td>
+        <td>玄奘大師翻譯之後（約公元 790年左右）</td>
+        <td><strong>合譯版本</strong><br>從大型的《大般若經》（學觀品中）抽繹、共同合譯而出，使整體的輪廓與結構更為完整。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>廣本與略本比較表</h4>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>版本</th>
+                <th>特色與結構說明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="version">廣本</td>
+                <td>
+                    <strong>完整呈現說法</strong>
+                    <ul>
+                        <li><strong>序分：</strong>交代時間、地點、因緣、對象。</li>
+                        <li><strong>流通分：</strong>結束時與會大眾皆大歡喜，信受奉行。</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td class="version">略本</td>
+                <td>
+                    <strong>精簡核心</strong>
+                    <ul>
+                        <li><strong>正宗分：</strong>省去序分與流通分，直接切入經典核心思想。</li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION 心經逐字解釋完整紀錄 (1 - 12) -->
+  <div id="topicHeartNotes" class="topic-section">
+    <div class="left-page">
+      <h2>心經逐字解釋 (1 - 4)</h2>
+      <div class="quick-nav">
+        <a href="#hs-1">1. 核心思想</a>
+        <a href="#hs-2">2. 色不異空 空不異色</a>
+        <a href="#hs-3">3. 六不 不生不滅</a>
+        <a href="#hs-4">4. 五蘊十八界</a>
+      </div>
+
+      <h3 id="hs-1">1. 核心思想</h3>
+      <p>心經 核心思想<br>
+      就是 成佛 才能究竟離苦<br>
+      體證究竟圓滿 空性智慧<br>
+      才能讓我們 究竟離苦 是整部經 最重要核心<br>
+      洞察空性的 圓滿智慧</p>
+
+      <p>從五蘊 觀我空 離不開 對我的執著<br>
+      對我愛 我的執取 從色受想行識 破除</p>
+
+      <p>色是物質 零件組合而成</p>
+
+      <p>受想行識 精神的活動<br>
+      情緒 情感的變化 變化中的 心理狀態</p>
+
+      <p>色 新陳代謝的生理<br>
+      心理狀態跟 生理狀態 其實一直 在變化中</p>
+
+      <p>要悟到 性空的道理 執著什麼 來自於我的<br>
+      生理心理狀態 變化 產生執著<br>
+      我空 破除我執煩惱<br>
+      五蘊 我以為有一個我 產生是我的<br>
+      不可拿我的， 產生對立 戰爭當中</p>
+
+      <p>某些種族主義 用膚色來評判 優越的， 別人是低下 種族不平等 從我執的以為認識</p>
+
+      <p>錯誤顛倒 造成 強烈的 我執我要我的</p>
+
+      <p>我的國家 我的國土 你不可以 拿走 造成很多的煩惱</p>
+
+      <p>經文 照見五蘊皆空 就可以 度一切苦厄</p>
+
+      <p>照見五蘊無我<br>
+      五蘊 生理心理 持續變化中<br>
+      照見生理跟 心理狀態 持續在變化中<br>
+      沒有 實質真實的我 如果能夠 勘透洞察<br>
+      能離苦 度一切苦厄</p>
+
+      <p>色不異空 與我空有關</p>
+
+      <p>第二個核心 法空 一個我空 一個法空</p>
+
+      <p>法空 認為最好的知見 知見 以為我這樣才對<br>
+      知見 你的方法 我的想法 彼此不同的時候， 看到打架 知見不一樣 就打架</p>
+
+      <p>依不同因緣條件 而成就 因此 看一件事</p>
+
+      <p>不被你 認為最好的 像每帖藥 在你身上有效</p>
+
+      <p>什麼是 最好的法 對你受用的 就好</p>
+
+      <p>如果能夠 領悟法 也是 妙用一切</p>
+
+      <p>打坐好 有人卻打瞌睡 讓他去拜佛 也很好<br>
+      不適合拜佛 就聽法<br>
+      聽法打坐 念佛也很好 拜佛都好 適合你最好</p>
+
+      <p>何謂 無一不是佛法 法法平等 無一不是佛法</p>
+
+      <p>對小朋友 給他唱歌 到金光明寺 很快樂<br>
+      來這裡閱讀 學習課程<br>
+      讓孩子學習 定下來 對孩子也是學習佛法<br>
+      沒有所謂 最好的</p>
+
+      <p>打破了法執 法性空 每一種方法<br>
+      都能夠 巧妙運用 就像 千手觀世音菩薩 為什麼有 千隻手<br>
+      意謂用 各種方法 各種角度 觀察眾生<br>
+      用各種方式 度化眾生<br>
+      成就 千手千眼觀音菩薩 意謂 打破法執<br>
+      不會用一個觀點 來看 從不同角度 發現天賦</p>
+
+      <p>看到你的困難 觀音菩薩 具備法空<br>
+      善用一切法 度化眾生 能夠應以何身 得度者<br>
+      即現何身 而為說法 小朋友 要用小朋友方式</p>
+
+      <p>老人家 用老人家方法 善用 各種方法 體證般若性空 三種途徑</p>
+
+      <p>文字般若 透過文字 理解這部經</p>
+
+      <p>透過生活 觀照般若<br>
+      觀照 緣起性空道理<br>
+      觀照很重要 如何觀照 從生活 自身來觀照<br>
+      長出皺紋 我觀照 色身無常 在病中也是<br>
+      體悟到 色身的不堪 色身難免老壞 很正常<br>
+      從色身 可以去觀照<br>
+      生活中 觀照般若性空</p>
+
+      <p>第三 實相般若 有的從文字上 理解</p>
+
+      <p>從生活 打坐呼吸觀照<br>
+      呼吸 從吸吐過程 看到前念生起 後念幻滅<br>
+      生滅 生滅當中 經行中 進行觀照般若</p>
+
+      <p>前步邁出 後一步提起 後步滅 前步向前 生命不就如此嗎<br>
+      昨天過了 走到了今天 黑暗過去 又到了黎明 不斷如此 往前變化</p>
+
+      <p>觀照當中 理解般若 依此進入 甚深般若</p>
+
+      <p>看到緣起有 空性智慧 小結 般若心經的核心<br>
+      就是 空 空性 解脫一切 煩惱之苦</p>
+
+      <h3 id="hs-2">2. 色不異空 空不異色</h3>
+      <p>不異 就是沒有差別 色跟空 是沒有差別</p>
+
+      <p>明明是有 怎麼說是空 觀自在菩薩說 仔細觀察</p>
+
+      <p>色跟空 是沒有差別的<br>
+      色 是空性的彰顯 ，如果沒有空性 是沒有辦法去 彰顯物質的變化<br>
+      透過物質的變化 去觀察 物質無常變化的 空性<br>
+      從 有 的地方去觀察，也就是 空 要從 有 去入門</p>
+
+      <p>空 無自性</p>
+
+      <p>反之 空性是色的一種作用<br>
+      沒有透過空性 就無法 彰顯 色<br>
+      色 因為空性而彰顯<br>
+      物質變化 幻有暫時有<br>
+      暫時有 就叫做 色<br>
+      空無自性 產生的色 可以在這裡作用 因而 彰顯 有</p>
+
+      <p>色不異空<br>
+      色跟空 是無差別的 進一步說 色即此空<br>
+      空與色 是不二的 「是」即「此」空即此色</p>
+
+      <p>空即是這個色 此色 現在看 這一碗飯<br>
+      仔細觀照 一碗飯<br>
+      你看到 有還是空</p>
+
+      <p>看到「有」一碗飯 同時 如果沒有「空」能裝飯嗎<br>
+      看到【有】這碗飯 當下 即此「空」<br>
+      把飯 當成是「色」 碗 如果沒有「空」性<br>
+      能裝米飯嗎 不能裝 「有」當下「空」在作用<br>
+      現在看 這一碗飯 「空」作用 才「有」飯<br>
+      「有」 因「空」的作用 只要看到「有」的世界</p>
+
+      <p>要知道 「空」在作用 沒有空 不能彰顯有<br>
+      沒有空 不能彰顯色 小結 空從物質變化觀察</p>
+
+      <p>物質變化 因空性作用 看到水 在杯子裡<br>
+      看到水「有」或是「空」 「有」一杯水的當下<br>
+      悟到 因為有「空性」 看這一杯水 空有不二</p>
+
+      <p>色不異空 空不異色 色即是空 空即是色 因此 如果沒有空性， 容不下 一切有的變化</p>
+
+      <p>看到一切 暫時緣起有 如果看懂 這一切<br>
+      能夠 度一切苦厄 從色身五蘊 就可看到</p>
+
+      <p>現在有 有眼耳鼻手腳<br>
+      以為「有」但「暫時有」 如果看到 慢慢的敗壞<br>
+      塵歸塵 土歸土時候 是暫時有的 一期生命</p>
+
+      <p>看到「緣起有」空性變化</p>
+
+      <p>色不異於 空 色與空 沒有差別</p>
+
+      <p>執著相 誤以為一切實有</p>
+
+      <p>這就是 凡夫的世界 執於相 執著我「有」<br>
+      我的 我看到的世界 常因為我的失去 而悲傷<br>
+      患得患失 憂悲苦惱 誤以為 一切實有</p>
+
+      <p>跟著迷惑 像看連續劇 很多劇情 這樣在上演<br>
+      我們身邊 不也是如此 我們跟著哭 跟著笑 跟著我們人生 劇情<br>
+      哭哭 笑笑 這就是 凡夫的世界</p>
+
+      <p>後面講 空不異色 前面講 色不異空<br>
+      是要凡夫 看透 色法 跟空 沒有差別<br>
+      從物質中 知道有一天 是變化的 不實在的 但是相對講 空不異色</p>
+
+      <p>對 聲聞緣覺者來講 如果你就住在 頑空<br>
+      頑空 世間變化 還求什麼 我什麼都不要了<br>
+      造成生命是 枯禪 沒有起作用的 生命力<br>
+      落入頑空 執著空 對這樣的人佛陀說</p>
+
+      <p>空 可以妙有</p>
+
+      <p>眾生因有 而帶來煩惱 因為了解 空性<br>
+      可以妙用 一切的妙有 在妙有當中 領悟佛法<br>
+      妙用一切 來辦法會<br>
+      透過禪修 各種法門 妙用 一切的方法 讓眾生 不要執著有<br>
+      有 暫時有 性空的<br>
+      但是如果落入 執著空 不想起作用的人生<br>
+      人生這樣就好 沒差<br>
+      宿命論 生命就是這樣<br>
+      命中註定 我也就這樣 生命當下 是緣起開始</p>
+
+      <p>創造生命 無限的可能 不落入 頑空</p>
+
+      <p>妙用人生 各種因緣 菩薩因為 領悟空性<br>
+      才能度化 一切眾生 沒有住在 頑空裡 不生不滅 不垢不淨</p>
+
+      <h3 id="hs-3">3. 六不 不生不滅</h3>
+      <p>是諸法空相 不生不滅 不垢不淨 不增不減</p>
+
+      <p>諸法空相 空性的智慧</p>
+
+      <p>是 不生不滅狀態<br>
+      世間有生起 就有滅 有生 必然有死<br>
+      如果無生 就沒有死 有相聚 就有分離 若沒有聚 就沒有分離<br>
+      因此無生 自然無所滅 好比說 你不胖 為什麼 要去減肥呢</p>
+
+      <p>既然沒有 所謂的胖 為什麼要 減肥</p>
+
+      <p>事物 存在與否 空 超越存在與不存在<br>
+      從空性 超越有無 超越存在 不存在</p>
+
+      <p>了解空性 之後 不落入 相對世界</p>
+
+      <p>老子 吾所以有大患者 唯吾有身<br>
+      有色身 也因此 要吃飯 冷熱要穿衣服<br>
+      各式各樣 所有的需求 色身 帶來許多煩惱<br>
+      如果「沒有」 沒有車子 恭喜沒車子<br>
+      不用繳保險 找停車位<br>
+      沒有房子 沒關係 就不用 承擔很多<br>
+      有時候 「沒有」好不好 某程度上 也是挺好</p>
+
+      <p>用腳飛翔的女孩<br>
+      沒有手 可是他 自在樂觀 也能唱歌<br>
+      也能用腳 彈琴做飯 用腳做一切的生活 記者問會悲傷嗎 不會<br>
+      沒有手 跟人不一樣嗎 他說不會 我不缺<br>
+      這一句話 很有領悟 因為出生 就沒有<br>
+      本來沒有 就沒有失去<br>
+      沒有手 不知手要做什麼 對他來說 從出生開始<br>
+      認識腳 是很有用的 不垢不淨</p>
+
+      <p>超越雜染跟清淨 世界常常 在相對裡<br>
+      美跟醜 是一種相對 花 長得好漂亮<br>
+      就會有 相對的比較 不同膚色 美醜不一樣<br>
+      你的「美」是什麼定義 就好像 西施很美<br>
+      金魚看西施 又是什麼 不同世界 美醜截然不同<br>
+      是比較 相對出來的 垢跟淨 也是比較出來<br>
+      領悟 不垢不淨 超越垢淨的世界</p>
+
+      <p>看影片 佛光幹部<br>
+      學佛的佛光督導<br>
+      他的世界 超越垢淨<br>
+      超越 雜染清淨<br>
+      般若空性 超越垢淨</p>
+
+      <p>他的世界 有沒有骯髒<br>
+      這是很神聖的工作 每天都給人家 淨土 人家不要的東西 都清掉<br>
+      還蠻棒 表情快樂 做一份工作 這麼歡喜</p>
+
+      <p>超越垢淨的世界 不增不減</p>
+
+      <p>空性超越 多跟少相對<br>
+      六不 講空性<br>
+      了解空性智慧的人 用超越 來看世間<br>
+      不落入 有無垢淨增減<br>
+      不落入相對 二元對立 看到不一樣的 高度<br>
+      今天如果 相聚的時候 會知道 必然的分離</p>
+
+      <p>明白空性 不來不去<br>
+      相上 有來有去 空性來看 是緣起來去<br>
+      沒有執著在 來或去 生命充滿 自在灑脫</p>
+
+      <p>是諸法空相 能不生不滅 不垢不淨</p>
+
+      <p>五蘊 十八界 皆空</p>
+
+      <h3 id="hs-4">4. 五蘊十八界</h3>
+      <p>五蘊 就是 受想行識，生理與心理活動</p>
+
+      <p>幾個行業 很容易開悟</p>
+
+      <p>醫生 護理人員 火葬場<br>
+      容易勘透 色身無我<br>
+      了解色身的影片<br>
+      醫學拆解 肥肉真實樣貌</p>
+
+      <p>節錄自網路影片 我是丰銘 我一直都在<br>
+      醫學角度 身體很複雜<br>
+      肥肉怎麼生成 變成脂肪<br>
+      用什麼方式 消失脂肪</p>
+
+      <p>五蘊無我 色身 拆解來觀照</p>
+
+      <p>人體其實 很複雜<br>
+      色身 地水火風組合<br>
+      色不異空 空不異色 色即是空 空即是色<br>
+      受想行識 亦復如是 受不異空 空不異受</p>
+
+      <p>受即是空 空即是受 受 代表一種感受</p>
+
+      <p>苦受 樂受 一種感覺<br>
+      色是生理 受是心理<br>
+      身體裡 有很多元素<br>
+      複雜分工過程 產生結果</p>
+
+      <p>精神心理狀態 也複雜<br>
+      從感覺感受 到 想 「想」是 了別<br>
+      有想法 產生力量 想 去做一件事<br>
+      眼睛看到 巧克力 感受好像 很好吃<br>
+      想去吃 肚子蠻餓的<br>
+      這時候 產生「行」 識 是認識 識別<br>
+      種種思想 產生 色不異空 空不異色<br>
+      受不異空 空不異受 無時無刻 都在變化中</p>
+
+      <p>不要太相信 海枯石爛<br>
+      一生不變 什麼是不變<br>
+      都會變 房子也會變<br>
+      能用多久 還是會變<br>
+      理解 會變化的世間 會變化的心識狀態</p>
+
+      <p>例如 很愛的玩具 小時候 最愛的娃娃<br>
+      最愛的汽車 現在都變了 丟到哪裡去 不知道了<br>
+      最愛的衣服 更何況 人與人因緣 都會變化</p>
+
+      <p>有變化時 要不要接受 要接受<br>
+      世間就是 變化的世間 要接受 十八界含攝<br>
+      六根六塵跟 六識 從眼耳鼻舌身意 看到色聲香味觸法<br>
+      產生 眼耳鼻舌身意識 所產生各種十八界<br>
+      曾吃花生 急性過敏的人<br>
+      眼看花生 產生反應 不能吃花生 很害怕<br>
+      同樣有人 看到花生喜歡 這是 最愛 你的最愛 跟別人的害怕<br>
+      產生不同的世界 同樣花生眼根 產生的<br>
+      眼識 所帶來的眼世界 眼界產生世界 不一樣<br>
+      你看跟我看 感受不一樣 每一個人 千差萬別<br>
+      十八界 時時刻刻變化中</p>
+
+      <p>無六根 無六塵 無十八界 「無」 是沒有嗎<br>
+      在般若空性 智慧裡 不會落入執著<br>
+      掉入 在世界裡<br>
+      轉識成智 同樣的在看<br>
+      另一種 不執著的智慧<br>
+      譬如說 六塵緣影</p>
+
+      <p>眼看世界 像電影<br>
+      緣起 的影像 像電影 不斷播出<br>
+      18界 轉「識」成智<br>
+      從識當中 不再落入執著</p>
+
+      <p>可以醬 第六意識 轉成妙觀察智 的原因 是因為<br>
+      =============<br>
+      妙觀察智（Sanskrit: Pratyavekṣā-jñāna）是佛教大乘唯識宗所提出的「四智」之一（轉識成智後的果德），是由人的第六識（意識）清淨轉化而成的一種清淨智慧。<br>
+      以下為您詳細梳理其核心內涵與作用：<br>
+      核心定義與來源<br>
+      * 對應之識：由前六識中的第六識（意識）轉化而來。第六識在凡夫位時，負責思考、分別、判斷、記憶以及對事物的執著；當修行達到清淨圓滿（轉識成智）時，便會轉化為能透徹洞察諸法實相的「妙觀察智」。<br>
+      * 梵文意涵：具有「審查、觀察、善加辨別」的意思。它不是一般帶有主觀煩惱和偏見的分別心，而是超越執著、如實照見一切事物特質與真理的純淨觀照力。<br>
+      =============</p>
+
+      <p>在每天生活中 都變成 可觀察的 對象<br>
+      若是醫生 可觀察色身, 觀察色身 是一堆零件</p>
+
+      <p>如果送走 最親愛的人, 到了火葬場 那一刻, 如何 轉為 妙觀察智<br>
+      在識 不捨的情感當中, 如何轉為 妙觀察智<br>
+      觀察到 生到老死, 憂悲苦惱 生命結束了 又往 另外一期開始<br>
+      週而復始的生命 到底教會了我什麼</p>
+
+      <p>別離當下 可以去悟道<br>
+      領悟 因為有相聚 ,  所以 別離 不要難過, 要慶幸 跟他相聚過,  要開心， 他帶給你 喜悅<br>
+      但是 不陷入悲傷 因為知道 前面相聚喜悅 帶來今天 珍惜感<br>
+      而不落入 悲傷的苦惱<br>
+      妙觀察智 讓我們 時時刻刻 讓我們 在每一刻都是 修智慧契機, 地方</p>
+
+      <p>意根轉為 妙觀察智<br>
+      善分別 了解世間 有其因 就有其果<br>
+      沒有生 就沒有滅<br>
+      因為 沒有「無明」， 就沒有 消滅「無明」 這件事，i.e. 不需 滅無明</p>
+
+      <p>第七識 莫那識<br>
+      執取這個我要 我不要<br>
+      ===========<br>
+      3. 在「四智」中的定位<br>
+      在大乘佛教唯識思想中，前五識與後四智的對應關係為：<br>
+      1. 大圓鏡智：由第八識（阿賴耶識）轉化而成。<br>
+      2. 平等性智：由第七識（末那識）轉化而成。<br>
+      3. 妙觀察智：由第六識（意識）轉化而成。<br>
+      4. 成所作智：由前五識（眼、耳、鼻、舌、身）轉化而成。<br>
+      ===========</p>
+
+      <p>第六意識 無喜歡不喜歡<br>
+      到了第七識 產生 喜歡不喜歡的執取 要得到或不要的到的執念， 產生厭倦</p>
+
+      <p>所現的世界 變化 全部儲藏 在第八識 裡面</p>
+
+      <p>18界範疇 各有不同</p>
+
+      <p>眼根辨別 黑色的頭髮<br>
+      意根產生 意識</p>
+
+      <p>18界 會交叉影響<br>
+      比如說 我看到了你 我跟你是老朋友<br>
+      眼根(i.e. 我看到了你) 產生 眼識， 眼識就是 我認識你 記得你<br>
+      兩人彼此相見 相互產生影響</p>
+
+      <p>看一段 寶寶影片 同樣 聽一首歌<br>
+      聽著媽媽在唱歌 表情 讓你感覺 好像回憶起 很多事情<br>
+      孩子帶著 阿賴耶識 滿滿的種子 來到世間<br>
+      這一期生命 又開始 開始 接觸到 感受到 而 產生 情感</p>
+
+      <p>六根加六塵 , 六塵 就是 外境， 產生 見聞覺知 心識<br>
+      由於 心識的作用 而 陷入以為實有 妄見 ， 會以為是 實有的 ，一般人都會如此</p>
+
+      <p>相對的，對般若性空的 行者 來說<br>
+      對於一切 都在變化中 空 無自性 的理解 就不會 收到相對應的 極端的， 或者 強烈反應 會回到一種 正定<br>
+      他用比較冷靜的狀態 用智慧超然的角度 來看<br>
+      看一切 心識變化</p>
+
+      <p>高中前校長 黃校長 前往講 八大人覺經<br>
+      一個禮拜後 花蓮地震 地震其實 蠻嚴重的<br>
+      打電話問候 校長 學校都還好嗎<br>
+      他說 上星期來講 真好 世間無常 國土危脆<br>
+      他講這段 我很受感動 正因為 薰習佛法<br>
+      再重新 看世間 你是用 轉識成智<br>
+      轉這個 可能會帶給我們驚慌害怕 成智就是 你會明白 世間無常 國土危脆<br>
+      重新新角度來看 大地的變動 山河變化 感到一種接受<br>
+      因為認識 所以你接受 然後你會超越 理解</p>
+
+      <p>無無明 亦無無明盡： 破我們生死的流轉</p>
+    </div>
+
+    <div class="right-page">
+      <h2>心經逐字解釋 (5 - 12)</h2>
+      <div class="quick-nav">
+        <a href="#hs-5">5. 無無明</a>
+        <a href="#hs-6">6. 無苦集滅道</a>
+        <a href="#hs-7">7. 無智亦無得</a>
+        <a href="#hs-8">8. 以無所得故</a>
+        <a href="#hs-9">9. 遠離顛倒夢想</a>
+        <a href="#hs-10">10. 三次般若</a>
+        <a href="#hs-11">11. 大神咒</a>
+        <a href="#hs-12">12. 總結-精華版</a>
+      </div>
+
+      <h3 id="hs-5">5. 無無明</h3>
+      <p>無明 是從 12 因緣 來的<br>
+      圓圈 就從「無明」開始<br>
+      無明 緣 行， 行 緣 識  . . . 一個觸動一個的往前 i.e. 無明開始 一個牽動一個, 不斷輪迴</p>
+
+      <p>無明 是 無知，沒有徹底了解 而 陷入 執著 有<br>
+      無明 是 不能如實了解事物的真實狀態，因此產生錯誤的認知、執著與煩惱。與 學識 學問 聰明才智 無關</p>
+
+      <p>+ 無明 緣 行  &gt;  行 緣 識  &gt;  識 緣 名色  &gt;  名色 緣 六入  &gt;  六入 緣 觸 &gt;  觸 緣 受  &gt;  受 緣 愛  &gt;  愛 緣 取  &gt;  取 緣 有  &gt;  有 緣 生 &gt;&gt; 生 緣 老死</p>
+
+      <p>因為無知無明 顛倒 起了很多 造作行為<br>
+      識別 開始產生 名色六入 入胎要再來, 我不甘願 放不下 再來了  然後 6入(眼耳鼻舌身意)， 6入 產生 觸受愛取有 不斷輪迴</p>
+
+      <p>十二因緣就是告訴我們 生死輪轉的原理 ，他是 破解生命密碼的關鍵</p>
+
+      <p>斷生死流 ： 從「受」 這個地方 開始 不起「愛」<br>
+      「愛 , 取」會產生執取 機而 落入 愛 執取, i.e  又落入輪迴  — 在此 截住生死流<br>
+      或 從無明 對空性 理解之後 , 從無明滅 (i.e. 不再迷惑 不再造作 不再跟著流轉), 都有可能 截止生死流轉</p>
+
+      <p>無無明 亦無無明盡<br>
+      「盡」就是「滅」的意思<br>
+      如果沒有「無明」 也就沒有所謂「無明」 可滅<br>
+      沒有所謂 滅無明 既然沒有無明 哪有 無明 可滅</p>
+
+      <p>沒有生 就沒有老 沒有死<br>
+      「愛 , 取, 有」的輪迴 都是因為 顛倒無明而有<br>
+      如果沒有 無明顛倒 不會陷入 對世間 產生迷惑  因失去 帶來憂悲苦惱</p>
+
+      <p>看一個影片Link 2019三好微電影冠軍片<br>
+      無無明 亦無無明盡 有一個很好的詮釋<br>
+      影片當中 兩個小孩 跟大人世界 不太一樣<br>
+      影片節錄 <a href="https://youtu.be/IT8mGnBNoI0?feature=shared" target="_blank">https://youtu.be/IT8mGnBNoI0?feature=shared</a> 人間福報頻道 國際佛光會 人間衛視</p>
+
+      <p>用影片來詮釋 孩子世界 沒有鐵絲網<br>
+      沒有鐵絲網 就不需拿掉鐵絲網 在小孩子的世界 沒有鐵絲網 ， 從來沒有這個網<br>
+      可是 到了大人世界 就有鐵絲網 而且存在 所以對立 世界 何嘗不是如此</p>
+
+      <p>無無明 沒有無明可滅 孩子的世界 沒鐵絲網 (i.e. 不知道 什麼叫對立)<br>
+      而 成人世界 太過複雜 國與國之間的世仇<br>
+      而孩子世界 沒有隔閡 反而是更單純</p>
+
+      <h3 id="hs-6">6. 無苦集滅道</h3>
+      <p>苦集滅道 是 佛陀說的四聖諦</p>
+
+      <p>到海灘上 寫字<br>
+      沙灘的苦 浪衝進來 苦 就不見了 (苦 無實性)</p>
+
+      <p>沙灘上的空 海浪一來馬上就沖掉了 (空 無自性 無實性)<br>
+      海浪一沖 就沖掉 你煩惱要放多久 苦放腦子裡 要放多久</p>
+
+      <p>海浪一沖 就沒了 讓煩惱像浪潮一樣來啊去啊<br>
+      看海浪 也會開悟</p>
+
+      <p>無苦集滅道 不是否定 四聖諦<br>
+      為何 無苦集滅道 其實是 超越的概念<br>
+      從認識苦 到洞察苦 到超越苦<br>
+      從認識集 到洞察集 集是指 苦的原因， 集是很多原因 集成的<br>
+      如何滅苦 要八正道 （八正道 是 方法）<br>
+      心經說 無苦集滅道 是要我們 從認識他 到洞察他，然後 自然超越<br>
+      無是超越 超越是 從認識 &gt; 到洞察 &gt; 到能夠理解超越</p>
+
+      <p>就好比 大人的世界<br>
+      從剛才影片來看<br>
+      到底鐵絲網 是什麼<br>
+      鐵絲網 要一層層認識 ,<br>
+      鐵絲網 可能 代表 種族主義， 代表很多 複雜因素<br>
+      認識 洞察 超越<br>
+      還要繼續苦嗎</p>
+
+      <p>無苦集滅道 是因為<br>
+      從般若性空 世界裡 連苦都沒有 就不用滅苦<br>
+      沒有苦 哪裡來滅苦<br>
+      苦集滅道 的道， 用八正道 通向解脫方法 六度波羅蜜 到彼岸<br>
+      已經大智慧到彼岸</p>
+
+      <p>已具足 般若性空智慧 自然沒有苦 也不用滅苦 也沒有 滅苦方法<br>
+      解脫了 什麼綁住你 解脫了 沒有什麼綁住<br>
+      本來就沒有 煩惱 不用再談 解脫<br>
+      解脫 是對煩惱來講<br>
+      工作交出去 終於解脫，已經成為 過去了 沒有所謂的 綁住你<br>
+      洞察四聖諦 實踐八正道 六度波羅蜜 一旦 越過河流<br>
+      讓你過河的筏 可放下</p>
+
+      <p>金剛經說 ： 法尚應捨 何況非法<br>
+      無苦集滅道 已經具備 般若性空 能夠照見 五蘊皆空 就沒有煩惱<br>
+      沒有苦 哪裡還要來 滅苦</p>
+
+      <h3 id="hs-7">7. 無智亦無得</h3>
+      <p>無智亦無得 代表 三等層次的 修道體悟</p>
+
+      <p>凡人: 一般的人有煩惱 所以 有漏智 事情怎麼解決 還是有一個極限</p>
+
+      <p>聲聞緣覺 ：  因為證得我空 ，但是法執 還存在 ，他以四聖諦 十二因緣 而 證得 無漏智 ， 所以不會陷在 苦惱裡頭<br>
+                     他的智慧 不會陷入苦<br>
+                    因為 明白12因緣 所以不再受輪迴<br>
+                    有餘依涅槃 不再迷惑 不被世間迷惑。 因此六根 不會是六賊 不貪著 不陷入苦<br>
+                    因為證得苦 ，所以無漏智<br>
+      ===========<br>
+      「漏」（Asrava）指的是煩惱、貪著、漏失功德的漏洞（如漏水之容器，煩惱會使人的身心不斷流失清淨功德，並在六道中流轉生死）。因此，「有漏」與「無漏」是用來區分心念、智慧以及一切法是否帶有煩惱、是否能斷除生死的關鍵概念。<br>
+      比較項目	有漏智 - 凡人	無漏智 - 聲問緣覺	無智 - 大乘菩薩<br>
+      煩惱狀態	夾雜我執、貪瞋癡等煩惱	徹底斷除煩惱，清淨無染<br>
+      作用與結果	產生世間福報，但仍受困於生死輪迴	導向究竟解脫，證得涅槃寂靜<br>
+      層次範疇	世俗的知識、技藝與世間善法	超凡入聖的出世間真實智慧<br>
+      ============<br>
+      大乘菩薩 證我空法空，所以他 沒有 有漏無漏 的 「無智」<br>
+      所以無智亦無得 的無  是指  連“有漏智跟無漏智” 都不存在<br>
+      大乘菩薩 是無智<br>
+      無苦集滅道 就沒有 無漏智的必要， 連 有漏智無漏智 都不需要了<br>
+      如果能 證得 般若性空 ，像觀世音菩薩 ”行深 波若波羅蜜多“ 的時候  ，你自然就 無智<br>
+      不需有 有漏智無漏智<br>
+      佛法是面對煩惱時 獲得解脫 一連串過程</p>
+
+      <p>無得 ： 我們認為 有所求 就會有所得，但是知道一切空性 都是 流動的過程<br>
+      既然無所求 就無所得</p>
+
+      <h3 id="hs-8">8. 以無所得故 菩提薩埵，依般若波羅蜜多故，心無罣礙；</h3>
+      <p>以無所得故 知道無所得 知道世間 沒什麼是你的<br>
+      享有就好 不用擁有 也不會擁有<br>
+      享受 每一個過程</p>
+
+      <p>會生活的人是 享受生活 每一個歷程</p>
+
+      <p>簡老師分享 生病歷程， 我生病了 也挺好的 終於看到 家門外河流<br>
+      我終於有時間 去欣賞 日出日落 那樣美好<br>
+      欣賞享受 每個人生歷程</p>
+
+      <p>本來世間 我們是過客 過客 以無所得故<br>
+      菩提薩埵 菩薩能夠 依般若波羅蜜多的原因 心就沒有罣礙<br>
+      沒有罣礙 就沒有恐怖 就可以遠離 顛倒夢想</p>
+
+      <p>菩薩體證 無所得空性慧<br>
+      依大智慧到彼岸 的緣故 不落執取 超越有無<br>
+      自然 心沒有罣礙 當然就 無所畏懼<br>
+      左邊這張圖 小女孩 書描述 他從小<br>
+      在非洲大地成長 對他來說 大象獅子老虎<br>
+      都是他的好朋友 心無罣礙 眾生平等 孩子眼裡<br>
+      都跟我是 好朋友 他沒有害怕 平等世界 很美好<br>
+      第七識 轉成平等性智 第六識 轉妙觀察智<br>
+      第7識 轉成平等性智 用平等角度 看待生命<br>
+      對女孩來說 生命是一樣 老虎獅子 是我好朋友<br>
+      當然就 無所畏懼 體證無所得 空性慧<br>
+      不落入執取 超越有無 菩薩世界 可出入生死</p>
+
+      <p>因為菩薩 不畏懼生死 生死對菩薩而言 無苦<br>
+      所以沒有滅苦的 需要</p>
+
+      <p>無智無得 以無所得故<br>
+      能夠無有罣礙 然後就能 遠離顛倒夢想</p>
+
+      <p>玄奘法師前往國外弘法不害怕  但我們替他緊張<br>
+      可是他看到的世界 跟我們的世界 不太一樣<br>
+      菩薩看到的世界 跟我們不一樣</p>
+
+      <p>透過我們的修行 進入到 另外角度去看世界<br>
+      金光明寺 在這裡 有人看到 莊嚴寺院<br>
+      有人看到 建寺歷程 有人看到 一點一滴的故事<br>
+      我們的世界 彼此不同 但是我們 透過修行<br>
+      邁向 更美好的世界</p>
+
+      <p>五種怖畏 為何 一般的眾生 怖畏<br>
+      1. 怕遭到別人毀謗<br>
+      2. 會怕落入惡道<br>
+      3. 會擔心生活成問題<br>
+      4. 會怕死<br>
+      5. 會擔心在大眾面前 大眾威德畏 好緊張. 看到大眾會緊張</p>
+
+      <p>但是當你開始洞察 具備不同觀點 來生活<br>
+      覺得一切 都可以結緣 太好了 這樣做會離苦<br>
+      對方可以離苦 太好了 我們今天又能夠相聚 讓更多人 解除煩惱<br>
+      你的世界 又開始轉變 , 自然而然 在大眾面前 勇於分享<br>
+      成就 人間佛教宣講員 用佛法 講給大家聽<br>
+      就免除 怖畏 因為背後 有悲心願心<br>
+      如果想 現在行菩薩道 不論在六道 哪一道<br>
+      我都要行菩薩道 不會有 落入惡道的害怕<br>
+      如果知道 五蘊無我 不會陷入我執<br>
+      自然不擔心 別人毀謗 榮辱之外 能夠 活出不一樣 生命態度<br>
+      超越的 生命態度 在另外認知的世界裡<br>
+      你漸漸的發現到 何謂也無風雨 也無晴， 風雨 晴天 都好 你的世界 會超越一切<br>
+      不因為風雨 而跟著風 心中開始 動盪不安<br>
+      也因此 能夠遠離顛倒夢想 哪些顛倒 妄想</p>
+
+      <h3 id="hs-9">9. 遠離顛倒夢想</h3>
+      <p>凡夫 有 4種顛倒<br>
+      1. 把 無常 視為 恆常<br>
+      2. 把 苦 當作是 樂<br>
+      3. 把 不淨 視為 清淨<br>
+      4. 把 無我 認為是 有我</p>
+
+      <p>把苦當作樂<br>
+      如果知道 亂吃一通<br>
+      有一天 會病的時候 現在行為 帶給後面的苦<br>
+      有時候 做這件事情 看起來 是危險的事<br>
+      你覺得很快樂 例如賭博 例如散播謠言 卻覺得好</p>
+
+      <p>學佛的人 會知道 以上的行為 是 危險 以苦 當作是樂<br>
+      不當的 你以為很好</p>
+
+      <p>不淨為淨 以為自己美<br>
+      可是 仔細的去看 新陳代謝 一堆肥肉<br>
+      色身不斷的變化 拆解你的身體以後<br>
+      不要太多的迷惑 對女色也會過去 因為也會變 蒼老<br>
+      一定要看到 這些</p>
+
+      <p>將無我 認為有我 凡夫顛倒想<br>
+      色身是 心理跟生理作用 以為是我 其實一直變化<br>
+      各種身心執著 以為實有 這就是 顛倒夢想<br>
+      會跟著哭 跟著笑</p>
+
+      <h3 id="hs-10">10. 三次般若</h3>
+      <p>心經 出現三次 般若 波羅蜜多<br>
+      第一個 觀自在菩薩 行深 般若波羅蜜多時<br>
+      觀自在菩薩 自己<br>
+      行深的因 照見五蘊皆空 能夠度一切苦厄</p>
+
+      <p>觀世音菩薩 修的是 因為行深 般若波羅蜜 行深大智慧 能到彼岸<br>
+      不斷用般若 觀照 ，甚深的般若觀照 ， 所以能夠照見 五蘊皆空<br>
+      也因此  能夠度脫一切的苦 也因此 能度眾無礙<br>
+      度眾無礙 需空性智慧 菩薩 常遊畢竟空 要有空性 才能 度眾無礙<br>
+      照見五蘊皆空</p>
+
+      <p>第二 菩提薩埵<br>
+      依般若波羅蜜多故 菩薩依 般若空性修行<br>
+      就能 心無罣礙 就沒有恐怖 顛倒， 能往前的繼續修行  能夠到 究竟涅槃<br>
+      菩薩證悟 自在境界</p>
+
+      <p>第三段 三世諸佛<br>
+      依般若波羅蜜多故 得阿耨多羅 三藐三菩提</p>
+
+      <p>一切諸佛 依般若空性 修行 他最後可以  證得無上 正等正覺</p>
+
+      <p>關鍵 ：<br>
+      行深 「般若」： 甚深觀察 般若性空<br>
+      能夠 度一切苦 讓我們 心無罣礙 讓我們 遠離顛倒<br>
+      最後能 證得無上 正等正覺</p>
+
+      <h3 id="hs-11">11. 大神咒</h3>
+      <p>故知 般若波羅蜜多 是大神咒 大明咒 是無上咒 無等等咒<br>
+      梵文裡 「是」指的是「此」<br>
+      玄奘大師 翻譯為「是」</p>
+
+      <p>要知道 般若波羅蜜多 他的奧妙<br>
+      他可以讓我們  破一切黑暗愚痴<br>
+      般若波羅蜜多 可以 讓我們 成就無上 正等正覺<br>
+      他能夠 證得究竟涅槃</p>
+
+      <p>大神咒 大明咒 無上咒 無等等咒 指的是 「般若」波羅蜜多</p>
+
+      <p>如此的奧妙 破除我們 一切的黑暗<br>
+      成就無上 正等正覺 能夠究竟涅槃</p>
+
+      <p>觀自在菩薩 闡釋的 般若波羅蜜多<br>
+      可以 讓我們脫離 生死苦海 能除一切苦 到達彼岸<br>
+      此乃真實不虛</p>
+
+      <p>揭諦 揭諦 波羅揭諦 波羅僧揭諦<br>
+      菩提薩婆訶</p>
+
+      <p>揭諦意思是 去吧加油 趕快往這條路走吧<br>
+      波羅揭諦 就是往彼岸 波羅 就是彼岸<br>
+      波羅僧揭諦 大家一起 往彼岸去<br>
+      菩提 圓滿的智慧<br>
+      薩婆訶 就是「成就」</p>
+
+      <p>願所有的行者 一起成就 圓滿智慧<br>
+      加油我們 一起往彼岸 圓滿智慧彼岸 大家一起<br>
+      一起往 究竟的彼岸 願每一位 修行者<br>
+      都能 到達 圓滿智慧彼岸 大家一起 圓滿成就</p>
+
+      <h3 id="hs-12">12. 總結-精華版</h3>
+      <p>觀自在菩薩 行深般若 波羅蜜多時<br>
+      他在 甚深的 般若觀察中<br>
+      觀自在菩薩 能夠照見 五蘊皆空 能度脫眾生 一切的苦<br>
+      這時他告訴 舍利子<br>
+      色就是空 空就是此色 不要分別 色空兩個<br>
+      色與空 是不二的<br>
+      同樣的 受想行識 五蘊身心狀態 也是如此<br>
+      看到 那碗飯 有的那碗飯 是因爲 空起作用 才能彰顯 那個有<br>
+      空性 能容一切萬有<br>
+      因為空性變化 在物質世界裡 我們要去勘透洞察<br>
+      物質無時無刻 在變化中<br>
+      不要落入 以為實有 只是 暫時有而已<br>
+      讓我們 理解 諸法空性 沒有 所謂的 生滅垢淨增減<br>
+      因此領悟了 空性 就沒有受想行識 沒有眼耳鼻舌身意 沒有色聲香味觸法<br>
+      沒有六根六塵 十八界<br>
+      沒有根塵識 合成十八界<br>
+      世界就沒有 那樣複雜 看到的都是 空性 i.e. 暫時有<br>
+      不斷出現消失 像浪潮 浪潮來去的變化<br>
+      因此 在針對 12 因緣 , 就 沒有無明 也就沒有 無明滅<br>
+      既然如此 就沒有所謂的 無老死 因此不落入 生死輪迴裡頭<br>
+      也就 談不上 所謂的  有漏無漏智 也沒有所謂的 得到或不得到 因為知道 一切無所得<br>
+      以無所得故 (i.e 因為我知道)<br>
+      覺悟有情的菩薩  他能 依著大智慧 到彼岸的空性，而 自然能 心無罣礙<br>
+      也因為他 心無罣礙 就沒有恐怖 也就自然 能遠離 顛倒妄想<br>
+      他的世界 不會 時而為天 時而為地<br>
+      無論到哪一道去 你不會害怕 因為都在 行深 般若波羅蜜多<br>
+      能在 般若波羅蜜多 能度脫 一切眾生<br>
+      對菩薩而言  菩薩可能 示現畜生道 可能在鬼道裡<br>
+      對他而言 他是幻化到不同的道 去 度化眾生<br>
+      因為依 般若波羅蜜多 有大智慧 能甚深理解 性空 能無所畏懼 無有恐怖<br>
+      也因此 能夠遠離顛倒夢想 究竟到達涅槃<br>
+      也因此 三世一切諸佛 都依著 般若波羅蜜多 大智慧到彼岸 這個 般若的性空智慧<br>
+      證得 無上正等正覺 （i.e. 能夠最後得 無上正等正覺）<br>
+      所以我們要知道 （i.e. 故知）<br>
+      般若波羅蜜多 是關鍵<br>
+      諸佛菩薩 所修的 共通的重要法門<br>
+      般若波羅蜜多 就如同 大神咒 是 無比的奧妙<br>
+      如同 大明咒  破除一切黑暗 帶來光明<br>
+      是 無上咒 無等等咒 因為 般若波羅蜜多 能除一切的苦 這是真實不虛<br>
+      所以我們說 (i.e. 故說) 般若波羅蜜多咒 般若波羅蜜多 關鍵咒<br>
+      即說咒曰 加油吧 大家 一起加油吧<br>
+      我們 邁向究竟解脫 彼岸 成就圓滿的 智慧</p>
+
+      <p>觀自在菩薩 告訴舍利弗 般若心經 供養大家”</p>
+    </div>
+  </div>
+
+<!-- TOPIC SECTION Cundī Dharani (準提佛母咒) -->
+  <div id="topicCundi" class="topic-section">
+    <div class="left-page">
+      <h2>準提佛母咒</h2>
+      <p>準提佛母咒，又稱<strong>「準提咒」</strong>或<strong>「準提神咒」</strong>，它是佛教經典中的陀羅尼咒語。</p>
+      <p>最常見的版本是：</p>
+      
+      <div style="background: #f9f6f0; border-left: 0px solid #2c3e50; padding: 15px 20px; margin-bottom: 20px; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0; font-size: 1rem; font-weight: bold; color: #2c3e50; text-align: left; letter-spacing: 0.1em;">
+          南無颯哆喃 三藐三菩陀 俱胝喃<br>
+          怛姪他 唵 折隸主隸 準提 娑婆訶
+        </p>
+      </div>
+
+      <!-- HTML 逐字對齊區塊 -->
+<div style="margin: 20px 0; overflow-x: auto;">
+  <div style="display: inline-grid; grid-template-columns: repeat(26, minmax(36px, 1fr)); gap: 4px; text-align: center; font-family: sans-serif; background: #f9f6f0; padding: 15px; border-radius: 8px;">
+    
+    <!-- 拼音/注音列 -->
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 1;">ㄋㄢˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 2;">ㄇㄛˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 3;">ㄙㄚˋ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 4;">ㄉㄨㄛ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 5;">ㄋㄢˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 6;">三</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 7;">藐</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 8;">三</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 9;">菩</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 10;">陀</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 11;">俱</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 12;">ㄓ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 13;">ㄋㄢˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 14;">ㄉㄚˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 15;">ㄓˊ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 16;">他</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 17;">ㄢˇ</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 18;">折</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 19;">隸</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 20;">主</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 21;">隸</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 22;">準</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 23;">提</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 24;">娑</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 25;">婆</div>
+    <div style="font-size: 13px; color: #718096; grid-row: 1; grid-column: 26;">訶</div>
+
+    <!-- 漢字原版列 -->
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 1;">南</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 2;">無</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 3;">颯</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 4;">哆</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 5;">喃</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 6;">三</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 7;">藐</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 8;">三</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 9;">菩</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 10;">陀</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 11;">俱</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 12;">胝</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 13;">喃</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 14;">怛</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 15;">姪</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 16;">他</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 17;">唵</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 18;">折</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 19;">隸</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 20;">主</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 21;">隸</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 22;">準</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 23;">提</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 24;">娑</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 25;">婆</div>
+    <div style="font-size: 16px; font-weight: bold; color: #2c3e50; grid-row: 2; grid-column: 26;">訶</div>
+
+  </div>
+</div>
+
+      <p>如果按照漢字逐字計算，通常可算作 26 字，但不同經典譯本的用字、分段和梵音音譯略有差異，因此字數可能不同。</p>
+
+      <h3>出自誰的經典？</h3>
+      <p>它記載於佛教經典中。主要相關經典有以下三部：</p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>經典名稱</th>
+            <th>譯者</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>《佛說七俱胝佛母准提大明陀羅尼經》</td>
+            <td>唐代金剛智三藏</td>
+          </tr>
+          <tr>
+            <td>《七俱胝佛母所說准提陀羅尼經》</td>
+            <td>唐代不空三藏</td>
+          </tr>
+          <tr>
+            <td>《佛說七俱胝佛母心大准提陀羅尼經》</td>
+            <td>唐代地婆訶羅三藏</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>這三部經典均收錄於《大正新脩大藏經》第 20 冊。</p>
+      <p style="font-size: 0.9rem; color: #666;">
+        <img src="https://www.google.com/s2/favicons?domain=https://www.mahamaya.com.tw&sz=32" alt="icon" style="vertical-align: middle; margin-right: 5px;">
+        摩耶精舍+2
+      </p>
+    <!-- 關於「七俱胝佛」與「準提佛母」的說明表格 -->
+<div style="margin: 20px 0;">
+    <h3>七俱胝佛與準提佛母解析</h3>
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>主題／名詞</th>
+                <th>核心概念與說明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="term">七俱胝佛</td>
+                <td>
+                    <strong>數量描述而非單一佛名：</strong><br>
+                    - <strong>七：</strong> 7<br>
+                    - <strong>俱胝（Koṭi）：</strong> 古印度的大數量單位（傳統常換算為一千萬）。<br>
+                    - <strong>總意：</strong> 七千萬尊佛。佛教認為過去與十方世界有著無量無數的諸佛（如過去七佛、三世諸佛、千佛等）。
+                </td>
+            </tr>
+            <tr>
+                <td class="term">七俱胝佛母</td>
+                <td>
+                    <strong>無量諸佛的智慧之母：</strong> 代表一種能引導眾生增長智慧、走向成佛的修行法門，因此被尊稱為「佛母」。<br>
+                    - <strong>準提佛母：</strong> 又稱「七俱胝佛母」。 具有此象徵意義的密教本尊，意指其法門為無量諸佛誕生與成就智慧的根源。
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+    
+    </div>
+
+    <div class="right-page">
+      <h2>準提佛母咒 (cont)</h2>
+      
+      <h3>誰說的咒</h3>
+      <p>依照《佛說七俱胝佛母心大准提陀羅尼經》的經文，故事中是<strong>釋迦牟尼佛</strong>（經文中的「世尊」）憐憫未來的眾生，因而宣說準提陀羅尼。</p>
+      <p>釋迦牟尼佛宣說準提咒，由後世譯經師將相關經典翻譯成漢文。</p>
+
+      <p style="font-size: 0.9rem; color: #666;">
+        <img src="https://www.google.com/s2/favicons?domain=https://zh.wikisource.org&sz=32" alt="icon" style="vertical-align: middle; margin-right: 5px;">
+        维基文库，自由的图书馆+1
+      </p>
+
+      <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+      <p><strong>準提佛母並不是釋迦牟尼佛的歷史弟子</strong>；準提佛母是受到佛教徒敬仰的菩薩，而釋迦牟尼佛則是在經典中宣說其陀羅尼法門的佛。</p>
+
+      <h3>陀羅尼</h3>
+      陀羅尼（梵語 Dhāraṇī，音譯：陀羅尼）是一種能夠總持佛法、攝持善法的修持法門。<br>
+它不只是咒語，也不完全等同於咒語<br>
+      陀羅尼通常被歸納為幾種不同的類型與功能：
+      <!-- 陀羅尼的四種分類表 -->
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>分類</th>
+            <th>陀羅尼種類與說明</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="term">1. 法陀羅尼</td>
+            <td>能夠記持佛陀所說的教法。<br>實修與證悟：</strong>能夠準確抓住佛法的根本真實義，不違背真理。</td>
+        </tr>
+        <tr>
+            <td class="term">2. 義陀羅尼</td>
+            <td>能夠理解、記持佛法的義理。</td>
+        </tr>
+        <tr>
+            <td class="term">3. 咒陀羅尼
+              <br>Mantra-dhāraṇī</td>
+            <td>透過特定咒語攝持功德、修持佛法。<br>準提咒屬於咒陀羅尼。</td>
+        </tr>
+        <tr>
+            <td class="term">4. 忍陀羅尼</td>
+            <td>對佛法深刻理解後，能夠安住於真理，不動搖。</td>
+        </tr>
+        <tr>
+            <td class="term">5. 聞持陀羅尼</td>
+            <td><strong>記憶與理解：</strong>聽到佛法後能立刻全盤理解、永志不忘。</td>
+        </tr>
+        <tr>
+            <td class="term">6. 字陀羅尼</td>
+            <td><strong>語言與辯才：</strong>從一個文字或音聲中，就能聯想、通達無量的佛法義理，具備無礙的辯才。</td>
+        </tr>
+    </tbody>
+</table>
+    </div>
+  </div>
+
+  <!-- TOPIC SECTION Diamond Sutra (金剛經偈語與緣起性空) -->
+  <div id="topicDimond" class="topic-section">
+    <div class="left-page">
+      <h2>金剛經</h2>
+      <p>金剛經在《大般若經》系統。</p>
+
+      <div style="background: #f9f6f0; border-left: 4px solid #2c3e50; padding: 15px 20px; margin: 16px 0; font-family: 'Noto Serif TC', serif; line-height: 1.8;">
+        <p style="margin: 0 0 8px 0; font-size: 1.1rem; font-weight: bold; color: #2c3e50;">
+          「一切有為法，如夢幻泡影，如露亦如電，應作如是觀。」
+        </p>
+        <p style="margin: 0; font-size: 0.92rem; color: #555;">
+          你引用的是《金剛經》最後一段非常有名的偈語。這段話與「緣起性空」有非常直接的關係。
+        </p>
+      </div>
+
+      <h3>一、逐句解釋</h3>
+
+      <h4>1. 一切有為法</h4>
+      <p>「有為法」是指一切由因緣條件聚合而形成的事物與現象。例如：</p>
+      <ul>
+        <li>人的身體與生命</li>
+        <li>財富、房子、工作</li>
+        <li>感情、親情、友情</li>
+        <li>名聲、地位、成功</li>
+        <li>快樂、悲傷、煩惱</li>
+      </ul>
+      <p>這些事物都有產生的原因，也會隨著條件改變而變化。換句話說，凡是因緣所生的，都屬於有為法。</p>
+
+      <h4>2. 如夢</h4>
+      <p>夢裡的世界，當下感覺非常真實。夢中可能開心、害怕、悲傷，甚至以為自己真的身處其中。但是醒來之後，才發現夢境並不是永恆存在的真實世界。佛陀用「夢」來比喻：我們所執著的許多事物，看似真實而固定，其實都是因緣暫時形成的現象。</p>
+
+      <h4>3. 如幻</h4>
+      <p>「幻」是幻化、幻象的意思。例如魔術師變出一隻鴿子，觀眾看到的現象似乎真實存在，但它並不是我們以為的那種獨立、固定的存在。世間萬物也是如此，都是因緣條件聚合而呈現的現象。</p>
+
+      <h4>4. 如泡</h4>
+      <p>水泡看起來圓滿、晶瑩，有自己的形狀。但它非常脆弱，一碰就破。人生中的財富、地位、健康，甚至我們所珍惜的許多事物，都可能因為因緣改變而消失。這不是說它們毫無價值，而是提醒我們不要把暫時擁有的東西當成永遠不變。</p>
+
+      <h4>5. 如影</h4>
+      <p>影子看得見，卻無法真正抓住。它依賴光線、物體和位置等條件才會出現。條件改變，影子也跟著改變。這比喻一切現象都依賴因緣而存在，沒有獨立自主的本質。</p>
+
+      <h4>6. 如露</h4>
+      <p>露水在清晨形成，陽光出現後可能很快蒸發。比喻人生短暫，生命中的許多現象都不是永久的。</p>
+
+      <h4>7. 如電</h4>
+      <p>閃電一瞬間出現，又迅速消失。比喻世間萬事萬物變化迅速，沒有任何現象能永遠停留在同一個狀態。</p>
+
+      <h4>8. 應作如是觀</h4>
+      <p>這是整段偈語最重要的結論。「觀」不是單純用眼睛看，而是用智慧去觀察、理解事物的真實狀態。佛陀希望我們：</p>
+      <ul>
+        <li>看見事物的存在，但不過度執著。</li>
+        <li>珍惜當下，但不要求一切永遠不變。</li>
+        <li>面對得到，不必過度歡喜。</li>
+        <li>面對失去，不必陷入無法解脫的痛苦。</li>
+        <li>了解一切因緣生，也會隨因緣而改變。</li>
+      </ul>
+    </div>
+
+    <div class="right-page">
+      <h2>金剛經 (cont)</h2>
+
+      <h3>二、這段偈語與「緣起性空」的關係</h3>
+      <p>兩者其實在說同一個道理。</p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>緣起性空</th>
+            <th>金剛經偈語</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>一切因緣聚合而生</td>
+            <td>一切有為法</td>
+          </tr>
+          <tr>
+            <td>沒有永恆不變的自性</td>
+            <td>如夢幻泡影</td>
+          </tr>
+          <tr>
+            <td>一切隨因緣變化</td>
+            <td>如露亦如電</td>
+          </tr>
+          <tr>
+            <td>以智慧觀察，不執著</td>
+            <td>應作如是觀</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>三、最容易誤解的地方：既然一切如夢幻泡影，人生還有意義嗎？</h3>
+      <p>這是我認為最值得深入理解的問題。佛教說「空」，並不是說：</p>
+      <ul>
+        <li>人生沒有意義。</li>
+        <li>感情不值得珍惜。</li>
+        <li>財富不需要努力。</li>
+        <li>身體不需要照顧。</li>
+        <li>做什麼都無所謂。</li>
+      </ul>
+      <p>恰恰相反。因為生命短暫，所以更應珍惜生命。因為人與人的關係會改變，所以更應善待彼此。因為身體不是永遠不變，所以更應照顧自己的身體。因為一切因緣都會改變，所以我們不應把眼前的順境或逆境當成永恆。</p>
+      <p><strong>不執著，不等於不珍惜；看透無常，不等於消極度日。</strong></p>
+
+      <h3>四、用一個生活例子來理解</h3>
+      <p>假設你非常珍惜一段友情。有一天，朋友因為搬家、工作或人生方向不同，漸漸減少聯絡。如果你執著於「這段友情必須永遠維持原來的樣子」，就可能產生失落、怨恨和痛苦。但如果你理解緣起性空：</p>
+      <ul>
+        <li>你們曾經相遇，是因緣。</li>
+        <li>曾經相處愉快，是真實的經歷。</li>
+        <li>後來環境改變，關係也隨之改變。</li>
+        <li>不必否定過去，也不必強求未來。</li>
+      </ul>
+      <p>你仍然可以珍惜這段友情，只是不再要求它永遠保持原來的形式。</p>
+
+      <div style="background: #f9f6f0; border-left: 4px solid #2c3e50; padding: 15px 20px; margin-top: 16px; line-height: 1.8;">
+        <p style="margin: 0 0 10px 0;">
+          <strong>我想用一句白話來翻譯整段《金剛經》偈語：</strong><br>
+          「世間所有因緣形成的事物，就像夢境、幻象、水泡、影子、露水和閃電一樣，都是暫時存在、不斷變化的。因此，我們應當以智慧看待世界，不要把任何事物當成永恆不變的存在，也不要因此產生過度的執著。」
+        </p>
+        <p style="margin: 0;">
+          這就是《金剛經》希望我們學習的智慧：<strong>看見一切，但不被一切束縛；珍惜一切，但不執著一切。</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+<!-- TOPIC SECTION 開釋 -->
+  <div id="topicEnlighting" class="topic-section">
+    <div class="left-page">
+      <h2>開釋</h2>
+    心經 (覺培法師) <a href="https://youtu.be/SBHgPAWC7Rg?si=xZ6UkxP6ivtSCZVZ">Youtube</a><br>
+    內耗世代 (覺培法師開示) <a href="https://www.youtube.com/watch?v=1nyR_-wRu2I&list=PLQ96A8Y0JsMU">Youtube</a>
+    <br>
+      終於解決困難，覺培法師提問，覺誠法師開示 <a href="https://www.youtube.com/watch?v=u-4RzKACmv8">Youtube</a><br>
+    </div>
+    <div class="right-page">
+      <h2>Video</h2>
+       高僧傳奇 玄奘大師 第一集 <a href="https://youtu.be/99dqgaJrVdQ?si=XLRYDJxQpTDmnFHu">Youtube</a> (十方法界基金會)<br>
+       <br>
+       大唐西域記 <a href="https://cbetaonline.dila.edu.tw/zh-tw/T2087">Link</a><br>
+       <br>
+       唐太宗，玄奘法師 (620，隋朝 - 664） <a href="https://www.youtube.com/watch?v=3mBQi_r9kdA"> Youtube</a><br>
+       要做皇帝也要做神仙 (丹藥) <a href="https://www.youtube.com/watch?v=yWO2O1fQDkQ"> Youtube</a><br>
+       玄奘 譯經 和 皇帝的支持 <a href="https://www.youtube.com/watch?v=qJEPKBbgSqM">Youtube</a>
+    
+    </div>
+  </div>
+
+  
+    <!-- TOPIC SECTION 法師 -->
+  <div id="topic" class="topic-section">
+    <div id="topicJMLS" class="left-page">
+      <h2>鳩摩羅什</h2>
+        <a href=https://zh.wikipedia.org/zh-hant/鸠摩罗什>鳩摩羅什</a> 大師 （344年， 东晋皇帝晉康帝司馬岳，晉建元二年 - 413 後秦弘始十五年）<a href="https://youtu.be/myu1QoAI3sk?si=8q1dIMIvgVTqFM8I">Youtube</a> <br>
+       <br>
+    </div>
+    <div id="topicXZ" class="right-page">
+<h2>玄奘法師</h2>
+  <p>
+    <strong>玄奘</strong>（約 602－664 年），
+    是唐代著名的佛教高僧、佛經翻譯家及旅行家。
+    他前往印度求取佛教經典，回到唐朝後翻譯大量佛經。
+  </p>
+
+  <table class="styled-table">
+    <tbody>
+      <tr>
+        <th>俗 姓名</th>
+        <td>陳禕（yī，第一聲). 禕: 美好、珍貴、美善，常用來形容美好的品德或事物. </td>
+      </tr>
+      <tr>
+        <th>法名</th>
+        <td>玄奘</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>唐三藏、三藏法師有什麼不同？</h3>
+
+  <table class="styled-table">
+    <colgroup>
+    <col style="width: 15%;">
+    <col style="width: 85%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>稱呼</th>
+        <th>意思</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>玄奘法師</td>
+        <td>對玄奘的尊稱。</td>
+      </tr>
+      <tr>
+        <td>玄奘三藏</td>
+        <td>玄奘精通佛教三藏，並且從印度取回大量佛教經典， 回到唐朝後翻譯經典，因此被尊稱為</td>
+      </tr>
+      <tr>
+        <td>唐三藏</td>
+        <td>唐朝的三藏法師，玄奘的常見稱呼。</td>
+      </tr>
+      <tr>
+        <td>唐僧</td>
+        <td>《西遊記》中對唐三藏的簡稱。</td>
+      </tr>
+    </tbody>
+  </table>
+
+      <!-- 玄奘與政治環境區塊 -->
+
+  <h3>玄奘法師與唐代皇權的政治關係</h3>
+  <p>玄奘法師在貞觀十九年（645年）攜帶大量梵文佛經回到長安後，其龐大的譯經事業與政治權力的互動極深。綜觀唐太宗、唐高宗及武則天三位統治者，對玄奘的態度經歷了從「大力支持、拉攏利用」到「猜忌防範、軟性打壓」再到「因政治需要而尊崇」的轉變。</p>
+  <p>玄奘大師回到唐朝後，要求到少林寺譯經，唐太宗認為太遙遠而不應允，安排了大師在長安的弘福寺中譯經，而後至慈恩寺住持。慈恩寺可說是大師最重要的譯經場所，有非常完備的譯場的制度與人才協助玄奘譯經。</p>
+  <p>玄奘一生真正直接相關的皇帝主要是兩位：<strong>唐太宗李世民（626–649）</strong>與<strong>唐高宗李治（649–683）</strong>，而且兩人對玄奘的態度都有「支持，但同時也有政治上的限制」。</p>
+  <table class="styled-table">
+      <colgroup>
+    <col style="width: 20%;">
+    <col style="width: 30%;">
+    <col style="width: 50%;">
+      </colgroup>
+    <thead>
+      <tr>
+        <th>皇帝</th>
+        <th>對玄奘譯經的態度</th>
+        <th>具體表現</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>唐太宗 李世民</strong></td>
+        <td>🟢 禮遇、拉攏 與 實質大力支持</td>
+        <td>645 年玄奘回國後，提供人力物力設譯場；支持在弘福寺、大慈恩寺譯經；親自為佛經作《大唐三藏聖教序》</td>
+      </tr>
+      <tr>
+        <td><strong>唐高宗 李治</strong></td>
+        <td>🟢 前期支持；<br>🟡 後期對玄奘有所限制、監視</td>
+        <td>繼續支持譯經，允許建立大雁塔；後來允許玄奘離開長安到玉華寺專心譯經</td>
+      </tr>
+      <tr>
+        <td><strong>唐高宗晚期</strong></td>
+        <td>🟡 政治環境使玄奘受到牽連</td>
+        <td>玄奘與太宗時期舊臣關係較密切，在高宗政治鬥爭中受到猜疑，晚年處境轉差</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>① 唐太宗：支持玄奘，但其實也想「用」玄奘</h3>
+  <p>希望玄奘為朝廷服務, 政治拉攏（變相的「爭取」）</p>
+  <p>645 年玄奘從印度回到長安後，太宗非常重視他。太宗曾希望玄奘還俗、替朝廷做事，但玄奘拒絕，表示自己希望保持僧人身分、專心弘法。最後太宗尊重他的選擇，讓他建立譯場。</p>
+  
+  <blockquote>
+    <p><strong>國家級的譯經團隊：</strong>太宗命房玄齡協助提供人力、物力，並從全國挑選精通梵文、佛法和戒律的僧人加入譯場。這證明了玄奘雖然是核心主譯者，但背後擁有國家支持的龐大僧團運作。</p>
+  </blockquote>
+
+  <p>隨著玄奘將《瑜伽師地論》等新譯經論呈給太宗閱讀，太宗對佛教的看法有所改變，甚至為其撰寫著名的<strong>《大唐三藏聖教序》</strong>。太宗非常重視玄奘，但希望玄奘也能為皇權服務；玄奘拒絕還俗後，太宗最後接受並全力支持譯經。</p>
+
+  <h3>② 唐高宗：前期支持，後期政治複雜化</h3>
+  <p>唐高宗李治即位後，玄奘仍然得到皇帝支持，例如著名的<strong>大雁塔</strong>就是在玄奘主持下建造，用來收藏佛經、佛像與舍利。</p>
+  
+  <p>但是到了高宗統治中後期，情況發生變化。前朝重臣，在武則天和高宗連手操作下離開了中央權力核心。玄奘與唐太宗時期的重要大臣關係密切，而高宗當時正逐漸重新掌握政治權力。因此 對於政治、社會的影響都非常大的玄奘大師，被高宗有意識的限制了去處。 研究指出玄奘因此受到牽連，甚至處在受到監視的政治環境中（參考 <a href="http://buddhism.lib.ntu.edu.tw" target="_blank">法鼓山中華佛學研究所</a>）。</p>
+  
+  <p>因此在 659 年，玄奘請求離開長安，到比較安靜的玉華宮／玉華寺譯經。這並不是高宗禁止玄奘翻譯，而是玄奘主動希望離開政治中心，專心完成經典翻譯。高宗最後同意了，而玄奘也正是在玉華寺完成了極其重要的 <strong>《大般若波羅蜜多經》600 卷</strong>。玄奘在此度過晚年。</p>
+
+  <h3>關於「打壓」佛教</h3>
+  <p>如果嚴格說起來：<strong>沒有一位皇帝像唐武宗那樣，直接下令禁止佛教、摧毀寺院。</strong></p>
+  <ul>
+    <li>玄奘本人於 <strong>664 年</strong>去世。</li>
+    <li>著名的唐武宗「會昌滅佛」發生在 <strong>845 年</strong>（玄奘去世 181 年後）。</li>
+  </ul>
+
+  <h3>總結：皇權與譯經的矛盾與合作</h3>
+  <p>你可以把玄奘的政治環境與心境總結如下：</p>
+  <ul>
+    <li><strong>唐太宗：</strong>重視 ➔ 欲使其還俗做官（❌ 拒絕） ➔ 尊重選擇 ➔ 🟢 支持譯經</li>
+    <li><strong>唐高宗前期：</strong>繼續支持 ➔ 🟢 支援譯場與大雁塔</li>
+    <li><strong>唐高宗後期：</strong>宮廷政治鬥爭波及 ➔ 受到牽連與監視 ➔ 🟡 移居玉華寺專心譯經</li>
+    <li><strong>唐武宗（845年）：</strong>會昌滅佛（🔴 大規模滅佛，但此時玄奘已逝世 181 年）</li>
+  </ul>
+
+  <p>因此，若研究「玄奘為什麼能翻譯出這麼大量的佛經，以及皇權在其中扮演什麼角色」，核心在於：<strong>皇帝的支持 ➔ 國家提供譯場、人力、經費 ➔ 玄奘主持僧團 ➔ 大規模翻譯。</strong>同時也反映出一個微妙的平衡：<strong>玄奘需要皇權的資源來完成大業，但又必須巧妙地保持距離，避免被皇權完全吸收進政治體系中。</strong></p>
+    </div>
+
+  </div>
+
+  <!-- TOPIC SECTION 朝代時間表 -->
+<a name=topicDynasty>
+<div class="content-div">
+<center>
+  <h2>朝代 表</h2>
+  <!-- 第一張主圖：點擊後在新分頁開啟原圖 -->
+  <a href="ImageF/Dynasty/Dynasty-Simle.jpeg" target="_blank">
+    <IMG SRC="ImageF/Dynasty/Dynasty-Simle.jpeg" style="width: 50%; height: auto; cursor: pointer;">
+  </a>
+  <br>
+</center>
+
+<!-- 下方三張並排的圖片：分別加上超連結 -->
+<div style="display: flex; justify-content: space-between; width: 100%;">
+   <a href="ImageF/Dynasty/Dynasty-1.jpeg" target="_blank" style="width: 32%;">
+     <img src="ImageF/Dynasty/Dynasty-1.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/Dynasty-2.jpeg" target="_blank" style="width: 32%;">
+     <img src="ImageF/Dynasty/Dynasty-2.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/Dynasty-3.jpeg" target="_blank" style="width: 32%;">
+     <img src="ImageF/Dynasty/Dynasty-3.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+</div>
+<p>
+    <strong>五胡十六國</strong>（304年～439年）<a href=https://news.qq.com/rain/a/20211201A02XKX00>參考</a><br>
+    五胡十六国的特点是南北分裂對峙, i.e. 北方勢力較強的十六個政權(長江以北，有胡人 漢人) 分別 和 <a href=ImageF/Dynasty/Eastern_Jin.png>東晋</a> 南北對峙<br>
+    引發五胡十六國的原因是 <a href="ImageF/Dynasty/Western_Jin.png">西晋</a>统治阶层的内斗，繼而引發外族入侵，其主要方式是外族入侵 <br>
+     <br>
+    胡人內遷與半包圍： 在東漢、曹魏到 西晉時期（司馬氏皇朝），因官方政策或生存壓力，匈奴、羯、鮮卑、羌、氐等少數民族（五胡）大量內遷，居住在西晉北、西方的邊陲與近塞地區，對中原形成半包圍之勢<br>
+    八王之亂消耗國力： 西晉統一後統治腐敗，爆發了長達十六年的「八王之亂」<br>
+    五胡乘勢而起（五胡亂華）： 西晉因內亂無暇北顧與掌控邊疆，內遷的五胡部族紛紛舉兵。304年匈奴族劉淵建立「漢趙」、氐族李雄建立「成漢」，正式揭開了五胡十六國的序幕<br>
+    西晉滅亡與東晉南渡： 隨著前趙攻陷洛陽與長安（永嘉之禍），俘殺西晉懷帝、愍帝，西晉正式覆滅。西晉皇室與北方士族南逃建康，建立了東晉，形成了南北對峙的局面<br>
+1. 五胡：匈奴、鲜卑、羯、氐、羌 / 五个胡人民族<br>
+   (从字面意思上理解就是五个胡人民族建立了十六个政權，實際上 每个政權内部都是大雜燴，有漢人也有胡人，统治者只有一个主體民族，以统治者的民族属性来看)<br>
+   <br>
+2. 十六国：成汉、前凉、前赵、后赵、北凉、西凉、后凉、南凉、前燕、后燕、南燕、北燕、夏、前秦、西秦、后秦 / 十六个实力稍强大的政权。
+
+<br>
+<!-- 下方2張並排的圖片：分別加上超連結 -->
+<div style="display: flex; justify-content: space-between; width: 100%;">
+   <a href="ImageF/Dynasty/Western_Jin.png" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/Western_Jin.png" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/Eastern_Jin.png" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/Eastern_Jin.png" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+</div>
+</p>
+<!-- 五代十國 時間表：分別加上超連結 -->
+<p>
+<strong>五代十國</strong> （907~979年）<br>
+五代十國的特点是五代佔據中原，十國 相當於 軍閥割據，唐朝藩鎮的遺留產物。在偏遠地區割據, 在時間軸上 有的是 同時存在。<br>
+由於唐朝晚期藩镇林立，中央政府無力控制，朱温原是黄巢的部將，后投靠唐朝，成爲唐末勢力最强的軍閥，後来直接取代唐朝，建立後梁，開啟五代十國<br>
+
+    1. 五代 : 後梁、後唐、後晉、後漢、<a href=ImageF/Dynasty/HouZhou.jpeg>後周</a><br>
+    2. 十國 : 吳、南唐、吳越、閩、楚、南漢、荊南、前蜀、後蜀、北漢 (十國 都位于遠離中原的偏遠地區)
+
+   <!-- 下方2張並排的圖片：分別加上超連結 -->
+<div style="display: flex; justify-content: space-between; width: 100%;">
+   <a href="ImageF/Dynasty/FiveTen.png" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/FiveTen.png" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+   <a href="ImageF/Dynasty/HouZhou.jpeg" target="_blank" style="width: 50%;">
+     <img src="ImageF/Dynasty/HouZhou.jpeg" style="width: 100%; height: auto; cursor: pointer;">
+   </a>
+</div>
+
+  <!-- SECTION 回家 -->
+  <div class="page-footer">
+    <a href="./index.html">Home</a>
+    <address style="margin-top: 10px; font-style: normal; color: #666;">
+    <div class="footer-content">
+      Created By: Liz Chen + Gemini (converted content to tables)<br>
+      First Created: Oct 22, 2026 <br>
+    </div>
+  </div>
+</p>
+</div>
+</body>
+</html>
